@@ -22,11 +22,14 @@ public sealed class UserEntityConfiguration : IEntityTypeConfiguration<StudentHo
         b.Property(x => x.IsAdmin)
             .HasDefaultValue(false);
 
-        b.Property(x => x.IsManager)
+        b.Property(x => x.IsReceptionist)
             .HasDefaultValue(false);
 
-        b.Property(x => x.IsEmployee)
-            .HasDefaultValue(true); // Default: regular user
+        b.Property(x => x.IsStudent)
+            .HasDefaultValue(false);
+
+        b.Property(x => x.IsKitchenStaff)
+            .HasDefaultValue(false);
 
         b.Property(x => x.TokenVersion)
             .HasDefaultValue(0);

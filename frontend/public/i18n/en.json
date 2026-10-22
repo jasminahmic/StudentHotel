@@ -24,8 +24,9 @@
     "TITLE": "Admin Panel",
     "ROLES": {
       "ADMIN": "Administrator",
-      "MANAGER": "Manager",
-      "EMPLOYEE": "Employee"
+      "RECEPTIONIST": "Receptionist",
+      "STUDENT": "Student",
+      "KITCHEN_STAFF": "Kitchen staff"
     },
     "MENU": {
       "CATALOG": "CATALOG",

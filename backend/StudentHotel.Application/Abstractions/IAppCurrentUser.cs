@@ -26,12 +26,17 @@ public interface IAppCurrentUser
     bool IsAdmin { get; }
 
     /// <summary>
-    /// Indicates whether the user is a manager.
+    /// Indicates whether the user works at the reception desk.
     /// </summary>
-    bool IsManager { get; }
+    bool IsReceptionist { get; }
 
     /// <summary>
-    /// Indicates whether the user is a regular employee.
+    /// Indicates whether the user is a student living in the hotel.
     /// </summary>
-    bool IsEmployee { get; }
+    bool IsStudent { get; }
+
+    /// <summary>
+    /// Indicates whether the user works in the kitchen.
+    /// </summary>
+    bool IsKitchenStaff { get; }
 }

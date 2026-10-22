@@ -24,8 +24,9 @@
     "TITLE": "Admin Panel",
     "ROLES": {
       "ADMIN": "Administrator",
-      "MANAGER": "Menadžer",
-      "EMPLOYEE": "Zaposlenik"
+      "RECEPTIONIST": "Recepcioner",
+      "STUDENT": "Student",
+      "KITCHEN_STAFF": "Kuhinja"
     },
     "MENU": {
       "CATALOG": "KATALOG",

@@ -9,8 +9,9 @@ export const myAuthGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
 
   const requireAuth = route.data['requireAuth'] === true;
   const requireAdmin = route.data['requireAdmin'] === true;
-  const requireManager = route.data['requireManager'] === true;
-  const requireEmployee = route.data['requireEmployee'] === true;
+  const requireReceptionist = route.data['requireReceptionist'] === true;
+  const requireStudent = route.data['requireStudent'] === true;
+  const requireKitchenStaff = route.data['requireKitchenStaff'] === true;
 
   const isAuth = currentUser.isAuthenticated();
 
@@ -25,7 +26,7 @@ export const myAuthGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
     return true;
   }
 
-  // 2) role check – admin > manager > employee
+  // 2) role check
   const user = currentUser.snapshot;
   if (!user) {
     router.navigate(['/auth/login']);
@@ -37,12 +38,17 @@ export const myAuthGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
     return false;
   }
 
-  if (requireManager && !user.isManager) {
+  if (requireReceptionist && !user.isReceptionist) {
     router.navigate([currentUser.getDefaultRoute()]);
     return false;
   }
 
-  if (requireEmployee && !user.isEmployee) {
+  if (requireStudent && !user.isStudent) {
+    router.navigate([currentUser.getDefaultRoute()]);
+    return false;
+  }
+
+  if (requireKitchenStaff && !user.isKitchenStaff) {
     router.navigate([currentUser.getDefaultRoute()]);
     return false;
   }
@@ -53,8 +59,9 @@ export const myAuthGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
 export interface MyAuthRouteData {
   requireAuth?: boolean;
   requireAdmin?: boolean;
-  requireManager?: boolean;
-  requireEmployee?: boolean;
+  requireReceptionist?: boolean;
+  requireStudent?: boolean;
+  requireKitchenStaff?: boolean;
 }
 
 export function myAuthData(data: MyAuthRouteData): { auth: MyAuthRouteData } {
