@@ -10,9 +10,11 @@ public sealed class StudentHotelUserEntity : BaseEntity
     public string Lastname { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string PasswordHash { get; set; } = string.Empty;
+    // Roles (a user normally has exactly one)
     public bool IsAdmin { get; set; }
-    public bool IsManager { get; set; }
-    public bool IsEmployee { get; set; }
+    public bool IsReceptionist { get; set; }
+    public bool IsStudent { get; set; }
+    public bool IsKitchenStaff { get; set; }
     public int TokenVersion { get; set; } = 0;// For global revocation
     public bool IsEnabled { get; set; }
     public ICollection<RefreshTokenEntity> RefreshTokens { get; private set; } = new List<RefreshTokenEntity>();

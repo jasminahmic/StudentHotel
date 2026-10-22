@@ -84,20 +84,35 @@ public static class DynamicDataSeeder
             CreatedAtUtc = DateTime.UtcNow
         };
 
-        var manager = new StudentHotelUserEntity
+        var receptionist = new StudentHotelUserEntity
         {
-            Email = "manager@studenthotel.local",
-            PasswordHash = hasher.HashPassword(null!, "Manager123!"),
-            IsManager = true,
+            Firstname = "Amra",
+            Lastname = "Reception",
+            Email = "reception@studenthotel.local",
+            PasswordHash = hasher.HashPassword(null!, "Reception123!"),
+            IsReceptionist = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
 
-        var employee = new StudentHotelUserEntity
+        var student = new StudentHotelUserEntity
         {
-            Email = "employee@studenthotel.local",
-            PasswordHash = hasher.HashPassword(null!, "Employee123!"),
-            IsEmployee = true,
+            Firstname = "Emir",
+            Lastname = "Student",
+            Email = "student@studenthotel.local",
+            PasswordHash = hasher.HashPassword(null!, "Student123!"),
+            IsStudent = true,
+            IsEnabled = true,
+            CreatedAtUtc = DateTime.UtcNow
+        };
+
+        var kitchenStaff = new StudentHotelUserEntity
+        {
+            Firstname = "Lejla",
+            Lastname = "Kitchen",
+            Email = "kitchen@studenthotel.local",
+            PasswordHash = hasher.HashPassword(null!, "Kitchen123!"),
+            IsKitchenStaff = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -106,7 +121,7 @@ public static class DynamicDataSeeder
         {
             Email = "string",
             PasswordHash = hasher.HashPassword(null!, "string"),
-            IsEmployee = true,
+            IsStudent = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -115,7 +130,7 @@ public static class DynamicDataSeeder
         {
             Email = "test",
             PasswordHash = hasher.HashPassword(null!, "test123"),
-            IsEmployee = true,
+            IsStudent = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -147,8 +162,9 @@ public static class DynamicDataSeeder
 
         context.Users.AddRange(
             admin,
-            manager,
-            employee,
+            receptionist,
+            student,
+            kitchenStaff,
             dummyForSwagger,
             dummyForTests,
             customer1,
