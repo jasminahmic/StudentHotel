@@ -16,15 +16,20 @@
               <mat-icon>admin_panel_settings</mat-icon>
               {{ 'ADMIN_PANEL.ROLES.ADMIN' | translate }}
             </mat-chip>
-            } @else if (auth.isManager()) {
-            <mat-chip class="role-chip manager">
-              <mat-icon>manage_accounts</mat-icon>
-              {{ 'ADMIN_PANEL.ROLES.MANAGER' | translate }}
+            } @else if (auth.isReceptionist()) {
+            <mat-chip class="role-chip receptionist">
+              <mat-icon>room_service</mat-icon>
+              {{ 'ADMIN_PANEL.ROLES.RECEPTIONIST' | translate }}
             </mat-chip>
-            } @else if (auth.isEmployee()) {
-            <mat-chip class="role-chip employee">
-              <mat-icon>badge</mat-icon>
-              {{ 'ADMIN_PANEL.ROLES.EMPLOYEE' | translate }}
+            } @else if (auth.isKitchenStaff()) {
+            <mat-chip class="role-chip kitchen-staff">
+              <mat-icon>restaurant</mat-icon>
+              {{ 'ADMIN_PANEL.ROLES.KITCHEN_STAFF' | translate }}
+            </mat-chip>
+            } @else if (auth.isStudent()) {
+            <mat-chip class="role-chip student">
+              <mat-icon>school</mat-icon>
+              {{ 'ADMIN_PANEL.ROLES.STUDENT' | translate }}
             </mat-chip>
             }
           </div>
