@@ -117,18 +117,10 @@ public static class DynamicDataSeeder
             CreatedAtUtc = DateTime.UtcNow
         };
 
-        var dummyForSwagger = new StudentHotelUserEntity
-        {
-            Email = "string",
-            PasswordHash = hasher.HashPassword(null!, "string"),
-            IsStudent = true,
-            IsEnabled = true,
-            CreatedAtUtc = DateTime.UtcNow
-        };
-
+        // Login requires a valid e-mail address (LoginCommandValidator)
         var dummyForTests = new StudentHotelUserEntity
         {
-            Email = "test",
+            Email = "test@studenthotel.local",
             PasswordHash = hasher.HashPassword(null!, "test123"),
             IsStudent = true,
             IsEnabled = true,
@@ -165,7 +157,6 @@ public static class DynamicDataSeeder
             receptionist,
             student,
             kitchenStaff,
-            dummyForSwagger,
             dummyForTests,
             customer1,
             customer2,

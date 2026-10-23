@@ -1,56 +1,38 @@
-// src/app/core/guards/auth.guard.ts
+// src/app/core/guards/my-auth-guard.ts
 import { inject } from '@angular/core';
 import { CanActivateFn, ActivatedRouteSnapshot, Router } from '@angular/router';
 import { CurrentUserService } from '../services/auth/current-user.service';
 
+/**
+ * Route guard for login and roles.
+ * Rules are read from route data created with myAuthData(...).
+ */
 export const myAuthGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
   const currentUser = inject(CurrentUserService);
   const router = inject(Router);
 
-  const requireAuth = route.data['requireAuth'] === true;
-  const requireAdmin = route.data['requireAdmin'] === true;
-  const requireReceptionist = route.data['requireReceptionist'] === true;
-  const requireStudent = route.data['requireStudent'] === true;
-  const requireKitchenStaff = route.data['requireKitchenStaff'] === true;
+  const rules: MyAuthRouteData = route.data['auth'] ?? {};
 
-  const isAuth = currentUser.isAuthenticated();
-
-  // 1) ako ruta traži auth, a user nije logiran → login
-  if (requireAuth && !isAuth) {
-    router.navigate(['/auth/login']);
-    return false;
-  }
-
-  // Ako ne traži auth → pusti (javne rute)
-  if (!requireAuth) {
+  // Public route → let everyone in
+  if (!rules.requireAuth) {
     return true;
   }
 
-  // 2) role check
+  // 1) Route needs login, but nobody is logged in → login page
   const user = currentUser.snapshot;
   if (!user) {
-    router.navigate(['/auth/login']);
-    return false;
+    return router.createUrlTree(['/auth/login']);
   }
 
-  if (requireAdmin && !user.isAdmin) {
-    router.navigate([currentUser.getDefaultRoute()]);
-    return false;
-  }
+  // 2) Logged in, but without the required role → user's own start page
+  const missingRole =
+    (rules.requireAdmin && !user.isAdmin) ||
+    (rules.requireReceptionist && !user.isReceptionist) ||
+    (rules.requireStudent && !user.isStudent) ||
+    (rules.requireKitchenStaff && !user.isKitchenStaff);
 
-  if (requireReceptionist && !user.isReceptionist) {
-    router.navigate([currentUser.getDefaultRoute()]);
-    return false;
-  }
-
-  if (requireStudent && !user.isStudent) {
-    router.navigate([currentUser.getDefaultRoute()]);
-    return false;
-  }
-
-  if (requireKitchenStaff && !user.isKitchenStaff) {
-    router.navigate([currentUser.getDefaultRoute()]);
-    return false;
+  if (missingRole) {
+    return router.createUrlTree([currentUser.getDefaultRoute()]);
   }
 
   return true;

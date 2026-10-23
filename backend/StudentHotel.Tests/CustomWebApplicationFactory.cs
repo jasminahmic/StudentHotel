@@ -20,7 +20,7 @@ public class CustomWebApplicationFactory<TProgram> : WebApplicationFactory<Progr
         {
             var loginRequest = new
             {
-                Email = "test",
+                Email = "test@studenthotel.local",
                 Password = "test123"
             };
 

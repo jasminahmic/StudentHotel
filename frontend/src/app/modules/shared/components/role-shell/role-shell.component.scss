@@ -1,0 +1,95 @@
+$teal-dark: #123842;
+$teal: #1f5b6b;
+$amber: #f2a541;
+$page-bg: #f4f7f8;
+$white: #ffffff;
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $page-bg;
+}
+
+.shell-toolbar {
+  gap: 12px;
+  padding: 0 24px;
+  color: $white;
+  background: linear-gradient(90deg, $teal 0%, $teal-dark 100%);
+
+  @media (max-width: 600px) {
+    padding: 0 12px;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: $white;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: $amber;
+  color: $teal-dark;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.area {
+  padding-left: 12px;
+  border-left: 1px solid rgba($white, 0.3);
+  font-size: 15px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.user {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.logout-button {
+  color: $white !important;
+  border-color: rgba($white, 0.5) !important;
+}
+
+// Small screens: hide texts, keep icons
+@media (max-width: 720px) {
+  .brand-name,
+  .area,
+  .email,
+  .logout-text {
+    display: none;
+  }
+}
+
+.shell-content {
+  flex: 1;
+  padding: 32px 24px;
+
+  @media (max-width: 600px) {
+    padding: 16px;
+  }
+}
