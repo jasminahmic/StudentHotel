@@ -1,131 +1,139 @@
-<!-- src/app/pages/auth/login/login.component.html -->
-<div class="auth-container">
-  <div class="auth-background">
-    <!-- Decorative elements -->
-    <div class="bg-shape shape-1"></div>
-    <div class="bg-shape shape-2"></div>
-    <div class="bg-shape shape-3"></div>
-  </div>
+<!-- src/app/modules/auth/login/login.component.html -->
+<div class="login-page">
+  <!-- LEFT: brand panel -->
+  <aside class="brand-panel">
+    <a routerLink="/" class="brand">
+      <span class="brand-mark"><mat-icon>apartment</mat-icon></span>
+      <span class="brand-name">StudentHotel</span>
+    </a>
 
-  <div class="auth-content">
-    <!-- Logo & Brand -->
-    <div class="auth-brand">
-      <mat-icon class="brand-icon">storefront</mat-icon>
-      <h1 class="brand-name">FIT StudentHotel</h1>
-      <p class="brand-tagline">Dobrodošli nazad</p>
+    <div class="brand-copy">
+      <h1>{{ 'AUTH.LOGIN.HERO_TITLE' | translate }}</h1>
+      <p>{{ 'AUTH.LOGIN.HERO_TEXT' | translate }}</p>
+
+      <ul class="features">
+        <li>
+          <mat-icon>bed</mat-icon>
+          <span>{{ 'AUTH.LOGIN.FEATURE_ROOMS' | translate }}</span>
+        </li>
+        <li>
+          <mat-icon>credit_card</mat-icon>
+          <span>{{ 'AUTH.LOGIN.FEATURE_PAYMENTS' | translate }}</span>
+        </li>
+        <li>
+          <mat-icon>restaurant</mat-icon>
+          <span>{{ 'AUTH.LOGIN.FEATURE_MEALS' | translate }}</span>
+        </li>
+      </ul>
     </div>
 
-    <!-- Login Card -->
-    <mat-card class="auth-card mat-elevation-z8">
-      <mat-card-header>
-        <mat-card-title>{{ 'AUTH.LOGIN.TITLE' | translate }}</mat-card-title>
-        <mat-card-subtitle>Unesite vaše podatke za pristup</mat-card-subtitle>
-      </mat-card-header>
+    <div class="brand-footer">© {{ 'AUTH.LOGIN.FOOTER' | translate }}</div>
+  </aside>
 
-      <mat-card-content>
-        <!-- Error message -->
-        <div *ngIf="errorMessage" class="error-message" @fadeIn>
-          <mat-icon>error_outline</mat-icon>
-          <span>{{ errorMessage }}</span>
-        </div>
-
-        <form [formGroup]="form" (ngSubmit)="onSubmit()">
-          <!-- Email -->
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>{{ 'AUTH.LOGIN.EMAIL_LABEL' | translate }}</mat-label>
-            <input
-              matInput
-              formControlName="email"
-              type="email"
-              placeholder="vasa.email@primjer.com"
-              autocomplete="email"
-            />
-            <mat-icon matPrefix>person</mat-icon>
-            <mat-error *ngIf="form.get('email')?.hasError('required')">
-              Email je obavezan
-            </mat-error>
-            <mat-error *ngIf="form.get('email')?.hasError('email')">
-              Unesite validan email
-            </mat-error>
-          </mat-form-field>
-
-          <!-- Password -->
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>{{ 'AUTH.LOGIN.PASSWORD_LABEL' | translate }}</mat-label>
-            <input
-              matInput
-              formControlName="password"
-              [type]="hidePassword ? 'password' : 'text'"
-              placeholder="••••••••"
-              autocomplete="current-password"
-            />
-            <mat-icon matPrefix>lock</mat-icon>
-            <button
-              mat-icon-button
-              matSuffix
-              type="button"
-              (click)="hidePassword = !hidePassword"
-              [attr.aria-label]="'Hide password'"
-            >
-              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-            </button>
-            <mat-error *ngIf="form.get('password')?.hasError('required')">
-              Lozinka je obavezna
-            </mat-error>
-          </mat-form-field>
-
-          <!-- Remember Me & Forgot Password -->
-          <div class="form-row">
-            <mat-checkbox formControlName="rememberMe" color="primary">
-              {{ 'AUTH.LOGIN.REMEMBER_ME' | translate }}
-            </mat-checkbox>
-            <a href="#" class="forgot-link">Zaboravili ste lozinku?</a>
-          </div>
-
-          <!-- Submit Button -->
-          <div class="actions">
-            <button
-              mat-raised-button
-              color="primary"
-              type="submit"
-              class="submit-button"
-              [disabled]="form.invalid || isLoading"
-            >
-              <ng-container *ngIf="!isLoading; else loadingTpl">
-                <mat-icon>login</mat-icon>
-                {{ 'AUTH.LOGIN.BUTTON' | translate }}
-              </ng-container>
-              <ng-template #loadingTpl>
-                <mat-progress-spinner
-                  mode="indeterminate"
-                  diameter="20"
-                  strokeWidth="3"
-                ></mat-progress-spinner>
-                <span>Prijava u toku...</span>
-              </ng-template>
-            </button>
-          </div>
-
-          <!-- Divider -->
-          <div class="divider">
-            <span>ili</span>
-          </div>
-
-          <!-- Register Link -->
-          <div class="register-prompt">
-            <span>Nemate nalog?</span>
-            <a routerLink="/auth/register" class="register-link">Registrujte se</a>
-          </div>
-        </form>
-      </mat-card-content>
-    </mat-card>
-
-    <!-- Footer -->
-    <div class="auth-footer">
+  <!-- RIGHT: login form -->
+  <main class="form-panel">
+    <div class="form-topbar">
       <a routerLink="/" class="back-link">
         <mat-icon>arrow_back</mat-icon>
-        Nazad na početnu
+        {{ 'AUTH.LOGIN.BACK_HOME' | translate }}
       </a>
+      <app-language-switcher></app-language-switcher>
     </div>
-  </div>
+
+    <div class="form-box">
+      <h2>{{ 'AUTH.LOGIN.TITLE' | translate }}</h2>
+      <p class="subtitle">{{ 'AUTH.LOGIN.SUBTITLE' | translate }}</p>
+
+      @if (errorMessage) {
+        <div class="error-box" role="alert">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMessage | translate }}</span>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.LOGIN.EMAIL_LABEL' | translate }}</mat-label>
+          <mat-icon matPrefix>mail_outline</mat-icon>
+          <input
+            matInput
+            formControlName="email"
+            type="email"
+            [placeholder]="'AUTH.LOGIN.EMAIL_PLACEHOLDER' | translate"
+            autocomplete="email"
+          />
+          @if (form.controls.email.hasError('required')) {
+            <mat-error>{{ 'AUTH.LOGIN.EMAIL_REQUIRED' | translate }}</mat-error>
+          } @else if (form.controls.email.hasError('email')) {
+            <mat-error>{{ 'AUTH.LOGIN.EMAIL_INVALID' | translate }}</mat-error>
+          } @else if (form.controls.email.hasError('maxlength')) {
+            <mat-error>{{ 'AUTH.LOGIN.EMAIL_TOO_LONG' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.LOGIN.PASSWORD_LABEL' | translate }}</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input
+            matInput
+            formControlName="password"
+            [type]="hidePassword ? 'password' : 'text'"
+            [placeholder]="'AUTH.LOGIN.PASSWORD_PLACEHOLDER' | translate"
+            autocomplete="current-password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hidePassword = !hidePassword"
+            [attr.aria-label]="(hidePassword ? 'AUTH.LOGIN.SHOW_PASSWORD' : 'AUTH.LOGIN.HIDE_PASSWORD') | translate"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+          </button>
+          @if (form.controls.password.hasError('required')) {
+            <mat-error>{{ 'AUTH.LOGIN.PASSWORD_REQUIRED' | translate }}</mat-error>
+          } @else if (form.controls.password.hasError('minlength')) {
+            <mat-error>{{ 'AUTH.LOGIN.PASSWORD_TOO_SHORT' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-checkbox formControlName="rememberMe" class="remember-me">
+          {{ 'AUTH.LOGIN.REMEMBER_ME' | translate }}
+        </mat-checkbox>
+
+        <button mat-flat-button type="submit" class="submit-button" [disabled]="isLoading">
+          @if (isLoading) {
+            <span class="submit-content">
+              <mat-progress-spinner mode="indeterminate" diameter="20" strokeWidth="3"></mat-progress-spinner>
+              {{ 'AUTH.LOGIN.LOADING' | translate }}
+            </span>
+          } @else {
+            <span class="submit-content">
+              {{ 'AUTH.LOGIN.BUTTON' | translate }}
+              <mat-icon>arrow_forward</mat-icon>
+            </span>
+          }
+        </button>
+      </form>
+
+      <p class="no-account">{{ 'AUTH.LOGIN.NO_ACCOUNT' | translate }}</p>
+
+      <!-- Development only: one click fills a seeded account -->
+      @if (showDemoAccounts) {
+        <div class="demo-accounts">
+          <div class="demo-title">{{ 'AUTH.LOGIN.DEMO_TITLE' | translate }}</div>
+          <div class="demo-list">
+            @for (account of demoAccounts; track account.email) {
+              <button mat-stroked-button type="button" (click)="fillDemoAccount(account)">
+                <mat-icon>{{ account.icon }}</mat-icon>
+                {{ account.roleKey | translate }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </main>
 </div>

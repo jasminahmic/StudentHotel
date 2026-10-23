@@ -19,12 +19,18 @@ export class CurrentUserService {
     return this.auth.currentUser();
   }
 
-  /** Pravilo: admin > ostali → client */
+  /**
+   * Start page for the logged-in user.
+   * Order matters when a user has more than one role: admin > reception > kitchen > student.
+   */
   getDefaultRoute(): string {
     const user = this.snapshot;
-    if (!user) return '/login';
+    if (!user) return '/auth/login';
 
     if (user.isAdmin) return '/admin';
-    return '/client';
+    if (user.isReceptionist) return '/reception';
+    if (user.isKitchenStaff) return '/kitchen';
+    if (user.isStudent) return '/student';
+    return '/';
   }
 }

@@ -5,14 +5,33 @@
   },
   "AUTH": {
     "LOGIN": {
-      "TITLE": "Prijava",
+      "HERO_TITLE": "Tvoj dom dok studiraš",
+      "HERO_TEXT": "Jedno mjesto za sobe, mjesečna plaćanja i obroke u studentskom hotelu.",
+      "FEATURE_ROOMS": "Sobe, useljenje i iseljenje",
+      "FEATURE_PAYMENTS": "Online plaćanje mjesečnih zaduženja",
+      "FEATURE_MEALS": "Obroci i bonovi za ishranu",
+      "FOOTER": "StudentHotel – RS1 2025/26",
+      "BACK_HOME": "Nazad na početnu",
+      "TITLE": "Dobrodošli nazad",
+      "SUBTITLE": "Prijavite se nalogom koji ste dobili od studentskog hotela.",
       "EMAIL_LABEL": "Email",
-      "EMAIL_PLACEHOLDER": "Unesite email",
+      "EMAIL_PLACEHOLDER": "ime@primjer.com",
+      "EMAIL_REQUIRED": "Email je obavezan",
+      "EMAIL_INVALID": "Unesite ispravnu email adresu",
+      "EMAIL_TOO_LONG": "Email može imati najviše 200 znakova",
       "PASSWORD_LABEL": "Lozinka",
       "PASSWORD_PLACEHOLDER": "Unesite lozinku",
-      "REMEMBER_ME": "Zapamti me",
+      "PASSWORD_REQUIRED": "Lozinka je obavezna",
+      "PASSWORD_TOO_SHORT": "Lozinka mora imati najmanje 6 znakova",
+      "SHOW_PASSWORD": "Prikaži lozinku",
+      "HIDE_PASSWORD": "Sakrij lozinku",
+      "REMEMBER_ME": "Ostani prijavljen",
       "BUTTON": "Prijavi se",
-      "LOADING": "Prijavljivanje..."
+      "LOADING": "Prijavljivanje...",
+      "ERROR_INVALID": "Pogrešan email ili lozinka.",
+      "ERROR_SERVER": "Server trenutno nije dostupan. Pokušajte ponovo kasnije.",
+      "NO_ACCOUNT": "Nemate nalog? Naloge kreira uprava studentskog hotela.",
+      "DEMO_TITLE": "Testni nalozi (samo u razvoju)"
     },
     "LOGOUT": {
       "TITLE": "Odjava",
@@ -20,14 +39,24 @@
       "REDIRECT_IN": "Preusmjeravanje za {{seconds}}s"
     }
   },
+  "ROLES": {
+    "ADMIN": "Administrator",
+    "RECEPTIONIST": "Recepcija",
+    "STUDENT": "Student",
+    "KITCHEN_STAFF": "Kuhinja"
+  },
+  "SHELL": {
+    "LOGOUT": "Odjava"
+  },
+  "HOME": {
+    "WELCOME": "Dobrodošli!",
+    "LOGGED_IN_AS": "Prijavljeni ste kao",
+    "RECEPTION_TEXT": "Ovo je početna stranica recepcije. Ovdje će se pojaviti sobe, useljenja i plaćanja.",
+    "STUDENT_TEXT": "Ovo je vaša studentska stranica. Ovdje će se pojaviti vaša soba, mjesečna zaduženja i plaćanja.",
+    "KITCHEN_TEXT": "Ovo je početna stranica kuhinje. Ovdje će se pojaviti jelovnici i obroci."
+  },
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
-    "ROLES": {
-      "ADMIN": "Administrator",
-      "RECEPTIONIST": "Recepcioner",
-      "STUDENT": "Student",
-      "KITCHEN_STAFF": "Kuhinja"
-    },
     "MENU": {
       "CATALOG": "KATALOG",
       "CATEGORIES": "Kategorije Proizvoda",

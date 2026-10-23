@@ -14,22 +14,22 @@
             @if (auth.isAdmin()) {
             <mat-chip class="role-chip admin">
               <mat-icon>admin_panel_settings</mat-icon>
-              {{ 'ADMIN_PANEL.ROLES.ADMIN' | translate }}
+              {{ 'ROLES.ADMIN' | translate }}
             </mat-chip>
             } @else if (auth.isReceptionist()) {
             <mat-chip class="role-chip receptionist">
               <mat-icon>room_service</mat-icon>
-              {{ 'ADMIN_PANEL.ROLES.RECEPTIONIST' | translate }}
+              {{ 'ROLES.RECEPTIONIST' | translate }}
             </mat-chip>
             } @else if (auth.isKitchenStaff()) {
             <mat-chip class="role-chip kitchen-staff">
               <mat-icon>restaurant</mat-icon>
-              {{ 'ADMIN_PANEL.ROLES.KITCHEN_STAFF' | translate }}
+              {{ 'ROLES.KITCHEN_STAFF' | translate }}
             </mat-chip>
             } @else if (auth.isStudent()) {
             <mat-chip class="role-chip student">
               <mat-icon>school</mat-icon>
-              {{ 'ADMIN_PANEL.ROLES.STUDENT' | translate }}
+              {{ 'ROLES.STUDENT' | translate }}
             </mat-chip>
             }
           </div>
