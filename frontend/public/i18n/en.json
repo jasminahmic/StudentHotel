@@ -5,14 +5,33 @@
   },
   "AUTH": {
     "LOGIN": {
-      "TITLE": "Login",
+      "HERO_TITLE": "Your home while you study",
+      "HERO_TEXT": "One place for rooms, monthly payments and meals at the student hotel.",
+      "FEATURE_ROOMS": "Rooms, move-in and move-out",
+      "FEATURE_PAYMENTS": "Online payment of monthly charges",
+      "FEATURE_MEALS": "Meals and meal cards",
+      "FOOTER": "StudentHotel – RS1 2025/26",
+      "BACK_HOME": "Back to home page",
+      "TITLE": "Welcome back",
+      "SUBTITLE": "Log in with the account you got from the student hotel.",
       "EMAIL_LABEL": "Email",
-      "EMAIL_PLACEHOLDER": "Enter email",
+      "EMAIL_PLACEHOLDER": "name@example.com",
+      "EMAIL_REQUIRED": "Email is required",
+      "EMAIL_INVALID": "Enter a valid email address",
+      "EMAIL_TOO_LONG": "Email can be up to 200 characters long",
       "PASSWORD_LABEL": "Password",
       "PASSWORD_PLACEHOLDER": "Enter password",
-      "REMEMBER_ME": "Remember me",
-      "BUTTON": "Login",
-      "LOADING": "Logging in..."
+      "PASSWORD_REQUIRED": "Password is required",
+      "PASSWORD_TOO_SHORT": "Password must be at least 6 characters long",
+      "SHOW_PASSWORD": "Show password",
+      "HIDE_PASSWORD": "Hide password",
+      "REMEMBER_ME": "Keep me logged in",
+      "BUTTON": "Log in",
+      "LOADING": "Logging in...",
+      "ERROR_INVALID": "Wrong email or password.",
+      "ERROR_SERVER": "The server is not available. Please try again later.",
+      "NO_ACCOUNT": "No account? Accounts are created by the student hotel administration.",
+      "DEMO_TITLE": "Test accounts (development only)"
     },
     "LOGOUT": {
       "TITLE": "Logout",
@@ -20,14 +39,24 @@
       "REDIRECT_IN": "Redirecting in {{seconds}}s"
     }
   },
+  "ROLES": {
+    "ADMIN": "Administrator",
+    "RECEPTIONIST": "Reception",
+    "STUDENT": "Student",
+    "KITCHEN_STAFF": "Kitchen"
+  },
+  "SHELL": {
+    "LOGOUT": "Log out"
+  },
+  "HOME": {
+    "WELCOME": "Welcome!",
+    "LOGGED_IN_AS": "You are logged in as",
+    "RECEPTION_TEXT": "This is the reception start page. Rooms, move-ins and payments will appear here.",
+    "STUDENT_TEXT": "This is your student page. Your room, monthly charges and payments will appear here.",
+    "KITCHEN_TEXT": "This is the kitchen start page. Menus and meals will appear here."
+  },
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
-    "ROLES": {
-      "ADMIN": "Administrator",
-      "RECEPTIONIST": "Receptionist",
-      "STUDENT": "Student",
-      "KITCHEN_STAFF": "Kitchen staff"
-    },
     "MENU": {
       "CATALOG": "CATALOG",
       "CATEGORIES": "Product Categories",

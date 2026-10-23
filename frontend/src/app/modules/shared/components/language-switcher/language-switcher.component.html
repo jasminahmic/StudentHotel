@@ -1,0 +1,17 @@
+<button mat-button type="button" class="lang-button" [matMenuTriggerFor]="langMenu">
+  <span class="flag">{{ current?.flag }}</span>
+  <span class="code">{{ currentLang | uppercase }}</span>
+  <mat-icon iconPositionEnd>expand_more</mat-icon>
+</button>
+
+<mat-menu #langMenu="matMenu" xPosition="before">
+  @for (lang of languages; track lang.code) {
+    <button mat-menu-item type="button" (click)="switchLanguage(lang.code)">
+      <span class="flag">{{ lang.flag }}</span>
+      <span>{{ lang.name }}</span>
+      @if (lang.code === currentLang) {
+        <mat-icon class="check">check</mat-icon>
+      }
+    </button>
+  }
+</mat-menu>

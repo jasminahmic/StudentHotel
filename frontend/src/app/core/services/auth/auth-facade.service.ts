@@ -60,11 +60,12 @@ export class AuthFacadeService {
   /**
    * Login korisnika (email + password).
    * Snima tokene u storage, dekodira JWT i popunjava current user state.
+   * rememberMe = true → tokeni ostaju i nakon zatvaranja browsera.
    */
-  login(payload: LoginCommand): Observable<void> {
+  login(payload: LoginCommand, rememberMe = false): Observable<void> {
     return this.api.login(payload).pipe(
       tap((response: LoginCommandDto) => {
-        this.storage.saveLogin(response);           // access + refresh + expiries
+        this.storage.saveLogin(response, rememberMe); // access + refresh + expiry
         this.decodeAndSetUser(response.accessToken); // popuni _currentUser
       }),
       map(() => void 0)
@@ -107,11 +108,11 @@ export class AuthFacadeService {
   }
 
   /**
-   * Utility za guardove/interceptore – očisti auth state i prebaci na /login.
+   * Utility za guardove/interceptore – očisti auth state i prebaci na /auth/login.
    */
   redirectToLogin(): void {
     this.clearUserState();
-    this.router.navigate(['/login']);
+    this.router.navigate(['/auth/login']);
   }
 
   // =========================================================

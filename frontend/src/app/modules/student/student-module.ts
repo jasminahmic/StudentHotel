@@ -1,6 +1,6 @@
 import {NgModule} from '@angular/core';
 
-import {ClientRoutingModule} from './client-routing-module';
+import {StudentRoutingModule} from './student-routing-module';
 import {SharedModule} from '../shared/shared-module';
 
 
@@ -8,7 +8,7 @@ import {SharedModule} from '../shared/shared-module';
   declarations: [],
   imports: [
     SharedModule,
-    ClientRoutingModule
+    StudentRoutingModule
   ]
 })
-export class ClientModule { }
+export class StudentModule { }

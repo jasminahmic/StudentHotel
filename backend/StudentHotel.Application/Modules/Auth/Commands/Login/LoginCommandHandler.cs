@@ -10,13 +10,17 @@ public sealed class LoginCommandHandler(
     {
         var email = request.Email.Trim().ToLowerInvariant();
 
+        // Same message for "unknown user" and "wrong password",
+        // so nobody can find out which e-mails exist in the system.
+        const string invalidCredentials = "Invalid email or password.";
+
         var user = await ctx.Users
             .FirstOrDefaultAsync(x => x.Email.ToLower() == email && x.IsEnabled && !x.IsDeleted, ct)
-            ?? throw new StudentHotelNotFoundException("Korisnik nije pronađen ili je onemogućen.");
+            ?? throw new StudentHotelConflictException(invalidCredentials);
 
         var verify = hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
         if (verify == PasswordVerificationResult.Failed)
-            throw new StudentHotelConflictException("Pogrešni kredencijali.");
+            throw new StudentHotelConflictException(invalidCredentials);
 
         var tokens = jwt.IssueTokens(user);
 

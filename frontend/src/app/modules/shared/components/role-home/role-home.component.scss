@@ -1,0 +1,55 @@
+$teal: #1f5b6b;
+$teal-light: #e7f1f3;
+$amber: #f2a541;
+$text-muted: #5f7178;
+
+.welcome-card {
+  max-width: 640px;
+  margin: 40px auto 0;
+  padding: 40px 32px;
+  border-radius: 20px;
+  text-align: center;
+
+  h1 {
+    margin: 16px 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+}
+
+.welcome-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: $teal-light;
+  color: $teal;
+
+  mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.logged-in-as {
+  color: $text-muted;
+}
+
+.role-chip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: $amber;
+  color: #123842;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.text {
+  margin: 16px 0 0;
+  line-height: 1.6;
+}
