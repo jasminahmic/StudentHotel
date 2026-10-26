@@ -46,7 +46,23 @@
     "KITCHEN_STAFF": "Kitchen"
   },
   "SHELL": {
-    "LOGOUT": "Log out"
+    "MENU": "Menu",
+    "LOGOUT": "Log out",
+    "LOGOUT_TITLE": "Log out",
+    "LOGOUT_MESSAGE": "Are you sure you want to log out?"
+  },
+  "MENU": {
+    "SECTIONS": {
+      "ACCOMMODATION": "Accommodation",
+      "SYSTEM": "System",
+      "TEMPLATE": "Template examples"
+    },
+    "HOME": "Home",
+    "ROOMS": "Rooms",
+    "SETTINGS": "Settings",
+    "CATEGORIES": "Product categories",
+    "PRODUCTS": "Products",
+    "ORDERS": "Orders"
   },
   "HOME": {
     "WELCOME": "Welcome!",
@@ -54,21 +70,6 @@
     "RECEPTION_TEXT": "This is the reception start page. Rooms, move-ins and payments will appear here.",
     "STUDENT_TEXT": "This is your student page. Your room, monthly charges and payments will appear here.",
     "KITCHEN_TEXT": "This is the kitchen start page. Menus and meals will appear here."
-  },
-  "ADMIN_PANEL": {
-    "TITLE": "Admin Panel",
-    "MENU": {
-      "ACCOMMODATION": "ACCOMMODATION",
-      "ROOMS": "Rooms",
-      "CATALOG": "CATALOG",
-      "CATEGORIES": "Product Categories",
-      "PRODUCTS": "Products",
-      "ORDERS_SECTION": "ORDERS",
-      "ORDERS": "Orders Overview",
-      "SYSTEM": "SYSTEM",
-      "SETTINGS": "Settings",
-      "LOGOUT": "Logout"
-    }
   },
   "ROOMS": {
     "TITLE": "Rooms",
@@ -432,7 +433,8 @@
     "SHOWING": "Showing",
     "TO": "to",
     "RESULTS": "results",
-    "NO_ITEMS": "No items to display"
+    "NO_ITEMS": "No items to display",
+    "TOTAL": "Total"
   },
   "VALIDATION": {
     "REQUIRED": "This field is required",

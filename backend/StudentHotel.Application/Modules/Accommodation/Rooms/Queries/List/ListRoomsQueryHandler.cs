@@ -1,8 +1,21 @@
+using System.Linq.Expressions;
+
 namespace StudentHotel.Application.Modules.Accommodation.Rooms.Queries.List;
 
 public sealed class ListRoomsQueryHandler(IAppDbContext ctx)
     : IRequestHandler<ListRoomsQuery, PageResult<ListRoomsQueryDto>>
 {
+    // Columns the client may sort by (names match the table columns in the frontend)
+    private static readonly Dictionary<string, Expression<Func<RoomEntity, object>>> SortColumns =
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["roomNumber"] = x => x.RoomNumber,
+            ["floor"] = x => x.Floor,
+            ["capacity"] = x => x.Capacity,
+            ["hasPrivateBathroom"] = x => x.HasPrivateBathroom,
+            ["isActive"] = x => x.IsActive,
+        };
+
     public async Task<PageResult<ListRoomsQueryDto>> Handle(
         ListRoomsQuery request, CancellationToken ct)
     {
@@ -26,8 +39,9 @@ public sealed class ListRoomsQueryHandler(IAppDbContext ctx)
         if (request.IsActive is not null)
             q = q.Where(x => x.IsActive == request.IsActive);
 
+        // Room number is unique, so ThenBy gives a stable order between pages
         var projectedQuery = q
-            .OrderBy(x => x.Floor)
+            .SortByColumn(request.SortBy, request.SortDescending, SortColumns, defaultColumn: "floor")
             .ThenBy(x => x.RoomNumber)
             .Select(x => new ListRoomsQueryDto
             {

@@ -1,12 +1,19 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { map } from 'rxjs';
 import { AuthFacadeService } from '../../../../core/services/auth/auth-facade.service';
+import { AppArea, AreaMenu, ROLE_MENUS } from '../../../../core/navigation/role-menus';
+import { DialogHelperService } from '../../services/dialog-helper.service';
+import { DialogButton } from '../../models/dialog-config.model';
 
 /**
- * Page frame for the reception, student and kitchen areas:
- * top bar (brand, area name, language, user, logout) + router outlet.
+ * Page frame for every role area (admin, reception, student, kitchen):
+ * top bar (brand, area name, language, user, logout) + side menu + router outlet.
+ * On small screens the menu is hidden and opens with the menu button.
  *
- * Route data: { titleKey: 'ROLES.RECEPTIONIST' }
+ * Route data: { area: 'reception' } -> menu from ROLE_MENUS
  */
 @Component({
   selector: 'app-role-shell',
@@ -16,7 +23,27 @@ import { AuthFacadeService } from '../../../../core/services/auth/auth-facade.se
 })
 export class RoleShellComponent {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private dialogHelper = inject(DialogHelperService);
   auth = inject(AuthFacadeService);
 
-  titleKey: string = this.route.snapshot.data['titleKey'] ?? '';
+  menu: AreaMenu = ROLE_MENUS[this.route.snapshot.data['area'] as AppArea];
+
+  /** true on phones and small tablets: the menu slides over the page instead of staying open. */
+  isSmallScreen = toSignal(
+    inject(BreakpointObserver)
+      .observe('(max-width: 959.98px)')
+      .pipe(map((state) => state.matches)),
+    { initialValue: false }
+  );
+
+  onLogout(): void {
+    this.dialogHelper
+      .confirm('SHELL.LOGOUT_TITLE', 'SHELL.LOGOUT_MESSAGE', undefined, 'logout')
+      .subscribe((result) => {
+        if (result?.button === DialogButton.YES) {
+          this.router.navigate(['/auth/logout']);
+        }
+      });
+  }
 }

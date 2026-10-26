@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import { ProductsComponent } from './catalogs/products/products.component';
 import { ProductsAddComponent } from './catalogs/products/products-add/products-add.component';
 import { ProductsEditComponent } from './catalogs/products/products-edit/products-edit.component';
@@ -10,11 +9,13 @@ import {AdminOrdersComponent} from './orders/admin-orders.component';
 import {AdminSettingsComponent} from './admin-settings/admin-settings.component';
 import { RoomsComponent } from './accommodation/rooms/rooms.component';
 import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upsert.component';
+import { RoleShellComponent } from '../shared/components/role-shell/role-shell.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: AdminLayoutComponent,
+    component: RoleShellComponent,
+    data: { area: 'admin' },
     children: [
       // ROOMS
       {
