@@ -1,11 +1,15 @@
 $teal-dark: #123842;
 $teal: #1f5b6b;
 $amber: #f2a541;
+$teal-light: #e7f1f3;
 $page-bg: #f4f7f8;
 $white: #ffffff;
+$text-muted: #5f7178;
+$border: #dfe8ea;
+$nav-width: 248px;
 
 .shell {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   background: $page-bg;
@@ -85,11 +89,52 @@ $white: #ffffff;
   }
 }
 
-.shell-content {
+// Toolbar stays on top, only the page under it scrolls
+.shell-body {
   flex: 1;
-  padding: 32px 24px;
+  background: $page-bg;
+}
 
-  @media (max-width: 600px) {
-    padding: 16px;
+.shell-nav {
+  width: $nav-width;
+  border-right: 1px solid $border;
+  background: $white;
+
+  mat-nav-list {
+    padding: 12px;
   }
+
+  .nav-section-title {
+    padding: 16px 12px 6px;
+    color: $text-muted;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  a[mat-list-item] {
+    margin-bottom: 4px;
+    border-radius: 10px;
+
+    mat-icon[matListItemIcon] {
+      color: $text-muted;
+    }
+
+    &.active {
+      background: $teal-light;
+      box-shadow: inset 4px 0 0 $amber;
+
+      mat-icon[matListItemIcon],
+      span[matListItemTitle] {
+        color: $teal-dark;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// Each page sets its own padding
+.shell-content {
+  background: $page-bg;
 }
