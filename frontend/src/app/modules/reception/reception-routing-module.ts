@@ -7,7 +7,7 @@ const routes: Routes = [
   {
     path: '',
     component: RoleShellComponent,
-    data: { titleKey: 'ROLES.RECEPTIONIST' },
+    data: { area: 'reception' },
     children: [
       {
         path: '',

@@ -4,7 +4,6 @@ import {AdminRoutingModule} from './admin-routing-module';
 import {ProductsComponent} from './catalogs/products/products.component';
 import {ProductsAddComponent} from './catalogs/products/products-add/products-add.component';
 import {ProductsEditComponent} from './catalogs/products/products-edit/products-edit.component';
-import {AdminLayoutComponent} from './admin-layout/admin-layout.component';
 import {ProductCategoriesComponent} from './catalogs/product-categories/product-categories.component';
 import {
   ProductCategoryUpsertComponent
@@ -23,7 +22,6 @@ import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upse
     ProductsComponent,
     ProductsAddComponent,
     ProductsEditComponent,
-    AdminLayoutComponent,
     ProductCategoriesComponent,
     ProductCategoryUpsertComponent,
     AdminOrdersComponent,

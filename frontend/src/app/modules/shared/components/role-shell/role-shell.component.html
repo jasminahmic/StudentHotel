@@ -1,13 +1,22 @@
 <div class="shell">
   <mat-toolbar class="shell-toolbar">
+    @if (isSmallScreen()) {
+      <button
+        mat-icon-button
+        type="button"
+        (click)="sidenav.toggle()"
+        [attr.aria-label]="'SHELL.MENU' | translate"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+    }
+
     <a routerLink="/" class="brand">
       <span class="brand-mark"><mat-icon>apartment</mat-icon></span>
       <span class="brand-name">StudentHotel</span>
     </a>
 
-    @if (titleKey) {
-      <span class="area">{{ titleKey | translate }}</span>
-    }
+    <span class="area">{{ menu.titleKey | translate }}</span>
 
     <span class="spacer"></span>
 
@@ -18,13 +27,43 @@
       <span class="email">{{ auth.currentUser()?.email }}</span>
     </span>
 
-    <a mat-stroked-button routerLink="/auth/logout" class="logout-button">
+    <button mat-stroked-button type="button" class="logout-button" (click)="onLogout()">
       <mat-icon>logout</mat-icon>
       <span class="logout-text">{{ 'SHELL.LOGOUT' | translate }}</span>
-    </a>
+    </button>
   </mat-toolbar>
 
-  <main class="shell-content">
-    <router-outlet></router-outlet>
-  </main>
+  <mat-sidenav-container class="shell-body">
+    <mat-sidenav
+      #sidenav
+      class="shell-nav"
+      [mode]="isSmallScreen() ? 'over' : 'side'"
+      [opened]="!isSmallScreen()"
+    >
+      <mat-nav-list>
+        @for (section of menu.sections; track $index) {
+          @if (section.titleKey) {
+            <div class="nav-section-title">{{ section.titleKey | translate }}</div>
+          }
+
+          @for (item of section.items; track item.route) {
+            <a
+              mat-list-item
+              [routerLink]="item.route"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+              (click)="isSmallScreen() && sidenav.close()"
+            >
+              <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+              <span matListItemTitle>{{ item.labelKey | translate }}</span>
+            </a>
+          }
+        }
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="shell-content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
 </div>

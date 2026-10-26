@@ -49,6 +49,9 @@ export class RoomsComponent
     super();
     this.request = new ListRoomsRequest();
     this.request.paging.pageSize = 10;
+    // Same as the backend default; the table header shows the arrow on "Floor"
+    this.request.sortBy = 'floor';
+    this.request.sortDescending = false;
   }
 
   ngOnInit(): void {

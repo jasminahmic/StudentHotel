@@ -46,7 +46,23 @@
     "KITCHEN_STAFF": "Kuhinja"
   },
   "SHELL": {
-    "LOGOUT": "Odjava"
+    "MENU": "Meni",
+    "LOGOUT": "Odjava",
+    "LOGOUT_TITLE": "Odjava",
+    "LOGOUT_MESSAGE": "Da li ste sigurni da se želite odjaviti?"
+  },
+  "MENU": {
+    "SECTIONS": {
+      "ACCOMMODATION": "Smještaj",
+      "SYSTEM": "Sistem",
+      "TEMPLATE": "Primjeri iz templatea"
+    },
+    "HOME": "Početna",
+    "ROOMS": "Sobe",
+    "SETTINGS": "Postavke",
+    "CATEGORIES": "Kategorije proizvoda",
+    "PRODUCTS": "Proizvodi",
+    "ORDERS": "Narudžbe"
   },
   "HOME": {
     "WELCOME": "Dobrodošli!",
@@ -54,21 +70,6 @@
     "RECEPTION_TEXT": "Ovo je početna stranica recepcije. Ovdje će se pojaviti sobe, useljenja i plaćanja.",
     "STUDENT_TEXT": "Ovo je vaša studentska stranica. Ovdje će se pojaviti vaša soba, mjesečna zaduženja i plaćanja.",
     "KITCHEN_TEXT": "Ovo je početna stranica kuhinje. Ovdje će se pojaviti jelovnici i obroci."
-  },
-  "ADMIN_PANEL": {
-    "TITLE": "Admin Panel",
-    "MENU": {
-      "ACCOMMODATION": "SMJEŠTAJ",
-      "ROOMS": "Sobe",
-      "CATALOG": "KATALOG",
-      "CATEGORIES": "Kategorije Proizvoda",
-      "PRODUCTS": "Proizvodi",
-      "ORDERS_SECTION": "NARUDŽBE",
-      "ORDERS": "Pregled Narudžbi",
-      "SYSTEM": "SISTEM",
-      "SETTINGS": "Postavke",
-      "LOGOUT": "Odjava"
-    }
   },
   "ROOMS": {
     "TITLE": "Sobe",
@@ -432,7 +433,8 @@
     "SHOWING": "Prikazano",
     "TO": "do",
     "RESULTS": "rezultata",
-    "NO_ITEMS": "Nema stavki za prikaz"
+    "NO_ITEMS": "Nema stavki za prikaz",
+    "TOTAL": "Ukupno"
   },
   "VALIDATION": {
     "REQUIRED": "Ovo polje je obavezno",

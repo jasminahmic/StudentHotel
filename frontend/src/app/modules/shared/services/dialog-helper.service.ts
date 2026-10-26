@@ -22,6 +22,7 @@ export class DialogHelperService {
   open(config: DialogConfig): Observable<DialogResult | undefined> {
     const dialogRef = this.dialog.open(FitConfirmDialogComponent, {
       width: config.width || '450px',
+      maxWidth: '95vw', // fits on phones
       disableClose: config.disableClose || false,
       data: config,
       panelClass: 'custom-dialog-container'
