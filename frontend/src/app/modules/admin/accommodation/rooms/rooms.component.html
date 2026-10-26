@@ -1,0 +1,161 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="title">
+      <span class="title-icon"><mat-icon>meeting_room</mat-icon></span>
+      <div>
+        <h1>{{ 'ROOMS.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'ROOMS.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+
+    <button mat-flat-button color="primary" class="new-button" (click)="onCreate()">
+      <mat-icon>add</mat-icon>
+      {{ 'ROOMS.NEW_ROOM' | translate }}
+    </button>
+  </div>
+
+  <!-- Filters (5) -->
+  <div class="filters-card">
+    <mat-form-field appearance="outline" class="filter search">
+      <mat-label>{{ 'ROOMS.FILTERS.ROOM_NUMBER' | translate }}</mat-label>
+      <input
+        matInput
+        [placeholder]="'ROOMS.FILTERS.ROOM_NUMBER_PLACEHOLDER' | translate"
+        [(ngModel)]="request.search"
+        (ngModelChange)="typedFilterChange$.next()"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'ROOMS.FILTERS.FLOOR' | translate }}</mat-label>
+      <input
+        matInput
+        type="number"
+        min="0"
+        [(ngModel)]="request.floor"
+        (ngModelChange)="typedFilterChange$.next()"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'ROOMS.FILTERS.CAPACITY' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.capacity" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        <mat-option *ngFor="let c of capacityOptions" [value]="c">
+          {{ (c === 1 ? 'ROOMS.BED_ONE' : 'ROOMS.BED_MANY') | translate : { count: c } }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'ROOMS.FILTERS.BATHROOM' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.hasPrivateBathroom" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        <mat-option [value]="true">{{ 'ROOMS.BATHROOM_PRIVATE' | translate }}</mat-option>
+        <mat-option [value]="false">{{ 'ROOMS.BATHROOM_SHARED' | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'ROOMS.FILTERS.STATUS' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.isActive" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        <mat-option [value]="true">{{ 'ROOMS.STATUS_ACTIVE' | translate }}</mat-option>
+        <mat-option [value]="false">{{ 'ROOMS.STATUS_INACTIVE' | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button class="clear-button" (click)="onClearFilters()" [disabled]="!hasFilters">
+      <mat-icon>filter_alt_off</mat-icon>
+      {{ 'ROOMS.FILTERS.CLEAR' | translate }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!isLoading && errorMessage" class="error">
+    <mat-icon>error_outline</mat-icon>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Table -->
+  <div class="table-card" *ngIf="!errorMessage">
+    <mat-progress-bar *ngIf="isLoading" mode="indeterminate"></mat-progress-bar>
+
+    <!-- Scrolls sideways on small screens, so no column (e.g. actions) gets cut off -->
+    <div class="table-scroll">
+      <table mat-table [dataSource]="items">
+        <ng-container matColumnDef="roomNumber">
+          <th mat-header-cell *matHeaderCellDef>{{ 'ROOMS.TABLE.ROOM_NUMBER' | translate }}</th>
+          <td mat-cell *matCellDef="let room">
+            <span class="room-number">{{ room.roomNumber }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="floor">
+          <th mat-header-cell *matHeaderCellDef>{{ 'ROOMS.TABLE.FLOOR' | translate }}</th>
+          <td mat-cell *matCellDef="let room">
+            {{ room.floor === 0 ? ('ROOMS.GROUND_FLOOR' | translate) : room.floor }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="capacity">
+          <th mat-header-cell *matHeaderCellDef>{{ 'ROOMS.TABLE.CAPACITY' | translate }}</th>
+          <td mat-cell *matCellDef="let room">
+            <span class="beds">
+              <mat-icon>bed</mat-icon>
+              {{ (room.capacity === 1 ? 'ROOMS.BED_ONE' : 'ROOMS.BED_MANY') | translate : { count: room.capacity } }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="hasPrivateBathroom">
+          <th mat-header-cell *matHeaderCellDef>{{ 'ROOMS.TABLE.BATHROOM' | translate }}</th>
+          <td mat-cell *matCellDef="let room">
+            {{ (room.hasPrivateBathroom ? 'ROOMS.BATHROOM_PRIVATE' : 'ROOMS.BATHROOM_SHARED') | translate }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="isActive">
+          <th mat-header-cell *matHeaderCellDef>{{ 'ROOMS.TABLE.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let room">
+            <span class="status" [class.inactive]="!room.isActive">
+              {{ (room.isActive ? 'ROOMS.STATUS_ACTIVE' : 'ROOMS.STATUS_INACTIVE') | translate }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="actions-col">{{ 'ROOMS.TABLE.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let room" class="actions-col">
+            <div class="row-actions">
+              <button mat-icon-button (click)="onEdit(room)" [matTooltip]="'ROOMS.ACTIONS.EDIT_TOOLTIP' | translate">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                class="delete"
+                (click)="onDelete(room)"
+                [matTooltip]="'ROOMS.ACTIONS.DELETE_TOOLTIP' | translate"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            {{ (hasFilters ? 'ROOMS.NO_DATA_FILTER' : 'ROOMS.NO_DATA') | translate }}
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <app-fit-paginator-bar [vm]="this" />
+  </div>
+</div>

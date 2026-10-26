@@ -6,6 +6,7 @@ global using MediatR;
 global using FluentValidation;
 global using StudentHotel.Application.Abstractions;
 global using StudentHotel.Domain.Entities.Catalog;
+global using StudentHotel.Domain.Entities.Accommodation;
 global using StudentHotel.Application.Common;
 global using Microsoft.EntityFrameworkCore;
 global using System.Text.Json.Serialization;

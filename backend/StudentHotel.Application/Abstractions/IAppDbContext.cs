@@ -13,5 +13,7 @@ public interface IAppDbContext
     DbSet<OrderEntity> Orders{ get; }
     DbSet<OrderItemEntity> OrderItems { get; }
 
+    DbSet<RoomEntity> Rooms { get; }
+
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

@@ -58,6 +58,8 @@
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
     "MENU": {
+      "ACCOMMODATION": "SMJEŠTAJ",
+      "ROOMS": "Sobe",
       "CATALOG": "KATALOG",
       "CATEGORIES": "Kategorije Proizvoda",
       "PRODUCTS": "Proizvodi",
@@ -66,6 +68,73 @@
       "SYSTEM": "SISTEM",
       "SETTINGS": "Postavke",
       "LOGOUT": "Odjava"
+    }
+  },
+  "ROOMS": {
+    "TITLE": "Sobe",
+    "SUBTITLE": "Sobe studentskog hotela",
+    "NEW_ROOM": "Nova soba",
+    "NO_DATA": "Još nema soba",
+    "NO_DATA_FILTER": "Nijedna soba ne odgovara filterima",
+    "ERROR_LOAD": "Sobe nije moguće učitati.",
+    "ERROR_NOT_FOUND": "Soba nije pronađena.",
+    "GROUND_FLOOR": "Prizemlje",
+    "BED_ONE": "1 krevet",
+    "BED_MANY": "{{count}} kreveta",
+    "BATHROOM_PRIVATE": "Vlastito",
+    "BATHROOM_SHARED": "Zajedničko",
+    "STATUS_ACTIVE": "Aktivna",
+    "STATUS_INACTIVE": "Neaktivna",
+    "FILTERS": {
+      "ROOM_NUMBER": "Broj sobe",
+      "ROOM_NUMBER_PLACEHOLDER": "npr. 101",
+      "FLOOR": "Sprat",
+      "CAPACITY": "Kreveta",
+      "BATHROOM": "Kupatilo",
+      "STATUS": "Status",
+      "CLEAR": "Očisti filtere"
+    },
+    "TABLE": {
+      "ROOM_NUMBER": "Soba",
+      "FLOOR": "Sprat",
+      "CAPACITY": "Kreveta",
+      "BATHROOM": "Kupatilo",
+      "STATUS": "Status",
+      "ACTIONS": "Akcije"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Uredi sobu",
+      "DELETE_TOOLTIP": "Obriši sobu"
+    },
+    "ADD": {
+      "TITLE": "Nova soba"
+    },
+    "EDIT": {
+      "TITLE": "Uređivanje sobe"
+    },
+    "FORM": {
+      "ROOM_NUMBER": "Broj sobe",
+      "ROOM_NUMBER_PLACEHOLDER": "npr. 101 ili 2A",
+      "ROOM_NUMBER_PATTERN": "Dozvoljena su samo slova, brojevi i '-'",
+      "ROOM_NUMBER_TAKEN": "Soba s ovim brojem već postoji",
+      "CHECKING": "Provjera broja sobe...",
+      "FLOOR": "Sprat",
+      "FLOOR_HINT": "0 = prizemlje",
+      "CAPACITY": "Broj kreveta",
+      "HAS_PRIVATE_BATHROOM": "Vlastito kupatilo",
+      "IS_ACTIVE": "Soba je aktivna",
+      "IS_ACTIVE_HINT": "U neaktivnu sobu (npr. u renoviranju) ne useljavaju se novi studenti.",
+      "NOTE": "Napomena",
+      "NOTE_PLACEHOLDER": "Interna napomena, npr. treba novi prozor"
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati sobu \"{{name}}\"?",
+      "SUCCESS_CREATE": "Soba je kreirana.",
+      "SUCCESS_UPDATE": "Soba je ažurirana.",
+      "SUCCESS_DELETE": "Soba je obrisana.",
+      "ERROR_CREATE": "Sobu nije moguće kreirati.",
+      "ERROR_UPDATE": "Sobu nije moguće ažurirati.",
+      "ERROR_DELETE": "Sobu nije moguće obrisati."
     }
   },
   "PRODUCT_CATEGORIES": {

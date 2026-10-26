@@ -60,6 +60,18 @@
 
     <!-- NAVIGATION MENU -->
     <mat-nav-list>
+      <!-- ACCOMMODATION SECTION -->
+      <div class="nav-section-title">
+        {{ 'ADMIN_PANEL.MENU.ACCOMMODATION' | translate }}
+      </div>
+
+      <a mat-list-item routerLink="/admin/rooms" routerLinkActive="active">
+        <mat-icon matListItemIcon>meeting_room</mat-icon>
+        <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.ROOMS' | translate }}</span>
+      </a>
+
+      <mat-divider></mat-divider>
+
       <!-- CATALOG SECTION -->
       <div class="nav-section-title">
         {{ 'ADMIN_PANEL.MENU.CATALOG' | translate }}
