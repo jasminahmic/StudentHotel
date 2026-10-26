@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using StudentHotel.Domain.Entities.Catalog;
+using StudentHotel.Domain.Entities.Accommodation;
 using StudentHotel.Domain.Entities.Sales;
 using StudentHotel.Domain.Entities.Identity;
 
@@ -22,6 +23,44 @@ public static class DynamicDataSeeder
         await SeedUsersAsync(context);
         await SeedProductsAsync(context);
         await SeedOrdersAsync(context);
+        await SeedRoomsAsync(context);
+    }
+
+    /// <summary>
+    /// Creates demo rooms: floors 0-3, 6 rooms per floor, mixed capacity and bathrooms.
+    /// </summary>
+    private static async Task SeedRoomsAsync(DatabaseContext context)
+    {
+        if (await context.Rooms.AnyAsync())
+            return;
+
+        var rooms = new List<RoomEntity>();
+
+        for (int floor = 0; floor <= 3; floor++)
+        {
+            for (int i = 1; i <= 6; i++)
+            {
+                rooms.Add(new RoomEntity
+                {
+                    RoomNumber = $"{floor}{i:D2}",           // 001, 002 ... 306
+                    Floor = floor,
+                    Capacity = i <= 2 ? 1 : i <= 4 ? 2 : 3,   // 1, 1, 2, 2, 3, 3
+                    HasPrivateBathroom = i % 2 == 0,
+                    IsActive = true,
+                    CreatedAtUtc = DateTime.UtcNow
+                });
+            }
+        }
+
+        // One room under repair, to show the "inactive" filter
+        var underRepair = rooms.First(r => r.RoomNumber == "205");
+        underRepair.IsActive = false;
+        underRepair.Note = "Under repair (water damage).";
+
+        context.Rooms.AddRange(rooms);
+        await context.SaveChangesAsync();
+
+        Console.WriteLine($"✅ Dynamic seed: {rooms.Count} rooms added.");
     }
 
     private static async Task SeedProductCategoriesAsync(DatabaseContext context)

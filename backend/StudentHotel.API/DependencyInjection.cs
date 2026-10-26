@@ -1,4 +1,5 @@
 ﻿using StudentHotel.Infrastructure.Common;
+using StudentHotel.Shared.Constants;
 using StudentHotel.Shared.Dtos;
 using StudentHotel.Shared.Options;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -68,6 +69,12 @@ public static class DependencyInjection
             o.FallbackPolicy = new AuthorizationPolicyBuilder()
                 .RequireAuthenticatedUser()
                 .Build();
+
+            // Role policies read the boolean role claims from the JWT (see JwtTokenService)
+            o.AddPolicy(AuthPolicies.Admin, p => p.RequireClaim("is_admin", "true"));
+            o.AddPolicy(AuthPolicies.AdminOrReceptionist, p => p.RequireAssertion(ctx =>
+                ctx.User.HasClaim("is_admin", "true") ||
+                ctx.User.HasClaim("is_receptionist", "true")));
         });
 
         // Swagger with Bearer auth
