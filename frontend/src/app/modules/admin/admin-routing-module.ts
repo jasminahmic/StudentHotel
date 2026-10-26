@@ -8,12 +8,28 @@ import { ProductsEditComponent } from './catalogs/products/products-edit/product
 import { ProductCategoriesComponent } from './catalogs/product-categories/product-categories.component';
 import {AdminOrdersComponent} from './orders/admin-orders.component';
 import {AdminSettingsComponent} from './admin-settings/admin-settings.component';
+import { RoomsComponent } from './accommodation/rooms/rooms.component';
+import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upsert.component';
 
 const routes: Routes = [
   {
     path: '',
     component: AdminLayoutComponent,
     children: [
+      // ROOMS
+      {
+        path: 'rooms',
+        component: RoomsComponent,
+      },
+      {
+        path: 'rooms/add',
+        component: RoomUpsertComponent,
+      },
+      {
+        path: 'rooms/:id/edit',
+        component: RoomUpsertComponent,
+      },
+
       // PRODUCTS
       {
         path: 'products',
@@ -45,10 +61,10 @@ const routes: Routes = [
       },
 
 
-      // default admin route → /admin/products
+      // default admin route → /admin/rooms
       {
         path: '',
-        redirectTo: 'products',
+        redirectTo: 'rooms',
         pathMatch: 'full',
       },
     ],

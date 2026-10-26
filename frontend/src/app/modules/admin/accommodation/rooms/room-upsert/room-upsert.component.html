@@ -1,0 +1,122 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>{{ isEditMode ? 'edit' : 'add_home' }}</mat-icon></span>
+    <div>
+      <h1>{{ (isEditMode ? 'ROOMS.EDIT.TITLE' : 'ROOMS.ADD.TITLE') | translate }}</h1>
+      @if (isEditMode && model) {
+        <p class="subtitle">{{ 'ROOMS.TABLE.ROOM_NUMBER' | translate }}: {{ model.roomNumber }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="form-card">
+    @if (form) {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        @if (errorMessage) {
+          <div class="error-banner">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <div class="form-row">
+          <!-- Room number (sync + async validation) -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ROOMS.FORM.ROOM_NUMBER' | translate }}</mat-label>
+            <input
+              matInput
+              formControlName="roomNumber"
+              [placeholder]="'ROOMS.FORM.ROOM_NUMBER_PLACEHOLDER' | translate"
+              maxlength="10"
+            />
+            @if (form.get('roomNumber')?.pending) {
+              <mat-spinner matSuffix diameter="18"></mat-spinner>
+            } @else {
+              <mat-icon matSuffix>tag</mat-icon>
+            }
+            @if (form.get('roomNumber')?.pending) {
+              <mat-hint>{{ 'ROOMS.FORM.CHECKING' | translate }}</mat-hint>
+            }
+            @if (getError('roomNumber'); as e) {
+              <mat-error>{{ e.key | translate : e.params }}</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Floor -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ROOMS.FORM.FLOOR' | translate }}</mat-label>
+            <input matInput type="number" formControlName="floor" min="0" max="20" />
+            <mat-icon matSuffix>stairs</mat-icon>
+            <mat-hint>{{ 'ROOMS.FORM.FLOOR_HINT' | translate }}</mat-hint>
+            @if (getError('floor'); as e) {
+              <mat-error>{{ e.key | translate : e.params }}</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Capacity -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ROOMS.FORM.CAPACITY' | translate }}</mat-label>
+            <mat-select formControlName="capacity">
+              @for (c of capacityOptions; track c) {
+                <mat-option [value]="c">{{ (c === 1 ? 'ROOMS.BED_ONE' : 'ROOMS.BED_MANY') | translate : { count: c } }}</mat-option>
+              }
+            </mat-select>
+            <mat-icon matSuffix>bed</mat-icon>
+            @if (getError('capacity'); as e) {
+              <mat-error>{{ e.key | translate : e.params }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="toggles">
+          <mat-slide-toggle formControlName="hasPrivateBathroom" color="primary">
+            {{ 'ROOMS.FORM.HAS_PRIVATE_BATHROOM' | translate }}
+          </mat-slide-toggle>
+
+          <mat-slide-toggle formControlName="isActive" color="primary">
+            {{ 'ROOMS.FORM.IS_ACTIVE' | translate }}
+          </mat-slide-toggle>
+        </div>
+        <p class="toggle-hint">{{ 'ROOMS.FORM.IS_ACTIVE_HINT' | translate }}</p>
+
+        <!-- Note -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ROOMS.FORM.NOTE' | translate }}</mat-label>
+          <textarea
+            matInput
+            formControlName="note"
+            rows="3"
+            [placeholder]="'ROOMS.FORM.NOTE_PLACEHOLDER' | translate"
+          ></textarea>
+          <mat-hint align="end">{{ form.get('note')?.value?.length || 0 }} / {{ noteMaxLength }}</mat-hint>
+          @if (getError('note'); as e) {
+            <mat-error>{{ e.key | translate : e.params }}</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button type="button" mat-stroked-button (click)="onCancel()" [disabled]="isLoading">
+            <mat-icon>close</mat-icon>
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+
+          <button
+            type="submit"
+            mat-flat-button
+            color="primary"
+            [disabled]="form.invalid || form.pending || isLoading"
+          >
+            <mat-icon>save</mat-icon>
+            {{ (isEditMode ? 'COMMON.UPDATE' : 'COMMON.SAVE') | translate }}
+          </button>
+        </div>
+      </form>
+    } @else if (isLoading) {
+      <div class="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>{{ 'COMMON.LOADING' | translate }}</p>
+      </div>
+    }
+  </div>
+</div>

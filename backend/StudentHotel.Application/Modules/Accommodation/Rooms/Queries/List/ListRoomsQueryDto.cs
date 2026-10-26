@@ -1,0 +1,11 @@
+namespace StudentHotel.Application.Modules.Accommodation.Rooms.Queries.List;
+
+public sealed class ListRoomsQueryDto
+{
+    public required int Id { get; init; }
+    public required string RoomNumber { get; init; }
+    public required int Floor { get; init; }
+    public required int Capacity { get; init; }
+    public required bool HasPrivateBathroom { get; init; }
+    public required bool IsActive { get; init; }
+}

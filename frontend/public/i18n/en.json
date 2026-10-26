@@ -58,6 +58,8 @@
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
     "MENU": {
+      "ACCOMMODATION": "ACCOMMODATION",
+      "ROOMS": "Rooms",
       "CATALOG": "CATALOG",
       "CATEGORIES": "Product Categories",
       "PRODUCTS": "Products",
@@ -66,6 +68,73 @@
       "SYSTEM": "SYSTEM",
       "SETTINGS": "Settings",
       "LOGOUT": "Logout"
+    }
+  },
+  "ROOMS": {
+    "TITLE": "Rooms",
+    "SUBTITLE": "Rooms of the student hotel",
+    "NEW_ROOM": "New room",
+    "NO_DATA": "No rooms yet",
+    "NO_DATA_FILTER": "No rooms match the filters",
+    "ERROR_LOAD": "Rooms could not be loaded.",
+    "ERROR_NOT_FOUND": "Room not found.",
+    "GROUND_FLOOR": "Ground floor",
+    "BED_ONE": "1 bed",
+    "BED_MANY": "{{count}} beds",
+    "BATHROOM_PRIVATE": "Private",
+    "BATHROOM_SHARED": "Shared",
+    "STATUS_ACTIVE": "Active",
+    "STATUS_INACTIVE": "Inactive",
+    "FILTERS": {
+      "ROOM_NUMBER": "Room number",
+      "ROOM_NUMBER_PLACEHOLDER": "e.g. 101",
+      "FLOOR": "Floor",
+      "CAPACITY": "Beds",
+      "BATHROOM": "Bathroom",
+      "STATUS": "Status",
+      "CLEAR": "Clear filters"
+    },
+    "TABLE": {
+      "ROOM_NUMBER": "Room",
+      "FLOOR": "Floor",
+      "CAPACITY": "Beds",
+      "BATHROOM": "Bathroom",
+      "STATUS": "Status",
+      "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Edit room",
+      "DELETE_TOOLTIP": "Delete room"
+    },
+    "ADD": {
+      "TITLE": "New room"
+    },
+    "EDIT": {
+      "TITLE": "Edit room"
+    },
+    "FORM": {
+      "ROOM_NUMBER": "Room number",
+      "ROOM_NUMBER_PLACEHOLDER": "e.g. 101 or 2A",
+      "ROOM_NUMBER_PATTERN": "Use only letters, digits and '-'",
+      "ROOM_NUMBER_TAKEN": "This room number already exists",
+      "CHECKING": "Checking room number...",
+      "FLOOR": "Floor",
+      "FLOOR_HINT": "0 = ground floor",
+      "CAPACITY": "Number of beds",
+      "HAS_PRIVATE_BATHROOM": "Private bathroom",
+      "IS_ACTIVE": "Room is active",
+      "IS_ACTIVE_HINT": "An inactive room (e.g. under repair) gets no new students.",
+      "NOTE": "Note",
+      "NOTE_PLACEHOLDER": "Internal note, e.g. needs a new window"
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Are you sure you want to delete room \"{{name}}\"?",
+      "SUCCESS_CREATE": "Room created.",
+      "SUCCESS_UPDATE": "Room updated.",
+      "SUCCESS_DELETE": "Room deleted.",
+      "ERROR_CREATE": "Room could not be created.",
+      "ERROR_UPDATE": "Room could not be updated.",
+      "ERROR_DELETE": "Room could not be deleted."
     }
   },
   "PRODUCT_CATEGORIES": {
