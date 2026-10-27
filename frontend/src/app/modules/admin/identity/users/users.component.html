@@ -1,0 +1,156 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="title">
+      <span class="title-icon"><mat-icon>group</mat-icon></span>
+      <div>
+        <h1>{{ 'USERS.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'USERS.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+
+    <button mat-flat-button color="primary" class="new-button" (click)="onCreate()">
+      <mat-icon>person_add</mat-icon>
+      {{ 'USERS.NEW_USER' | translate }}
+    </button>
+  </div>
+
+  <!-- Filters (3) -->
+  <div class="filters-card">
+    <mat-form-field appearance="outline" class="filter search">
+      <mat-label>{{ 'USERS.FILTERS.SEARCH' | translate }}</mat-label>
+      <input
+        matInput
+        [placeholder]="'USERS.FILTERS.SEARCH_PLACEHOLDER' | translate"
+        [(ngModel)]="request.search"
+        (ngModelChange)="typedFilterChange$.next()"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'USERS.FILTERS.ROLE' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.role" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        <mat-option *ngFor="let r of roleOptions" [value]="r">{{ roleKeys[r] | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'USERS.FILTERS.STATUS' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.status" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        <mat-option *ngFor="let s of statusOptions" [value]="s">{{ statusKeys[s] | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button class="clear-button" (click)="onClearFilters()" [disabled]="!hasFilters">
+      <mat-icon>filter_alt_off</mat-icon>
+      {{ 'USERS.FILTERS.CLEAR' | translate }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!isLoading && errorMessage" class="error">
+    <mat-icon>error_outline</mat-icon>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Table -->
+  <div class="table-card" *ngIf="!errorMessage">
+    <mat-progress-bar *ngIf="isLoading" mode="indeterminate"></mat-progress-bar>
+
+    <!-- Scrolls sideways on small screens, so no column (e.g. actions) gets cut off -->
+    <div class="table-scroll">
+      <table
+        mat-table
+        [dataSource]="items"
+        matSort
+        [matSortActive]="request.sortBy ?? ''"
+        [matSortDirection]="request.sortDescending ? 'desc' : 'asc'"
+        matSortDisableClear
+        (matSortChange)="onSortChange($event)"
+      >
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS.TABLE.NAME' | translate }}</th>
+          <td mat-cell *matCellDef="let user">
+            <span class="user-name">{{ fullName(user) || '—' }}</span>
+            @if (isMe(user)) {
+              <span class="me-badge">{{ 'USERS.YOU' | translate }}</span>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS.TABLE.EMAIL' | translate }}</th>
+          <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS.TABLE.ROLE' | translate }}</th>
+          <td mat-cell *matCellDef="let user">
+            {{ roleKey(user) | translate }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS.TABLE.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let user">
+            <span
+              class="status"
+              [class.pending]="user.status === UserStatus.PendingActivation"
+              [class.inactive]="user.status === UserStatus.Disabled"
+            >
+              {{ statusKey(user) | translate }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="createdAtUtc">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'USERS.TABLE.CREATED' | translate }}</th>
+          <td mat-cell *matCellDef="let user">{{ user.createdAtUtc | date: 'dd.MM.yyyy' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="actions-col">{{ 'USERS.TABLE.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let user" class="actions-col">
+            <div class="row-actions">
+              @if (user.status === UserStatus.PendingActivation) {
+                <button
+                  mat-icon-button
+                  (click)="onResendActivation(user)"
+                  [matTooltip]="'USERS.ACTIONS.RESEND_TOOLTIP' | translate"
+                >
+                  <mat-icon>forward_to_inbox</mat-icon>
+                </button>
+              }
+              <button mat-icon-button (click)="onEdit(user)" [matTooltip]="'USERS.ACTIONS.EDIT_TOOLTIP' | translate">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                class="delete"
+                (click)="onDelete(user)"
+                [disabled]="isMe(user)"
+                [matTooltip]="(isMe(user) ? 'USERS.ACTIONS.DELETE_SELF_TOOLTIP' : 'USERS.ACTIONS.DELETE_TOOLTIP') | translate"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            {{ (hasFilters ? 'USERS.NO_DATA_FILTER' : 'USERS.NO_DATA') | translate }}
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <app-fit-paginator-bar [vm]="this" />
+  </div>
+</div>

@@ -37,6 +37,25 @@
       "TITLE": "Odjava",
       "MESSAGE": "Odjavljivanje sa sistema...",
       "REDIRECT_IN": "Preusmjeravanje za {{seconds}}s"
+    },
+    "ACTIVATE": {
+      "HERO_TITLE": "Još samo korak",
+      "HERO_TEXT": "Studentski hotel vam je otvorio korisnički račun. Odaberite lozinku i možete se prijaviti.",
+      "CHECKING": "Provjera aktivacijskog linka...",
+      "TITLE": "Zdravo {{name}}, postavite lozinku",
+      "SUBTITLE": "Ovom lozinkom ćete se prijavljivati.",
+      "PASSWORD_LABEL": "Nova lozinka",
+      "PASSWORD_HINT": "Najmanje {{min}} znakova, sa slovom i cifrom",
+      "PASSWORD_PATTERN": "Koristite barem jedno slovo i jednu cifru",
+      "CONFIRM_LABEL": "Ponovite lozinku",
+      "BUTTON": "Aktiviraj račun",
+      "LOADING": "Aktivacija...",
+      "ERROR_SERVER": "Server trenutno nije dostupan. Pokušajte ponovo kasnije.",
+      "INVALID_TITLE": "Ovaj link ne radi",
+      "INVALID_TEXT": "Aktivacijski link nije ispravan, već je iskorišten ili je istekao. Zamolite administraciju studentskog hotela da vam pošalje novi.",
+      "DONE_TITLE": "Vaš račun je aktivan",
+      "DONE_TEXT": "Sada se možete prijaviti svojim e-mailom i novom lozinkom.",
+      "GO_TO_LOGIN": "Idi na prijavu"
     }
   },
   "ROLES": {
@@ -59,6 +78,7 @@
     },
     "HOME": "Početna",
     "ROOMS": "Sobe",
+    "USERS": "Korisnici",
     "SETTINGS": "Postavke",
     "CATEGORIES": "Kategorije proizvoda",
     "PRODUCTS": "Proizvodi",
@@ -136,6 +156,81 @@
       "ERROR_CREATE": "Sobu nije moguće kreirati.",
       "ERROR_UPDATE": "Sobu nije moguće ažurirati.",
       "ERROR_DELETE": "Sobu nije moguće obrisati."
+    }
+  },
+  "USERS": {
+    "TITLE": "Korisnici",
+    "SUBTITLE": "Računi i uloge osoblja i studenata studentskog hotela",
+    "NEW_USER": "Novi korisnik",
+    "NO_DATA": "Još nema korisnika",
+    "NO_DATA_FILTER": "Nijedan korisnik ne odgovara filterima",
+    "ERROR_LOAD": "Korisnike nije moguće učitati.",
+    "ERROR_NOT_FOUND": "Korisnik nije pronađen.",
+    "NO_ROLE": "Bez uloge",
+    "YOU": "Vi",
+    "STATUS": {
+      "ACTIVE": "Aktivan",
+      "PENDING": "Čeka aktivaciju",
+      "DISABLED": "Blokiran"
+    },
+    "FILTERS": {
+      "SEARCH": "Ime ili e-mail",
+      "SEARCH_PLACEHOLDER": "npr. Emir ili emir@",
+      "ROLE": "Uloga",
+      "STATUS": "Status",
+      "CLEAR": "Očisti filtere"
+    },
+    "TABLE": {
+      "NAME": "Ime i prezime",
+      "EMAIL": "E-mail",
+      "ROLE": "Uloga",
+      "STATUS": "Status",
+      "CREATED": "Kreiran",
+      "ACTIONS": "Akcije"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Uredi korisnika",
+      "DELETE_TOOLTIP": "Obriši korisnika",
+      "DELETE_SELF_TOOLTIP": "Ne možete obrisati vlastiti račun",
+      "RESEND_TOOLTIP": "Ponovo pošalji aktivacijski e-mail"
+    },
+    "ADD": {
+      "TITLE": "Novi korisnik",
+      "ACTIVATION_INFO": "Korisnik dobija e-mail s linkom za postavljanje vlastite lozinke. Link vrijedi 48 sati.",
+      "SUBMIT": "Sačuvaj i pošalji e-mail"
+    },
+    "EDIT": {
+      "TITLE": "Uredi korisnika",
+      "ACTIVATED_AT": "Račun aktiviran {{date}}.",
+      "NOT_ACTIVATED": "Korisnik još nije aktivirao račun. E-mail možete ponovo poslati iz liste korisnika."
+    },
+    "FORM": {
+      "FIRSTNAME": "Ime",
+      "LASTNAME": "Prezime",
+      "EMAIL": "E-mail",
+      "EMAIL_PLACEHOLDER": "ime@primjer.com",
+      "EMAIL_TAKEN": "Ovaj e-mail već koristi drugi korisnik",
+      "CHECKING": "Provjera e-maila...",
+      "ROLE": "Uloga",
+      "IS_ENABLED": "Račun je omogućen",
+      "IS_ENABLED_HINT": "Blokirani korisnik se ne može prijaviti.",
+      "SELF_LOCKED_HINT": "Ne možete promijeniti vlastitu ulogu",
+      "SELF_DISABLE": "Ne možete blokirati vlastiti račun.",
+      "SELF_ROLE": "Ne možete sebi ukloniti ulogu administratora."
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati korisnika \"{{name}}\"? Više se neće moći prijaviti.",
+      "RESEND_TITLE": "Slanje aktivacijskog e-maila",
+      "RESEND_MESSAGE": "Poslati novi aktivacijski link na {{email}}? Stari link će prestati raditi.",
+      "SUCCESS_CREATE": "Korisnik je kreiran. Aktivacijski e-mail je poslan na {{email}}.",
+      "CREATED_EMAIL_FAILED": "Korisnik je kreiran, ali aktivacijski e-mail nije poslan. Pokušajte \"ponovo pošalji\" u listi.",
+      "SUCCESS_UPDATE": "Korisnik je ažuriran.",
+      "SUCCESS_DELETE": "Korisnik je obrisan.",
+      "SUCCESS_RESEND": "Aktivacijski e-mail je poslan na {{email}}.",
+      "ERROR_CREATE": "Korisnika nije moguće kreirati.",
+      "ERROR_UPDATE": "Korisnika nije moguće ažurirati.",
+      "ERROR_DELETE": "Korisnika nije moguće obrisati.",
+      "ERROR_RESEND": "Aktivacijski e-mail nije moguće poslati."
     }
   },
   "PRODUCT_CATEGORIES": {

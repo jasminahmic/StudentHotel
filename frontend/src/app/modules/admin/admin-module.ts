@@ -15,6 +15,8 @@ import { OrderDetailsDialogComponent } from './orders/admin-orders-details-dialo
 import { ChangeStatusDialogComponent } from './orders/change-status-dialog/change-status-dialog.component';
 import { RoomsComponent } from './accommodation/rooms/rooms.component';
 import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upsert.component';
+import { UsersComponent } from './identity/users/users.component';
+import { UserUpsertComponent } from './identity/users/user-upsert/user-upsert.component';
 
 
 @NgModule({
@@ -30,6 +32,8 @@ import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upse
     ChangeStatusDialogComponent,
     RoomsComponent,
     RoomUpsertComponent,
+    UsersComponent,
+    UserUpsertComponent,
   ],
   imports: [
     AdminRoutingModule,

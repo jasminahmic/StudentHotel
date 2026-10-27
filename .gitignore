@@ -4,6 +4,8 @@ obj/
 .vs/
 *.user
 logs/
+# E-mails saved by the API in Development (Email:PickupDirectory)
+backend/StudentHotel.API/Emails/
 # Angular
 node_modules/
 dist/

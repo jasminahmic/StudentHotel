@@ -57,3 +57,23 @@ export interface RefreshTokenCommandDto {
 export interface LogoutCommand {
   refreshToken: string;
 }
+
+/**
+ * Command for POST /Auth/activate
+ * Corresponds to: ActivateAccountCommand.cs
+ */
+export interface ActivateAccountCommand {
+  token: string;
+  password: string;
+}
+
+// === QUERIES (READ) ===
+
+/**
+ * Response for GET /Auth/activation-info?token=...
+ * Corresponds to: GetActivationInfoQueryDto.cs
+ */
+export interface GetActivationInfoQueryDto {
+  firstname: string;
+  email: string;
+}

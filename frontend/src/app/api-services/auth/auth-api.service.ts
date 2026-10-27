@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -7,7 +7,9 @@ import {
   LoginCommandDto,
   RefreshTokenCommand,
   RefreshTokenCommandDto,
-  LogoutCommand
+  LogoutCommand,
+  ActivateAccountCommand,
+  GetActivationInfoQueryDto
 } from './auth-api.model';
 
 @Injectable({
@@ -39,5 +41,22 @@ export class AuthApiService {
    */
   logout(payload: LogoutCommand): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/logout`, payload);
+  }
+
+  /**
+   * GET /Auth/activation-info?token=...
+   * Who the activation link belongs to; 404 = link invalid or expired.
+   */
+  getActivationInfo(token: string): Observable<GetActivationInfoQueryDto> {
+    const params = new HttpParams().set('token', token);
+    return this.http.get<GetActivationInfoQueryDto>(`${this.baseUrl}/activation-info`, { params });
+  }
+
+  /**
+   * POST /Auth/activate
+   * Sets the password from the activation link; 409 = link invalid or expired.
+   */
+  activate(payload: ActivateAccountCommand): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/activate`, payload);
   }
 }
