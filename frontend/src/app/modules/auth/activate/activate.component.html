@@ -1,0 +1,146 @@
+<!-- src/app/modules/auth/activate/activate.component.html – same split design as the login page -->
+<div class="login-page">
+  <!-- LEFT: brand panel -->
+  <aside class="brand-panel">
+    <a routerLink="/" class="brand">
+      <span class="brand-mark"><mat-icon>apartment</mat-icon></span>
+      <span class="brand-name">StudentHotel</span>
+    </a>
+
+    <div class="brand-copy">
+      <h1>{{ 'AUTH.ACTIVATE.HERO_TITLE' | translate }}</h1>
+      <p>{{ 'AUTH.ACTIVATE.HERO_TEXT' | translate }}</p>
+    </div>
+
+    <div class="brand-footer">© {{ 'AUTH.LOGIN.FOOTER' | translate }}</div>
+  </aside>
+
+  <!-- RIGHT -->
+  <main class="form-panel">
+    <div class="form-topbar">
+      <a routerLink="/" class="back-link">
+        <mat-icon>arrow_back</mat-icon>
+        {{ 'AUTH.LOGIN.BACK_HOME' | translate }}
+      </a>
+      <app-language-switcher></app-language-switcher>
+    </div>
+
+    <div class="form-box">
+      @switch (state) {
+        @case ('checking') {
+          <div class="state-box">
+            <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+            <p>{{ 'AUTH.ACTIVATE.CHECKING' | translate }}</p>
+          </div>
+        }
+
+        @case ('invalid') {
+          <div class="state-box">
+            <span class="state-icon error"><mat-icon>link_off</mat-icon></span>
+            <h2>{{ 'AUTH.ACTIVATE.INVALID_TITLE' | translate }}</h2>
+            <p class="subtitle">{{ 'AUTH.ACTIVATE.INVALID_TEXT' | translate }}</p>
+            <a mat-stroked-button routerLink="/auth/login">{{ 'AUTH.ACTIVATE.GO_TO_LOGIN' | translate }}</a>
+          </div>
+        }
+
+        @case ('done') {
+          <div class="state-box">
+            <span class="state-icon success"><mat-icon>check_circle</mat-icon></span>
+            <h2>{{ 'AUTH.ACTIVATE.DONE_TITLE' | translate }}</h2>
+            <p class="subtitle">{{ 'AUTH.ACTIVATE.DONE_TEXT' | translate }}</p>
+            <a mat-flat-button class="submit-button full-width" routerLink="/auth/login">
+              <span class="submit-content">
+                {{ 'AUTH.ACTIVATE.GO_TO_LOGIN' | translate }}
+                <mat-icon>arrow_forward</mat-icon>
+              </span>
+            </a>
+          </div>
+        }
+
+        @case ('form') {
+          <h2>{{ 'AUTH.ACTIVATE.TITLE' | translate : { name: info?.firstname } }}</h2>
+          <p class="subtitle">{{ 'AUTH.ACTIVATE.SUBTITLE' | translate }}</p>
+
+          <!-- Read-only, so the user sees which account they activate -->
+          <div class="account-email">
+            <mat-icon>mail_outline</mat-icon>
+            <span>{{ info?.email }}</span>
+          </div>
+
+          @if (errorMessage) {
+            <div class="error-box" role="alert">
+              <mat-icon>error_outline</mat-icon>
+              <span>{{ errorMessage | translate }}</span>
+            </div>
+          }
+
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+            <!-- Password -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'AUTH.ACTIVATE.PASSWORD_LABEL' | translate }}</mat-label>
+              <mat-icon matPrefix>lock_outline</mat-icon>
+              <input
+                matInput
+                formControlName="password"
+                [type]="hidePassword ? 'password' : 'text'"
+                autocomplete="new-password"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                (click)="hidePassword = !hidePassword"
+                [attr.aria-label]="(hidePassword ? 'AUTH.LOGIN.SHOW_PASSWORD' : 'AUTH.LOGIN.HIDE_PASSWORD') | translate"
+              >
+                <mat-icon>{{ hidePassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+              </button>
+              <mat-hint>{{ 'AUTH.ACTIVATE.PASSWORD_HINT' | translate : { min: rules.minLength } }}</mat-hint>
+              @if (form.controls.password.hasError('required')) {
+                <mat-error>{{ 'AUTH.LOGIN.PASSWORD_REQUIRED' | translate }}</mat-error>
+              } @else if (form.controls.password.hasError('minlength')) {
+                <mat-error>{{ 'VALIDATION.MIN_LENGTH' | translate : { min: rules.minLength } }}</mat-error>
+              } @else if (form.controls.password.hasError('maxlength')) {
+                <mat-error>{{ 'VALIDATION.MAX_LENGTH' | translate : { max: rules.maxLength } }}</mat-error>
+              } @else if (form.controls.password.hasError('pattern')) {
+                <mat-error>{{ 'AUTH.ACTIVATE.PASSWORD_PATTERN' | translate }}</mat-error>
+              }
+            </mat-form-field>
+
+            <!-- Repeat password -->
+            <mat-form-field appearance="outline" class="full-width confirm-field">
+              <mat-label>{{ 'AUTH.ACTIVATE.CONFIRM_LABEL' | translate }}</mat-label>
+              <mat-icon matPrefix>lock_reset</mat-icon>
+              <input
+                matInput
+                formControlName="confirmPassword"
+                [type]="hidePassword ? 'password' : 'text'"
+                autocomplete="new-password"
+              />
+              @if (form.controls.confirmPassword.hasError('required')) {
+                <mat-error>{{ 'VALIDATION.REQUIRED' | translate }}</mat-error>
+              }
+            </mat-form-field>
+            <!-- The mismatch error is on the form, not on the field, so it is shown here -->
+            @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.touched) {
+              <p class="mismatch">{{ 'VALIDATION.PASSWORD_MATCH' | translate }}</p>
+            }
+
+            <button mat-flat-button type="submit" class="submit-button" [disabled]="isLoading">
+              @if (isLoading) {
+                <span class="submit-content">
+                  <mat-progress-spinner mode="indeterminate" diameter="20" strokeWidth="3"></mat-progress-spinner>
+                  {{ 'AUTH.ACTIVATE.LOADING' | translate }}
+                </span>
+              } @else {
+                <span class="submit-content">
+                  {{ 'AUTH.ACTIVATE.BUTTON' | translate }}
+                  <mat-icon>arrow_forward</mat-icon>
+                </span>
+              }
+            </button>
+          </form>
+        }
+      }
+    </div>
+  </main>
+</div>

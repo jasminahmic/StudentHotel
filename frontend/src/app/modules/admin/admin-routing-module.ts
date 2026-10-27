@@ -9,6 +9,8 @@ import {AdminOrdersComponent} from './orders/admin-orders.component';
 import {AdminSettingsComponent} from './admin-settings/admin-settings.component';
 import { RoomsComponent } from './accommodation/rooms/rooms.component';
 import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upsert.component';
+import { UsersComponent } from './identity/users/users.component';
+import { UserUpsertComponent } from './identity/users/user-upsert/user-upsert.component';
 import { RoleShellComponent } from '../shared/components/role-shell/role-shell.component';
 
 const routes: Routes = [
@@ -29,6 +31,20 @@ const routes: Routes = [
       {
         path: 'rooms/:id/edit',
         component: RoomUpsertComponent,
+      },
+
+      // USERS
+      {
+        path: 'users',
+        component: UsersComponent,
+      },
+      {
+        path: 'users/add',
+        component: UserUpsertComponent,
+      },
+      {
+        path: 'users/:id/edit',
+        component: UserUpsertComponent,
       },
 
       // PRODUCTS

@@ -1,0 +1,62 @@
+// Base look comes from login.component.scss (see styleUrls)
+$teal: #1f5b6b;
+$teal-light: #e7f1f3;
+$text-muted: #5f7178;
+$error: #c62828;
+$success: #2e7d32;
+
+.account-email {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -12px 0 24px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: $teal-light;
+  color: $teal;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+// The password hint takes a line, so the next field needs a bit more space
+.confirm-field {
+  margin-top: 12px;
+}
+
+.mismatch {
+  margin: -16px 0 12px 16px;
+  font-size: 12px;
+  color: $error;
+}
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: $text-muted;
+
+  .subtitle {
+    margin-bottom: 20px;
+  }
+}
+
+.state-icon {
+  display: inline-flex;
+  margin-bottom: 8px;
+
+  mat-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 56px;
+  }
+
+  &.error {
+    color: $error;
+  }
+
+  &.success {
+    color: $success;
+  }
+}

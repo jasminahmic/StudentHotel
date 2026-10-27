@@ -37,6 +37,25 @@
       "TITLE": "Logout",
       "MESSAGE": "Logging you out of the system...",
       "REDIRECT_IN": "Redirecting in {{seconds}}s"
+    },
+    "ACTIVATE": {
+      "HERO_TITLE": "Almost there",
+      "HERO_TEXT": "The student hotel has created an account for you. Choose a password and you can log in.",
+      "CHECKING": "Checking the activation link...",
+      "TITLE": "Hello {{name}}, set your password",
+      "SUBTITLE": "You will use this password to log in.",
+      "PASSWORD_LABEL": "New password",
+      "PASSWORD_HINT": "At least {{min}} characters, with a letter and a digit",
+      "PASSWORD_PATTERN": "Use at least one letter and one digit",
+      "CONFIRM_LABEL": "Repeat password",
+      "BUTTON": "Activate account",
+      "LOADING": "Activating...",
+      "ERROR_SERVER": "The server is not available. Please try again later.",
+      "INVALID_TITLE": "This link does not work",
+      "INVALID_TEXT": "The activation link is invalid, already used or expired. Ask the student hotel administration to send you a new one.",
+      "DONE_TITLE": "Your account is active",
+      "DONE_TEXT": "You can now log in with your e-mail and the new password.",
+      "GO_TO_LOGIN": "Go to login"
     }
   },
   "ROLES": {
@@ -59,6 +78,7 @@
     },
     "HOME": "Home",
     "ROOMS": "Rooms",
+    "USERS": "Users",
     "SETTINGS": "Settings",
     "CATEGORIES": "Product categories",
     "PRODUCTS": "Products",
@@ -136,6 +156,81 @@
       "ERROR_CREATE": "Room could not be created.",
       "ERROR_UPDATE": "Room could not be updated.",
       "ERROR_DELETE": "Room could not be deleted."
+    }
+  },
+  "USERS": {
+    "TITLE": "Users",
+    "SUBTITLE": "Accounts and roles of the student hotel staff and students",
+    "NEW_USER": "New user",
+    "NO_DATA": "No users yet",
+    "NO_DATA_FILTER": "No users match the filters",
+    "ERROR_LOAD": "Users could not be loaded.",
+    "ERROR_NOT_FOUND": "User not found.",
+    "NO_ROLE": "No role",
+    "YOU": "You",
+    "STATUS": {
+      "ACTIVE": "Active",
+      "PENDING": "Waiting for activation",
+      "DISABLED": "Disabled"
+    },
+    "FILTERS": {
+      "SEARCH": "Name or e-mail",
+      "SEARCH_PLACEHOLDER": "e.g. Emir or emir@",
+      "ROLE": "Role",
+      "STATUS": "Status",
+      "CLEAR": "Clear filters"
+    },
+    "TABLE": {
+      "NAME": "Name",
+      "EMAIL": "E-mail",
+      "ROLE": "Role",
+      "STATUS": "Status",
+      "CREATED": "Created",
+      "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Edit user",
+      "DELETE_TOOLTIP": "Delete user",
+      "DELETE_SELF_TOOLTIP": "You cannot delete your own account",
+      "RESEND_TOOLTIP": "Send the activation e-mail again"
+    },
+    "ADD": {
+      "TITLE": "New user",
+      "ACTIVATION_INFO": "The user gets an e-mail with a link to set their own password. The link is valid for 48 hours.",
+      "SUBMIT": "Save and send e-mail"
+    },
+    "EDIT": {
+      "TITLE": "Edit user",
+      "ACTIVATED_AT": "Account activated on {{date}}.",
+      "NOT_ACTIVATED": "The user has not activated the account yet. You can send the e-mail again from the user list."
+    },
+    "FORM": {
+      "FIRSTNAME": "First name",
+      "LASTNAME": "Last name",
+      "EMAIL": "E-mail",
+      "EMAIL_PLACEHOLDER": "name@example.com",
+      "EMAIL_TAKEN": "This e-mail is already used by another user",
+      "CHECKING": "Checking e-mail...",
+      "ROLE": "Role",
+      "IS_ENABLED": "Account is enabled",
+      "IS_ENABLED_HINT": "A disabled user cannot log in.",
+      "SELF_LOCKED_HINT": "You cannot change your own role",
+      "SELF_DISABLE": "You cannot disable your own account.",
+      "SELF_ROLE": "You cannot remove the admin role from yourself."
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Are you sure you want to delete user \"{{name}}\"? They will no longer be able to log in.",
+      "RESEND_TITLE": "Send activation e-mail",
+      "RESEND_MESSAGE": "Send a new activation link to {{email}}? The old link will stop working.",
+      "SUCCESS_CREATE": "User created. The activation e-mail was sent to {{email}}.",
+      "CREATED_EMAIL_FAILED": "User created, but the activation e-mail could not be sent. Try \"send again\" in the list.",
+      "SUCCESS_UPDATE": "User updated.",
+      "SUCCESS_DELETE": "User deleted.",
+      "SUCCESS_RESEND": "Activation e-mail sent to {{email}}.",
+      "ERROR_CREATE": "User could not be created.",
+      "ERROR_UPDATE": "User could not be updated.",
+      "ERROR_DELETE": "User could not be deleted.",
+      "ERROR_RESEND": "The activation e-mail could not be sent."
     }
   },
   "PRODUCT_CATEGORIES": {
