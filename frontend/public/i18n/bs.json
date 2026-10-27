@@ -91,6 +91,93 @@
     "STUDENT_TEXT": "Ovo je vaša studentska stranica. Ovdje će se pojaviti vaša soba, mjesečna zaduženja i plaćanja.",
     "KITCHEN_TEXT": "Ovo je početna stranica kuhinje. Ovdje će se pojaviti jelovnici i obroci."
   },
+  "LANDING": {
+    "NAV": {
+      "HOME": "Početna",
+      "FEATURES": "Mogućnosti",
+      "ABOUT": "O nama",
+      "HOW_IT_WORKS": "Kako funkcioniše",
+      "CONTACT": "Kontakt",
+      "LOGIN": "Prijava",
+      "MY_PAGE": "Moja stranica"
+    },
+    "HERO": {
+      "BADGE": "Studentski smještaj, jednostavno",
+      "TITLE": "Tvoj dom dok studiraš",
+      "TEXT": "Udobne sobe, mjesečna plaćanja online i obroci na jednom mjestu. StudentHotel brine o svemu što se tiče života u studentskom hotelu, bez papirnih obrazaca i redova.",
+      "LOGIN": "Prijavi se",
+      "HOW_IT_WORKS": "Kako funkcioniše",
+      "PILL_CARD": "Plaćanje karticom",
+      "PILL_LANGUAGES": "Bosanski i engleski",
+      "PILL_PHONE": "Radi na mobitelu",
+      "IMAGE_ALT": "Studenti uče u zajedničkoj prostoriji studentskog hotela"
+    },
+    "ROOM_CARD": {
+      "TITLE": "Soba 204",
+      "SUBTITLE": "Dvokrevetna soba · 2. sprat",
+      "WIFI": "Wi-Fi",
+      "DESK": "Radni sto",
+      "BATHROOM": "Kupatilo",
+      "PER_MONTH": "/ mjesečno",
+      "IMAGE_ALT": "Dvokrevetna soba u studentskom hotelu"
+    },
+    "FEATURES": {
+      "ROOMS_TITLE": "Sobe i kreveti",
+      "ROOMS_TEXT": "Svaka soba sa spratom, kapacitetom i slobodnim krevetima. Useljenje i iseljenje uz ugovor.",
+      "PAYMENTS_TITLE": "Online plaćanje",
+      "PAYMENTS_TEXT": "Plati mjesečno zaduženje karticom. Svaka uplata se snima i označava kao plaćena.",
+      "MEALS_TITLE": "Obroci",
+      "MEALS_TEXT": "Dnevni jelovnici i bonovi za ishranu u studentskoj kuhinji.",
+      "ABSENCE_TITLE": "Prijava odsustva",
+      "ABSENCE_TEXT": "Ideš kući za vikend? Prijavi kad odlaziš i kad se vraćaš."
+    },
+    "ABOUT": {
+      "KICKER": "Zašto StudentHotel",
+      "TITLE": "Više od same sobe",
+      "TEXT": "StudentHotel povezuje studente, recepciju, upravu i kuhinju. Svako vidi samo ono što mu treba i ništa se ne gubi na papiru.",
+      "POINT_REMINDERS": "Mjesečna zaduženja se kreiraju automatski, uz podsjetnike za neplaćena",
+      "POINT_RECEPTION": "Recepcija uvijek zna ko gdje živi i ko je odsutan",
+      "POINT_REPORTS": "PDF izvještaji i grafikoni za upravu",
+      "POINT_LANGUAGES": "Dostupno na bosanskom i engleskom jeziku",
+      "BADGE_TITLE": "Recepcija 0–24",
+      "BADGE_TEXT": "Svaki dan u godini",
+      "IMAGE_ALT": "Zgrada studentskog hotela"
+    },
+    "STEPS": {
+      "KICKER": "Kako funkcioniše",
+      "TITLE": "Od prijave do vlastite sobe",
+      "APPLY_TITLE": "Prijavi se na konkurs",
+      "APPLY_TEXT": "Prijavi se na konkurs za smještaj sa svojim dokumentima i sačekaj rang listu.",
+      "ACCOUNT_TITLE": "Dobij svoj račun",
+      "ACCOUNT_TEXT": "Uprava kreira tvoj korisnički račun. Otvori link iz e-maila i postavi svoju lozinku.",
+      "MOVE_IN_TITLE": "Useli se",
+      "MOVE_IN_TEXT": "Recepcija ti dodijeli sobu i krevet i evidentira tvoj ugovor.",
+      "PAY_TITLE": "Plaćaj mjesečno",
+      "PAY_TEXT": "Svaki mjesec vidiš svoje zaduženje u aplikaciji i plaćaš ga online karticom."
+    },
+    "ROLES": {
+      "KICKER": "Za koga",
+      "TITLE": "Jedna aplikacija, četiri uloge",
+      "STUDENT_TITLE": "Studenti",
+      "STUDENT_TEXT": "Tvoja soba, mjesečna zaduženja, online plaćanje, prijave odsustva i obroci.",
+      "RECEPTION_TITLE": "Recepcija",
+      "RECEPTION_TEXT": "Useljenja i iseljenja, ko je odsutan i pregled uplata.",
+      "ADMIN_TITLE": "Uprava",
+      "ADMIN_TEXT": "Sobe, korisnički računi i uloge, postavke, izvještaji i crna lista.",
+      "KITCHEN_TITLE": "Kuhinja",
+      "KITCHEN_TEXT": "Jelovnici, obroci i brza provjera da li je student platio."
+    },
+    "CONTACT": {
+      "TITLE": "Već živiš kod nas?",
+      "TEXT": "Prijavi se računom koji si dobio od studentskog hotela. Ako imaš pitanja, javi se recepciji.",
+      "HOURS": "Recepcija: svaki dan, 0–24",
+      "ACTIVATION_HINT": "Dobio si e-mail za aktivaciju? Otvori link iz njega i postavi lozinku.",
+      "LOGIN": "Prijavi se"
+    },
+    "FOOTER": {
+      "TEXT": "StudentHotel – RS1 2025/26"
+    }
+  },
   "ROOMS": {
     "TITLE": "Sobe",
     "SUBTITLE": "Sobe studentskog hotela",

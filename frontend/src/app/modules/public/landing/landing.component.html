@@ -1,0 +1,207 @@
+<!-- src/app/modules/public/landing/landing.component.html -->
+
+<!-- HERO: text on the left, photo on the right that fades into the background -->
+<section id="home" class="hero">
+  <div class="hero-photo">
+    @if (hasImage('hero')) {
+      <img
+        [src]="images.hero"
+        [alt]="'LANDING.HERO.IMAGE_ALT' | translate"
+        (error)="onImageError('hero')"
+      />
+    } @else {
+      <div class="photo-placeholder"><mat-icon>bed</mat-icon></div>
+    }
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="badge" appReveal>{{ 'LANDING.HERO.BADGE' | translate }}</span>
+
+      <h1 [appReveal]="100">{{ 'LANDING.HERO.TITLE' | translate }}</h1>
+
+      <p class="lead" [appReveal]="200">{{ 'LANDING.HERO.TEXT' | translate }}</p>
+
+      <div class="hero-actions" [appReveal]="300">
+        <a mat-flat-button class="primary-button" routerLink="/auth/login">
+          {{ 'LANDING.HERO.LOGIN' | translate }}
+          <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+        </a>
+        <button
+          mat-stroked-button
+          type="button"
+          class="outline-button"
+          (click)="scrollTo('how-it-works')"
+        >
+          {{ 'LANDING.HERO.HOW_IT_WORKS' | translate }}
+        </button>
+      </div>
+
+      <ul class="hero-pills" [appReveal]="400">
+        <li><mat-icon>credit_card</mat-icon>{{ 'LANDING.HERO.PILL_CARD' | translate }}</li>
+        <li><mat-icon>translate</mat-icon>{{ 'LANDING.HERO.PILL_LANGUAGES' | translate }}</li>
+        <li><mat-icon>smartphone</mat-icon>{{ 'LANDING.HERO.PILL_PHONE' | translate }}</li>
+      </ul>
+    </div>
+
+    <!-- Floating room card -->
+    <!-- <article class="room-card" [appReveal]="500">
+      <div class="room-card-image">
+        @if (hasImage('room')) {
+          <img
+            [src]="images.room"
+            [alt]="'LANDING.ROOM_CARD.IMAGE_ALT' | translate"
+            (error)="onImageError('room')"
+          />
+        } @else {
+          <div class="photo-placeholder small"><mat-icon>meeting_room</mat-icon></div>
+        }
+      </div>
+      <h3>{{ 'LANDING.ROOM_CARD.TITLE' | translate }}</h3>
+      <span class="room-card-subtitle">{{ 'LANDING.ROOM_CARD.SUBTITLE' | translate }}</span>
+      <ul class="amenities">
+        <li><mat-icon>wifi</mat-icon>{{ 'LANDING.ROOM_CARD.WIFI' | translate }}</li>
+        <li><mat-icon>desk</mat-icon>{{ 'LANDING.ROOM_CARD.DESK' | translate }}</li>
+        <li><mat-icon>shower</mat-icon>{{ 'LANDING.ROOM_CARD.BATHROOM' | translate }}</li>
+      </ul>
+      <div class="room-card-footer">
+        <span><strong>120 KM</strong> {{ 'LANDING.ROOM_CARD.PER_MONTH' | translate }}</span>
+        <span class="round-arrow"><mat-icon>chevron_right</mat-icon></span>
+      </div>
+    </article> -->
+  </div>
+</section>
+
+<!-- FEATURES: row of four -->
+<section id="features" class="features">
+  <div class="container features-grid">
+    @for (feature of features; track feature.key; let i = $index) {
+      <article class="feature" [appReveal]="i * 100">
+        <span class="icon-circle"
+          ><mat-icon>{{ feature.icon }}</mat-icon></span
+        >
+        <h3>{{ 'LANDING.FEATURES.' + feature.key + '_TITLE' | translate }}</h3>
+        <p>{{ 'LANDING.FEATURES.' + feature.key + '_TEXT' | translate }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- ABOUT: "More than just a room" + building photo -->
+<section id="about" class="section">
+  <div class="container about-grid">
+    <div class="about-text" appReveal>
+      <span class="kicker">{{ 'LANDING.ABOUT.KICKER' | translate }}</span>
+      <h2>{{ 'LANDING.ABOUT.TITLE' | translate }}</h2>
+      <p class="lead">{{ 'LANDING.ABOUT.TEXT' | translate }}</p>
+
+      <ul class="checklist">
+        @for (point of aboutPoints; track point) {
+          <li>
+            <mat-icon>check_circle</mat-icon>
+            <span>{{ 'LANDING.ABOUT.' + point | translate }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="about-photo" [appReveal]="150">
+      @if (hasImage('building')) {
+        <img
+          [src]="images.building"
+          [alt]="'LANDING.ABOUT.IMAGE_ALT' | translate"
+          (error)="onImageError('building')"
+        />
+      } @else {
+        <div class="photo-placeholder"><mat-icon>apartment</mat-icon></div>
+      }
+
+      <div class="photo-badge">
+        <span class="icon-circle small"><mat-icon>support_agent</mat-icon></span>
+        <div>
+          <strong>{{ 'LANDING.ABOUT.BADGE_TITLE' | translate }}</strong>
+          <span>{{ 'LANDING.ABOUT.BADGE_TEXT' | translate }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="section section-tinted">
+  <div class="container">
+    <div class="section-header" appReveal>
+      <span class="kicker">{{ 'LANDING.STEPS.KICKER' | translate }}</span>
+      <h2>{{ 'LANDING.STEPS.TITLE' | translate }}</h2>
+    </div>
+
+    <ol class="steps">
+      @for (step of steps; track step.key; let i = $index) {
+        <li class="card step" [appReveal]="i * 100">
+          <span class="step-number">{{ i + 1 }}</span>
+          <span class="icon-circle"
+            ><mat-icon>{{ step.icon }}</mat-icon></span
+          >
+          <h3>{{ 'LANDING.STEPS.' + step.key + '_TITLE' | translate }}</h3>
+          <p>{{ 'LANDING.STEPS.' + step.key + '_TEXT' | translate }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" appReveal>
+      <span class="kicker">{{ 'LANDING.ROLES.KICKER' | translate }}</span>
+      <h2>{{ 'LANDING.ROLES.TITLE' | translate }}</h2>
+    </div>
+
+    <div class="roles-grid">
+      @for (role of roles; track role.key; let i = $index) {
+        <article class="card role" [appReveal]="i * 100">
+          <span class="icon-circle"
+            ><mat-icon>{{ role.icon }}</mat-icon></span
+          >
+          <div>
+            <h3>{{ 'LANDING.ROLES.' + role.key + '_TITLE' | translate }}</h3>
+            <p>{{ 'LANDING.ROLES.' + role.key + '_TEXT' | translate }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CALL TO ACTION -->
+<section id="contact" class="section contact-section">
+  <div class="container">
+    <div class="cta-band" appReveal>
+      <div class="cta-text">
+        <h2>{{ 'LANDING.CONTACT.TITLE' | translate }}</h2>
+        <p>{{ 'LANDING.CONTACT.TEXT' | translate }}</p>
+
+        <ul class="contact-list">
+          <li>
+            <mat-icon>mail_outline</mat-icon>
+            <span>info&#64;studenthotel.local</span>
+          </li>
+          <li>
+            <mat-icon>schedule</mat-icon>
+            <span>{{ 'LANDING.CONTACT.HOURS' | translate }}</span>
+          </li>
+          <li>
+            <mat-icon>mark_email_unread</mat-icon>
+            <span>{{ 'LANDING.CONTACT.ACTIVATION_HINT' | translate }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <a mat-flat-button class="amber-button" routerLink="/auth/login">
+        {{ 'LANDING.CONTACT.LOGIN' | translate }}
+        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+      </a>
+    </div>
+  </div>
+</section>
