@@ -91,6 +91,93 @@
     "STUDENT_TEXT": "This is your student page. Your room, monthly charges and payments will appear here.",
     "KITCHEN_TEXT": "This is the kitchen start page. Menus and meals will appear here."
   },
+  "LANDING": {
+    "NAV": {
+      "HOME": "Home",
+      "FEATURES": "Features",
+      "ABOUT": "About",
+      "HOW_IT_WORKS": "How it works",
+      "CONTACT": "Contact",
+      "LOGIN": "Log in",
+      "MY_PAGE": "My page"
+    },
+    "HERO": {
+      "BADGE": "Student housing, made simple",
+      "TITLE": "Your home while you study",
+      "TEXT": "Comfortable rooms, monthly payments online and meals in one place. StudentHotel takes care of everything about living in the student hotel, without paper forms and queues.",
+      "LOGIN": "Log in",
+      "HOW_IT_WORKS": "How it works",
+      "PILL_CARD": "Pay by card",
+      "PILL_LANGUAGES": "Bosnian and English",
+      "PILL_PHONE": "Works on your phone",
+      "IMAGE_ALT": "Students studying in the common room of the student hotel"
+    },
+    "ROOM_CARD": {
+      "TITLE": "Room 204",
+      "SUBTITLE": "Double room · 2nd floor",
+      "WIFI": "Wi-Fi",
+      "DESK": "Desk",
+      "BATHROOM": "Bathroom",
+      "PER_MONTH": "/ month",
+      "IMAGE_ALT": "A double room at the student hotel"
+    },
+    "FEATURES": {
+      "ROOMS_TITLE": "Rooms and beds",
+      "ROOMS_TEXT": "Every room with its floor, capacity and free beds. Move-in and move-out with a contract.",
+      "PAYMENTS_TITLE": "Online payments",
+      "PAYMENTS_TEXT": "Pay the monthly charge by card. Every payment is saved and marked as paid.",
+      "MEALS_TITLE": "Meals",
+      "MEALS_TEXT": "Daily menus and meal cards at the student kitchen.",
+      "ABSENCE_TITLE": "Absence notices",
+      "ABSENCE_TEXT": "Going home for the weekend? Report when you leave and when you return."
+    },
+    "ABOUT": {
+      "KICKER": "Why StudentHotel",
+      "TITLE": "More than just a room",
+      "TEXT": "StudentHotel connects students, the reception, the administration and the kitchen. Everyone sees only what they need, and nothing gets lost on paper.",
+      "POINT_REMINDERS": "Monthly charges are created automatically, with reminders for unpaid ones",
+      "POINT_RECEPTION": "The reception always knows who lives where and who is away",
+      "POINT_REPORTS": "PDF reports and charts for the administration",
+      "POINT_LANGUAGES": "Available in Bosnian and English",
+      "BADGE_TITLE": "Reception 0–24",
+      "BADGE_TEXT": "Every day of the year",
+      "IMAGE_ALT": "The student hotel building"
+    },
+    "STEPS": {
+      "KICKER": "How it works",
+      "TITLE": "From application to your own room",
+      "APPLY_TITLE": "Apply",
+      "APPLY_TEXT": "Apply to the admission call with your documents and wait for the ranking list.",
+      "ACCOUNT_TITLE": "Get your account",
+      "ACCOUNT_TEXT": "The administration creates your account. Open the link from the e-mail and set your password.",
+      "MOVE_IN_TITLE": "Move in",
+      "MOVE_IN_TEXT": "The reception gives you a room and a bed and records your contract.",
+      "PAY_TITLE": "Pay monthly",
+      "PAY_TEXT": "Each month you see your charge in the app and pay it online with a card."
+    },
+    "ROLES": {
+      "KICKER": "For whom",
+      "TITLE": "One app, four roles",
+      "STUDENT_TITLE": "Students",
+      "STUDENT_TEXT": "Your room, monthly charges, online payment, absence notices and meals.",
+      "RECEPTION_TITLE": "Reception",
+      "RECEPTION_TEXT": "Move-ins and move-outs, who is away, and an overview of payments.",
+      "ADMIN_TITLE": "Administration",
+      "ADMIN_TEXT": "Rooms, user accounts and roles, settings, reports and the blacklist.",
+      "KITCHEN_TITLE": "Kitchen",
+      "KITCHEN_TEXT": "Menus, meals and a quick check if a student has paid."
+    },
+    "CONTACT": {
+      "TITLE": "Already living with us?",
+      "TEXT": "Log in with the account you got from the student hotel. If you have questions, contact the reception.",
+      "HOURS": "Reception: every day, 0–24",
+      "ACTIVATION_HINT": "Got an activation e-mail? Open the link in it to set your password.",
+      "LOGIN": "Log in"
+    },
+    "FOOTER": {
+      "TEXT": "StudentHotel – RS1 2025/26"
+    }
+  },
   "ROOMS": {
     "TITLE": "Rooms",
     "SUBTITLE": "Rooms of the student hotel",
