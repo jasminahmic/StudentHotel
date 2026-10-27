@@ -1,4 +1,5 @@
 ﻿using StudentHotel.Application.Common.Behaviors;
+using StudentHotel.Application.Modules.Identity.Users.Activation;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -18,6 +19,9 @@ public static class DependencyInjection
 
         // Pipeline behaviors (npr. ValidationBehavior)
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+
+        // Activation e-mail (used by CreateUser and ResendActivation)
+        services.AddScoped<UserActivationMailer>();
 
         // TimeProvider — if used by handlers
         services.AddSingleton(TimeProvider.System);

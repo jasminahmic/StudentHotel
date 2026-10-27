@@ -59,9 +59,14 @@ public sealed class StudentHotelExceptionHandler(
 
         switch (ex)
         {
+            // Own code (e.g. "users.self_disable"), so the frontend can show a specific message
+            case StudentHotelBusinessRuleException businessRule:
+                code = businessRule.Code;
+                message = ex.Message;
+                break;
+
             case StudentHotelNotFoundException:
             case StudentHotelConflictException:
-            case StudentHotelBusinessRuleException:
                 code = "entity.error";
                 message = ex.Message;
                 break;

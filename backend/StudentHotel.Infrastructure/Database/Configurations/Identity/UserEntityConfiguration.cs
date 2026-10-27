@@ -8,15 +8,32 @@ public sealed class UserEntityConfiguration : IEntityTypeConfiguration<StudentHo
 
         b.HasKey(x => x.Id);
 
+        // Unique among users that are not deleted (delete is a soft delete)
         b.HasIndex(x => x.Email)
-            .IsUnique();
+            .IsUnique()
+            .HasFilter("[IsDeleted] = 0");
 
         b.Property(x => x.Email)
             .IsRequired()
-            .HasMaxLength(200);
+            .HasMaxLength(StudentHotelUserEntity.Constraints.EmailMaxLength);
 
+        b.Property(x => x.Firstname)
+            .IsRequired()
+            .HasMaxLength(StudentHotelUserEntity.Constraints.NameMaxLength);
+
+        b.Property(x => x.Lastname)
+            .IsRequired()
+            .HasMaxLength(StudentHotelUserEntity.Constraints.NameMaxLength);
+
+        // Empty string until the account is activated
         b.Property(x => x.PasswordHash)
             .IsRequired();
+
+        // Activation token: SHA-256 hash as hex = 64 characters
+        b.Property(x => x.ActivationTokenHash)
+            .HasMaxLength(64);
+
+        b.HasIndex(x => x.ActivationTokenHash);
 
         // Roles
         b.Property(x => x.IsAdmin)

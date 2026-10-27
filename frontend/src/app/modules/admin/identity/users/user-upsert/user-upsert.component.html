@@ -1,0 +1,133 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>{{ isEditMode ? 'manage_accounts' : 'person_add' }}</mat-icon></span>
+    <div>
+      <h1>{{ (isEditMode ? 'USERS.EDIT.TITLE' : 'USERS.ADD.TITLE') | translate }}</h1>
+      @if (isEditMode && model) {
+        <p class="subtitle">{{ model.email }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="form-card">
+    @if (form) {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        @if (errorMessage) {
+          <div class="error-banner">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <!-- Activation: what happens after saving / where the account stands -->
+        @if (!isEditMode) {
+          <div class="info-banner">
+            <mat-icon>mail</mat-icon>
+            <span>{{ 'USERS.ADD.ACTIVATION_INFO' | translate }}</span>
+          </div>
+        } @else if (model) {
+          <div class="info-banner" [class.pending]="!model.activatedAtUtc">
+            <mat-icon>{{ model.activatedAtUtc ? 'verified_user' : 'hourglass_top' }}</mat-icon>
+            @if (model.activatedAtUtc) {
+              <span>{{ 'USERS.EDIT.ACTIVATED_AT' | translate : { date: (model.activatedAtUtc | date: 'dd.MM.yyyy HH:mm') } }}</span>
+            } @else {
+              <span>{{ 'USERS.EDIT.NOT_ACTIVATED' | translate }}</span>
+            }
+          </div>
+        }
+
+        <div class="form-row two-columns">
+          <!-- First name -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'USERS.FORM.FIRSTNAME' | translate }}</mat-label>
+            <input matInput formControlName="firstname" [maxlength]="nameMaxLength" autocomplete="off" />
+            @if (getError('firstname'); as e) {
+              <mat-error>{{ e.key | translate : e.params }}</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Last name -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'USERS.FORM.LASTNAME' | translate }}</mat-label>
+            <input matInput formControlName="lastname" [maxlength]="nameMaxLength" autocomplete="off" />
+            @if (getError('lastname'); as e) {
+              <mat-error>{{ e.key | translate : e.params }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-row two-columns">
+          <!-- E-mail (sync + async validation) -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'USERS.FORM.EMAIL' | translate }}</mat-label>
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              [placeholder]="'USERS.FORM.EMAIL_PLACEHOLDER' | translate"
+              autocomplete="off"
+            />
+            @if (form.get('email')?.pending) {
+              <mat-spinner matSuffix diameter="18"></mat-spinner>
+            } @else {
+              <mat-icon matSuffix>mail_outline</mat-icon>
+            }
+            @if (form.get('email')?.pending) {
+              <mat-hint>{{ 'USERS.FORM.CHECKING' | translate }}</mat-hint>
+            }
+            @if (getError('email'); as e) {
+              <mat-error>{{ e.key | translate : e.params }}</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Role -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'USERS.FORM.ROLE' | translate }}</mat-label>
+            <mat-select formControlName="role">
+              @for (r of roleOptions; track r) {
+                <mat-option [value]="r">{{ roleKeys[r] | translate }}</mat-option>
+              }
+            </mat-select>
+            <mat-icon matSuffix>badge</mat-icon>
+            @if (isMe) {
+              <mat-hint>{{ 'USERS.FORM.SELF_LOCKED_HINT' | translate }}</mat-hint>
+            }
+            @if (getError('role'); as e) {
+              <mat-error>{{ e.key | translate : e.params }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="toggles">
+          <mat-slide-toggle formControlName="isEnabled" color="primary">
+            {{ 'USERS.FORM.IS_ENABLED' | translate }}
+          </mat-slide-toggle>
+        </div>
+        <p class="toggle-hint">{{ 'USERS.FORM.IS_ENABLED_HINT' | translate }}</p>
+
+        <div class="form-actions">
+          <button type="button" mat-stroked-button (click)="onCancel()" [disabled]="isLoading">
+            <mat-icon>close</mat-icon>
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+
+          <button
+            type="submit"
+            mat-flat-button
+            color="primary"
+            [disabled]="form.invalid || form.pending || isLoading"
+          >
+            <mat-icon>{{ isEditMode ? 'save' : 'send' }}</mat-icon>
+            {{ (isEditMode ? 'COMMON.UPDATE' : 'USERS.ADD.SUBMIT') | translate }}
+          </button>
+        </div>
+      </form>
+    } @else if (isLoading) {
+      <div class="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>{{ 'COMMON.LOADING' | translate }}</p>
+      </div>
+    }
+  </div>
+</div>

@@ -14,8 +14,9 @@ public sealed class LoginCommandHandler(
         // so nobody can find out which e-mails exist in the system.
         const string invalidCredentials = "Invalid email or password.";
 
+        // Not activated yet = no password set yet (story #6), so login is not possible
         var user = await ctx.Users
-            .FirstOrDefaultAsync(x => x.Email.ToLower() == email && x.IsEnabled && !x.IsDeleted, ct)
+            .FirstOrDefaultAsync(x => x.Email.ToLower() == email && x.IsEnabled && x.ActivatedAtUtc != null && !x.IsDeleted, ct)
             ?? throw new StudentHotelConflictException(invalidCredentials);
 
         var verify = hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);

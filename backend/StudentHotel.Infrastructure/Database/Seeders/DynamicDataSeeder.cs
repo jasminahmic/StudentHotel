@@ -116,6 +116,8 @@ public static class DynamicDataSeeder
 
         var admin = new StudentHotelUserEntity
         {
+            Firstname = "Admin",
+            Lastname = "StudentHotel",
             Email = "admin@studenthotel.local",
             PasswordHash = hasher.HashPassword(null!, "Admin123!"),
             IsAdmin = true,
@@ -191,7 +193,8 @@ public static class DynamicDataSeeder
             CreatedAtUtc = DateTime.UtcNow.AddDays(-20)
         };
 
-        context.Users.AddRange(
+        var users = new[]
+        {
             admin,
             receptionist,
             student,
@@ -200,7 +203,13 @@ public static class DynamicDataSeeder
             customer1,
             customer2,
             customer3
-        );
+        };
+
+        // Seeded users already have a password, so they count as activated (story #6)
+        foreach (var user in users)
+            user.ActivatedAtUtc = DateTime.UtcNow;
+
+        context.Users.AddRange(users);
 
         await context.SaveChangesAsync();
         Console.WriteLine("✅ Dynamic seed: demo users added.");
