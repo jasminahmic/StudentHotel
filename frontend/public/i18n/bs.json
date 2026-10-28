@@ -82,7 +82,8 @@
     "SETTINGS": "Postavke",
     "CATEGORIES": "Kategorije proizvoda",
     "PRODUCTS": "Proizvodi",
-    "ORDERS": "Narudžbe"
+    "ORDERS": "Narudžbe",
+    "CONTRACTS": "Ugovori"
   },
   "HOME": {
     "WELCOME": "Dobrodošli!",
@@ -233,7 +234,8 @@
       "IS_ACTIVE": "Soba je aktivna",
       "IS_ACTIVE_HINT": "U neaktivnu sobu (npr. u renoviranju) ne useljavaju se novi studenti.",
       "NOTE": "Napomena",
-      "NOTE_PLACEHOLDER": "Interna napomena, npr. treba novi prozor"
+      "NOTE_PLACEHOLDER": "Interna napomena, npr. treba novi prozor",
+      "CAPACITY_BELOW_OCCUPIED": "U ovoj sobi živi više studenata nego što je novi broj kreveta."
     },
     "DIALOGS": {
       "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati sobu \"{{name}}\"?",
@@ -242,7 +244,67 @@
       "SUCCESS_DELETE": "Soba je obrisana.",
       "ERROR_CREATE": "Sobu nije moguće kreirati.",
       "ERROR_UPDATE": "Sobu nije moguće ažurirati.",
-      "ERROR_DELETE": "Sobu nije moguće obrisati."
+      "ERROR_DELETE": "Sobu nije moguće obrisati.",
+      "ERROR_DELETE_HAS_STUDENTS": "Ova soba se ne može obrisati jer u njoj žive studenti."
+    }
+  },
+  "CONTRACTS": {
+    "TITLE": "Ugovori",
+    "SUBTITLE": "Studenti koji žive u domu i njihove sobe",
+    "MOVE_IN": "Useljenje",
+    "FLOOR_N": "{{floor}}. sprat",
+    "ERROR_LOAD": "Ugovori se nisu mogli učitati.",
+    "NO_DATA": "Još nema ugovora.",
+    "NO_DATA_FILTER": "Nijedan ugovor ne odgovara filterima.",
+    "STATUS": {
+      "ACTIVE": "Aktivan",
+      "ENDED": "Završen"
+    },
+    "FILTERS": {
+      "SEARCH": "Student ili soba",
+      "SEARCH_PLACEHOLDER": "Ime, e-mail ili broj sobe",
+      "FLOOR": "Sprat",
+      "STATUS": "Status",
+      "CLEAR": "Očisti filtere"
+    },
+    "TABLE": {
+      "STUDENT": "Student",
+      "ROOM": "Soba",
+      "START_DATE": "Datum useljenja",
+      "PLANNED_END_DATE": "Planirani kraj",
+      "STATUS": "Status"
+    },
+    "MOVE_IN_FORM": {
+      "TITLE": "Useljenje studenta",
+      "SUBTITLE": "Odaberite studenta bez sobe i sobu sa slobodnim krevetom.",
+      "STUDENT": "Student",
+      "STUDENT_PLACEHOLDER": "Počnite kucati ime ili e-mail",
+      "STUDENT_HINT": "Prikazani su samo studenti koji još ne žive u sobi.",
+      "STUDENT_NOT_SELECTED": "Odaberite studenta sa liste.",
+      "NO_STUDENTS": "Nije pronađen student bez sobe.",
+      "ROOM": "Soba",
+      "ROOM_HINT": "Prikazane su samo aktivne sobe sa slobodnim krevetom.",
+      "NO_FREE_ROOMS": "Trenutno nema slobodnog kreveta u domu.",
+      "FREE_BEDS": "slobodno {{free}} od {{capacity}} kreveta",
+      "START_DATE": "Datum useljenja",
+      "PLANNED_END_DATE": "Planirani datum završetka",
+      "PLANNED_END_DATE_HINT": "Obično kraj akademske godine.",
+      "DATE_MIN": "Datum ne može biti prije {{date}}.",
+      "DATE_MAX": "Datum ne može biti poslije {{date}}.",
+      "NOTE": "Napomena",
+      "NOTE_PLACEHOLDER": "Interna napomena (nije obavezna)",
+      "CONFIRM_TITLE": "Potvrda useljenja",
+      "CONFIRM_MESSAGE": "Useliti studenta {{student}} u sobu {{room}} od {{date}}?",
+      "SUCCESS": "Student je useljen u sobu {{room}}.",
+      "ERROR_SAVE": "Useljenje nije spremljeno.",
+      "ERROR_ROOMS": "Slobodne sobe se nisu mogle učitati."
+    },
+    "ERRORS": {
+      "ROOM_FULL": "Soba {{room}} više nema slobodan krevet. Odaberite drugu sobu.",
+      "ROOM_INACTIVE": "Soba {{room}} više nije u upotrebi. Odaberite drugu sobu.",
+      "STUDENT_HAS_CONTRACT": "Ovaj student već živi u sobi.",
+      "NOT_STUDENT": "Useliti se može samo korisnik sa ulogom studenta.",
+      "STUDENT_DISABLED": "Račun ovog studenta je blokiran."
     }
   },
   "USERS": {
@@ -303,7 +365,8 @@
       "IS_ENABLED_HINT": "Blokirani korisnik se ne može prijaviti.",
       "SELF_LOCKED_HINT": "Ne možete promijeniti vlastitu ulogu",
       "SELF_DISABLE": "Ne možete blokirati vlastiti račun.",
-      "SELF_ROLE": "Ne možete sebi ukloniti ulogu administratora."
+      "SELF_ROLE": "Ne možete sebi ukloniti ulogu administratora.",
+      "HAS_CONTRACT": "Ovaj student živi u sobi, pa mu se uloga ne može promijeniti. Prvo ga odjavite iz sobe."
     },
     "DIALOGS": {
       "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati korisnika \"{{name}}\"? Više se neće moći prijaviti.",
@@ -317,7 +380,8 @@
       "ERROR_CREATE": "Korisnika nije moguće kreirati.",
       "ERROR_UPDATE": "Korisnika nije moguće ažurirati.",
       "ERROR_DELETE": "Korisnika nije moguće obrisati.",
-      "ERROR_RESEND": "Aktivacijski e-mail nije moguće poslati."
+      "ERROR_RESEND": "Aktivacijski e-mail nije moguće poslati.",
+      "ERROR_DELETE_HAS_CONTRACT": "Ovaj student živi u sobi i ne može se obrisati. Prvo ga odjavite iz sobe."
     }
   },
   "PRODUCT_CATEGORIES": {

@@ -24,6 +24,44 @@ public static class DynamicDataSeeder
         await SeedProductsAsync(context);
         await SeedOrdersAsync(context);
         await SeedRoomsAsync(context);
+        await SeedContractsAsync(context);
+    }
+
+    /// <summary>
+    /// Moves the demo student (student@studenthotel.local) into room 101 for the current
+    /// academic year (1 Oct - 30 Jun). test@studenthotel.local stays without a room,
+    /// so the move-in form can be shown in the demo.
+    /// </summary>
+    private static async Task SeedContractsAsync(DatabaseContext context)
+    {
+        if (await context.Contracts.AnyAsync())
+            return;
+
+        var student = await context.Users.FirstOrDefaultAsync(x => x.Email == "student@studenthotel.local");
+        var room = await context.Rooms.FirstOrDefaultAsync(x => x.RoomNumber == "101");
+
+        if (student is null || room is null)
+        {
+            Console.WriteLine("⚠️  Demo student or room 101 not found. Skipping contracts seed.");
+            return;
+        }
+
+        var today = DateTime.Today;
+        int startYear = today.Month >= 10 ? today.Year : today.Year - 1;
+
+        context.Contracts.Add(new ContractEntity
+        {
+            StudentId = student.Id,
+            RoomId = room.Id,
+            StartDate = new DateOnly(startYear, 10, 1),
+            PlannedEndDate = new DateOnly(startYear + 1, 6, 30),
+            Status = ContractStatus.Active,
+            CreatedAtUtc = DateTime.UtcNow
+        });
+
+        await context.SaveChangesAsync();
+
+        Console.WriteLine("✅ Dynamic seed: demo contract added (student in room 101).");
     }
 
     /// <summary>

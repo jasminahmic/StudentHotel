@@ -82,7 +82,8 @@
     "SETTINGS": "Settings",
     "CATEGORIES": "Product categories",
     "PRODUCTS": "Products",
-    "ORDERS": "Orders"
+    "ORDERS": "Orders",
+    "CONTRACTS": "Contracts"
   },
   "HOME": {
     "WELCOME": "Welcome!",
@@ -233,7 +234,8 @@
       "IS_ACTIVE": "Room is active",
       "IS_ACTIVE_HINT": "An inactive room (e.g. under repair) gets no new students.",
       "NOTE": "Note",
-      "NOTE_PLACEHOLDER": "Internal note, e.g. needs a new window"
+      "NOTE_PLACEHOLDER": "Internal note, e.g. needs a new window",
+      "CAPACITY_BELOW_OCCUPIED": "More students live in this room than the new number of beds."
     },
     "DIALOGS": {
       "DELETE_MESSAGE": "Are you sure you want to delete room \"{{name}}\"?",
@@ -242,7 +244,67 @@
       "SUCCESS_DELETE": "Room deleted.",
       "ERROR_CREATE": "Room could not be created.",
       "ERROR_UPDATE": "Room could not be updated.",
-      "ERROR_DELETE": "Room could not be deleted."
+      "ERROR_DELETE": "Room could not be deleted.",
+      "ERROR_DELETE_HAS_STUDENTS": "This room cannot be deleted because students live in it."
+    }
+  },
+  "CONTRACTS": {
+    "TITLE": "Contracts",
+    "SUBTITLE": "Students living in the hotel and their rooms",
+    "MOVE_IN": "Move in",
+    "FLOOR_N": "floor {{floor}}",
+    "ERROR_LOAD": "Contracts could not be loaded.",
+    "NO_DATA": "No contracts yet.",
+    "NO_DATA_FILTER": "No contracts match the filters.",
+    "STATUS": {
+      "ACTIVE": "Active",
+      "ENDED": "Ended"
+    },
+    "FILTERS": {
+      "SEARCH": "Student or room",
+      "SEARCH_PLACEHOLDER": "Name, e-mail or room number",
+      "FLOOR": "Floor",
+      "STATUS": "Status",
+      "CLEAR": "Clear filters"
+    },
+    "TABLE": {
+      "STUDENT": "Student",
+      "ROOM": "Room",
+      "START_DATE": "Move-in date",
+      "PLANNED_END_DATE": "Planned end",
+      "STATUS": "Status"
+    },
+    "MOVE_IN_FORM": {
+      "TITLE": "Move a student in",
+      "SUBTITLE": "Choose a student without a room and a room with a free bed.",
+      "STUDENT": "Student",
+      "STUDENT_PLACEHOLDER": "Start typing a name or e-mail",
+      "STUDENT_HINT": "Only students who do not live in a room yet are shown.",
+      "STUDENT_NOT_SELECTED": "Pick a student from the list.",
+      "NO_STUDENTS": "No student without a room found.",
+      "ROOM": "Room",
+      "ROOM_HINT": "Only active rooms with a free bed are shown.",
+      "NO_FREE_ROOMS": "There is no free bed in the hotel right now.",
+      "FREE_BEDS": "{{free}} of {{capacity}} beds free",
+      "START_DATE": "Move-in date",
+      "PLANNED_END_DATE": "Planned end date",
+      "PLANNED_END_DATE_HINT": "Usually the end of the academic year.",
+      "DATE_MIN": "The date cannot be before {{date}}.",
+      "DATE_MAX": "The date cannot be after {{date}}.",
+      "NOTE": "Note",
+      "NOTE_PLACEHOLDER": "Optional internal note",
+      "CONFIRM_TITLE": "Confirm move-in",
+      "CONFIRM_MESSAGE": "Move {{student}} into room {{room}} from {{date}}?",
+      "SUCCESS": "The student moved into room {{room}}.",
+      "ERROR_SAVE": "The move-in could not be saved.",
+      "ERROR_ROOMS": "Free rooms could not be loaded."
+    },
+    "ERRORS": {
+      "ROOM_FULL": "Room {{room}} has no free bed any more. Pick another room.",
+      "ROOM_INACTIVE": "Room {{room}} is not in use any more. Pick another room.",
+      "STUDENT_HAS_CONTRACT": "This student already lives in a room.",
+      "NOT_STUDENT": "Only a user with the student role can move in.",
+      "STUDENT_DISABLED": "This student's account is disabled."
     }
   },
   "USERS": {
@@ -303,7 +365,8 @@
       "IS_ENABLED_HINT": "A disabled user cannot log in.",
       "SELF_LOCKED_HINT": "You cannot change your own role",
       "SELF_DISABLE": "You cannot disable your own account.",
-      "SELF_ROLE": "You cannot remove the admin role from yourself."
+      "SELF_ROLE": "You cannot remove the admin role from yourself.",
+      "HAS_CONTRACT": "This student lives in a room, so the role cannot be changed. Move them out first."
     },
     "DIALOGS": {
       "DELETE_MESSAGE": "Are you sure you want to delete user \"{{name}}\"? They will no longer be able to log in.",
@@ -317,7 +380,8 @@
       "ERROR_CREATE": "User could not be created.",
       "ERROR_UPDATE": "User could not be updated.",
       "ERROR_DELETE": "User could not be deleted.",
-      "ERROR_RESEND": "The activation e-mail could not be sent."
+      "ERROR_RESEND": "The activation e-mail could not be sent.",
+      "ERROR_DELETE_HAS_CONTRACT": "This student lives in a room and cannot be deleted. Move them out first."
     }
   },
   "PRODUCT_CATEGORIES": {

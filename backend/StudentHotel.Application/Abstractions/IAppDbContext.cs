@@ -14,6 +14,7 @@ public interface IAppDbContext
     DbSet<OrderItemEntity> OrderItems { get; }
 
     DbSet<RoomEntity> Rooms { get; }
+    DbSet<ContractEntity> Contracts { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

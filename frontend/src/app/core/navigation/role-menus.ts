@@ -29,7 +29,10 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
     sections: [
       {
         titleKey: 'MENU.SECTIONS.ACCOMMODATION',
-        items: [{ labelKey: 'MENU.ROOMS', icon: 'meeting_room', route: '/admin/rooms' }],
+        items: [
+          { labelKey: 'MENU.ROOMS', icon: 'meeting_room', route: '/admin/rooms' },
+          { labelKey: 'MENU.CONTRACTS', icon: 'assignment', route: '/admin/contracts' },
+        ],
       },
       {
         titleKey: 'MENU.SECTIONS.SYSTEM',
@@ -53,6 +56,10 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
     titleKey: 'ROLES.RECEPTIONIST',
     sections: [
       { items: [{ labelKey: 'MENU.HOME', icon: 'home', route: '/reception', exact: true }] },
+      {
+        titleKey: 'MENU.SECTIONS.ACCOMMODATION',
+        items: [{ labelKey: 'MENU.CONTRACTS', icon: 'assignment', route: '/reception/contracts' }],
+      },
     ],
   },
   student: {

@@ -103,6 +103,12 @@ export class RoomUpsertComponent
         this.router.navigate(['/admin/rooms']);
       },
       error: (err: HttpErrorResponse) => {
+        // Fewer beds than students living in the room
+        if (err.status === 409 && err.error?.code === 'rooms.capacity_below_occupied') {
+          this.form.get('capacity')?.setErrors({ belowOccupied: true });
+          this.stopLoading(this.translate.instant('ROOMS.FORM.CAPACITY_BELOW_OCCUPIED'));
+          return;
+        }
         // 409 = someone saved the same room number in the meantime (backend check)
         if (err.status === 409) {
           this.form.get('roomNumber')?.setErrors({ roomNumberTaken: true });

@@ -78,6 +78,7 @@ export class RoomFormService {
         : { key: 'VALIDATION.INTEGER' };
     }
     if (e['roomNumberTaken']) return { key: 'ROOMS.FORM.ROOM_NUMBER_TAKEN' };
+    if (e['belowOccupied']) return { key: 'ROOMS.FORM.CAPACITY_BELOW_OCCUPIED' };
 
     return { key: 'VALIDATION.CUSTOM' };
   }
