@@ -14,6 +14,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<OrderItemEntity> OrderItems => Set<OrderItemEntity>();
 
     public DbSet<RoomEntity> Rooms => Set<RoomEntity>();
+    public DbSet<ContractEntity> Contracts => Set<ContractEntity>();
 
     private readonly TimeProvider _clock;
     public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)

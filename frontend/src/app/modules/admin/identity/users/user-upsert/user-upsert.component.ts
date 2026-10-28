@@ -19,6 +19,7 @@ import { USER_CONSTRAINTS, UserFormService } from '../services/user-form.service
 const SELF_ERROR_KEYS: Record<string, string> = {
   'users.self_disable': 'USERS.FORM.SELF_DISABLE',
   'users.self_role': 'USERS.FORM.SELF_ROLE',
+  'users.has_contract': 'USERS.FORM.HAS_CONTRACT',
 };
 
 /**

@@ -17,6 +17,7 @@ import { RoomsComponent } from './accommodation/rooms/rooms.component';
 import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upsert.component';
 import { UsersComponent } from './identity/users/users.component';
 import { UserUpsertComponent } from './identity/users/user-upsert/user-upsert.component';
+import { ContractsModule } from '../accommodation/contracts/contracts-module';
 
 
 @NgModule({
@@ -38,6 +39,7 @@ import { UserUpsertComponent } from './identity/users/user-upsert/user-upsert.co
   imports: [
     AdminRoutingModule,
     SharedModule,
+    ContractsModule,
   ]
 })
 export class AdminModule { }

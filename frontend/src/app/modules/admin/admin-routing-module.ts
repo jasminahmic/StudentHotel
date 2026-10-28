@@ -12,6 +12,8 @@ import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upse
 import { UsersComponent } from './identity/users/users.component';
 import { UserUpsertComponent } from './identity/users/user-upsert/user-upsert.component';
 import { RoleShellComponent } from '../shared/components/role-shell/role-shell.component';
+import { ContractsComponent } from '../accommodation/contracts/contracts.component';
+import { MoveInComponent } from '../accommodation/contracts/move-in/move-in.component';
 
 const routes: Routes = [
   {
@@ -31,6 +33,16 @@ const routes: Routes = [
       {
         path: 'rooms/:id/edit',
         component: RoomUpsertComponent,
+      },
+
+      // CONTRACTS (same pages as in the reception area)
+      {
+        path: 'contracts',
+        component: ContractsComponent,
+      },
+      {
+        path: 'contracts/move-in',
+        component: MoveInComponent,
       },
 
       // USERS
