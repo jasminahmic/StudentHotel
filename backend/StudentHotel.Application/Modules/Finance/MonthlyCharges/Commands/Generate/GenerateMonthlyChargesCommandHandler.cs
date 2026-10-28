@@ -10,15 +10,12 @@ public class GenerateMonthlyChargesCommandHandler(IAppDbContext ctx)
         if (settings is null)
             throw new StudentHotelBusinessRuleException("charges.settings_missing", "The monthly price is not set. Set it on the settings page first.");
 
-        var firstDay = new DateOnly(request.Year, request.Month, 1);
-        var lastDay = firstDay.AddMonths(1).AddDays(-1);
+        var lastDay = new DateOnly(request.Year, request.Month, 1).AddMonths(1).AddDays(-1);
 
-        // Lived in the room at least one day this month: moved in by the last day,
-        // and still living there or moved out on/after the first day.
-        // So a student who moved out gets no charges for the months after the move-out.
+        // Only active contracts (moved in, not moved out yet) that start by the last day of the month.
+        // A student who moved out (Ended) gets no new charges.
         var contractIds = await ctx.Contracts
-            .Where(x => x.StartDate <= lastDay
-                     && (x.Status == ContractStatus.Active || x.EndDate >= firstDay))
+            .Where(x => x.Status == ContractStatus.Active && x.StartDate <= lastDay)
             .Select(x => x.Id)
             .ToListAsync(ct);
 

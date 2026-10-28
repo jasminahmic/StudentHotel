@@ -6,8 +6,8 @@ namespace StudentHotel.Domain.Entities.Finance;
 
 /// <summary>
 /// What a student owes for one month of accommodation (story #10).
-/// Every contract that is active at least one day in a month gets one charge
-/// for that month, at the full monthly price from the settings.
+/// Every active contract (moved in, not moved out yet) gets one charge per month,
+/// at the full monthly price from the settings. New charges start as Unpaid.
 /// </summary>
 public class MonthlyChargeEntity : BaseEntity
 {
