@@ -141,6 +141,31 @@ $border: rgba(73, 118, 181, 0.15);
     color: $primary-dark;
   }
 
+  .room-link {
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  // "2 of 3 free" in green, "Full" in amber
+  .free-beds {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #e8f5e9;
+    color: #2e7d32;
+
+    &.full {
+      background: #fff3e0;
+      color: #e65100;
+    }
+  }
+
   .beds {
     display: inline-flex;
     align-items: center;

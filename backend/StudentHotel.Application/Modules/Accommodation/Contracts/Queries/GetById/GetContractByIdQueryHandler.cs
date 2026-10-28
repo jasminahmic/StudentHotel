@@ -21,6 +21,8 @@ public class GetContractByIdQueryHandler(IAppDbContext ctx)
                 PlannedEndDate = x.PlannedEndDate,
                 Status = x.Status,
                 Note = x.Note,
+                EndDate = x.EndDate,
+                EndNote = x.EndNote,
                 CreatedAtUtc = x.CreatedAtUtc
             })
             .FirstOrDefaultAsync(ct);

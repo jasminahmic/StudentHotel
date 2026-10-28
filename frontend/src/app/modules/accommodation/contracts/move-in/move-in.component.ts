@@ -85,12 +85,27 @@ export class MoveInComponent
       next: (rooms) => {
         this.rooms = rooms;
         this.roomsLoaded = true;
+        this.preselectRoom();
       },
       error: (err) => {
         this.errorMessage = this.translate.instant('CONTRACTS.MOVE_IN_FORM.ERROR_ROOMS');
         console.error('Load free rooms error:', err);
       }
     });
+  }
+
+  /**
+   * Opened from the room details page (?roomId=5): pick that room, if it still has a free bed.
+   * Only on the first load, so a room cleared after a failed save is not picked again.
+   */
+  private preselectRoom(): void {
+    const roomId = Number(this.route.snapshot.queryParamMap.get('roomId'));
+    const roomControl = this.form.get('roomId')!;
+
+    if (roomId && !roomControl.dirty && roomControl.value == null && this.rooms.some(r => r.id === roomId)) {
+      roomControl.setValue(roomId);
+      roomControl.markAsDirty();
+    }
   }
 
   // === Template helpers ===

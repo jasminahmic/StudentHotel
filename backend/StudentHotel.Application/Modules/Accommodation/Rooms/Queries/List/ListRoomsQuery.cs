@@ -1,7 +1,8 @@
 namespace StudentHotel.Application.Modules.Accommodation.Rooms.Queries.List;
 
 /// <summary>
-/// Paged list of rooms with 5 optional filters. A filter that is null is not applied.
+/// Paged list of rooms with 6 optional filters. A filter that is null is not applied.
+/// Used by the admin (manages rooms) and by reception (read-only overview).
 /// </summary>
 public sealed class ListRoomsQuery : BasePagedQuery<ListRoomsQueryDto>
 {
@@ -11,4 +12,5 @@ public sealed class ListRoomsQuery : BasePagedQuery<ListRoomsQueryDto>
     public int? Capacity { get; init; }
     public bool? HasPrivateBathroom { get; init; }
     public bool? IsActive { get; init; }
+    public RoomOccupancy? Occupancy { get; init; }
 }

@@ -32,6 +32,7 @@ export class ListContractsRequest extends BasePagedQuery {
  * Response item for GET /Contracts
  * Corresponds to: ListContractsQueryDto.cs
  * Dates come as 'yyyy-MM-dd' (DateOnly on the backend).
+ * endDate is set only for an ended contract (actual move-out date).
  */
 export interface ListContractsQueryDto {
   id: number;
@@ -43,6 +44,7 @@ export interface ListContractsQueryDto {
   floor: number;
   startDate: string;
   plannedEndDate: string;
+  endDate?: string | null;
   status: ContractStatus;
 }
 
@@ -86,5 +88,14 @@ export interface MoveInCommand {
   roomId: number;
   startDate: string;
   plannedEndDate: string;
+  note?: string | null;
+}
+
+/**
+ * Command for POST /Contracts/{id}/move-out
+ * Corresponds to: MoveOutCommand.cs (the contract ID goes in the URL)
+ */
+export interface MoveOutCommand {
+  endDate: string;
   note?: string | null;
 }

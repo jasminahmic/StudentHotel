@@ -58,7 +58,10 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
       { items: [{ labelKey: 'MENU.HOME', icon: 'home', route: '/reception', exact: true }] },
       {
         titleKey: 'MENU.SECTIONS.ACCOMMODATION',
-        items: [{ labelKey: 'MENU.CONTRACTS', icon: 'assignment', route: '/reception/contracts' }],
+        items: [
+          { labelKey: 'MENU.ROOMS', icon: 'meeting_room', route: '/reception/rooms' },
+          { labelKey: 'MENU.CONTRACTS', icon: 'assignment', route: '/reception/contracts' },
+        ],
       },
     ],
   },

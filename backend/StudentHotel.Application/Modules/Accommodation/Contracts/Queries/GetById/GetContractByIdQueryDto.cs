@@ -13,5 +13,7 @@ public class GetContractByIdQueryDto
     public required DateOnly PlannedEndDate { get; init; }
     public required ContractStatus Status { get; init; }
     public string? Note { get; init; }
+    public DateOnly? EndDate { get; init; }
+    public string? EndNote { get; init; }
     public required DateTime CreatedAtUtc { get; init; }
 }

@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 import { Subject, debounceTime } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import {
@@ -11,6 +12,7 @@ import {
 } from '../../../api-services/contracts/contracts-api.models';
 import { ContractsApiService } from '../../../api-services/contracts/contracts-api.service';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
+import { MoveOutDialogComponent, MoveOutDialogData } from './move-out-dialog/move-out-dialog.component';
 
 /**
  * Contracts list. The same page is used in the admin and the reception area
@@ -30,6 +32,7 @@ export class ContractsComponent
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private translate = inject(TranslateService);
+  private dialog = inject(MatDialog);
   private destroyRef = inject(DestroyRef);
 
   typedFilterChange$ = new Subject<void>();
@@ -39,7 +42,8 @@ export class ContractsComponent
     'roomNumber',
     'startDate',
     'plannedEndDate',
-    'status'
+    'status',
+    'actions'
   ];
 
   statusOptions = [ContractStatus.Active, ContractStatus.Ended];
@@ -109,5 +113,33 @@ export class ContractsComponent
 
   onMoveIn(): void {
     this.router.navigate(['move-in'], { relativeTo: this.route });
+  }
+
+  /** Room details of the current area (/admin/rooms/5 or /reception/rooms/5). */
+  onOpenRoom(contract: ListContractsQueryDto): void {
+    this.router.navigate(['../rooms', contract.roomId], { relativeTo: this.route });
+  }
+
+  onMoveOut(contract: ListContractsQueryDto): void {
+    const data: MoveOutDialogData = {
+      contractId: contract.id,
+      studentName: contract.studentName,
+      studentEmail: contract.studentEmail,
+      roomNumber: contract.roomNumber,
+      startDate: contract.startDate
+    };
+
+    this.dialog
+      .open(MoveOutDialogComponent, { data, width: '480px', maxWidth: '95vw' })
+      .afterClosed()
+      .subscribe(changed => {
+        if (changed) {
+          // With the "Active" filter the row disappears; go back a page if it was the last one
+          if (this.request.status === ContractStatus.Active && this.items.length === 1 && this.paging.page > 1) {
+            this.paging.page--;
+          }
+          this.loadPagedData();
+        }
+      });
   }
 }

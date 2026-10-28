@@ -13,7 +13,6 @@ import {AdminSettingsComponent} from './admin-settings/admin-settings.component'
 import {SharedModule} from '../shared/shared-module';
 import { OrderDetailsDialogComponent } from './orders/admin-orders-details-dialog/order-details-dialog.component';
 import { ChangeStatusDialogComponent } from './orders/change-status-dialog/change-status-dialog.component';
-import { RoomsComponent } from './accommodation/rooms/rooms.component';
 import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upsert.component';
 import { UsersComponent } from './identity/users/users.component';
 import { UserUpsertComponent } from './identity/users/user-upsert/user-upsert.component';
@@ -31,7 +30,6 @@ import { ContractsModule } from '../accommodation/contracts/contracts-module';
     AdminSettingsComponent,
     OrderDetailsDialogComponent,
     ChangeStatusDialogComponent,
-    RoomsComponent,
     RoomUpsertComponent,
     UsersComponent,
     UserUpsertComponent,

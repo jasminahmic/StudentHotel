@@ -23,7 +23,7 @@ import { DialogButton } from '../../../shared/models/dialog-config.model';
   standalone: false,
   templateUrl: './users.component.html',
   // Same look as the rooms list, plus a few user-specific styles
-  styleUrls: ['../../accommodation/rooms/rooms.component.scss', './users.component.scss']
+  styleUrls: ['../../../accommodation/rooms/rooms.component.scss', './users.component.scss']
 })
 export class UsersComponent
   extends BaseListPagedComponent<ListUsersQueryDto, ListUsersRequest>
