@@ -10,6 +10,7 @@ export const CONTRACT_CONSTRAINTS = {
   startDateMaxDaysInFuture: 180,
   maxDurationMonths: 12,
   noteMaxLength: 500,
+  endDateMaxDaysInPast: 30,
 };
 
 /** The student field holds the text while typing, and the student object once one is picked. */
@@ -61,6 +62,12 @@ export class MoveInFormService {
       end = new Date(date.getFullYear() + 1, 5, 30);
     }
     return end;
+  }
+
+  /** 'yyyy-MM-dd' from the backend -> local Date (new Date('yyyy-MM-dd') would read it as UTC). */
+  static fromDateOnly(value: string): Date {
+    const [y, m, d] = value.split('-').map(Number);
+    return new Date(y, m - 1, d);
   }
 
   /**

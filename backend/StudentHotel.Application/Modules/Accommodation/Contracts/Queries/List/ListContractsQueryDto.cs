@@ -11,5 +11,6 @@ public sealed class ListContractsQueryDto
     public required int Floor { get; init; }
     public required DateOnly StartDate { get; init; }
     public required DateOnly PlannedEndDate { get; init; }
+    public DateOnly? EndDate { get; init; }
     public required ContractStatus Status { get; init; }
 }

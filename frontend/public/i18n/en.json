@@ -201,7 +201,8 @@
       "CAPACITY": "Beds",
       "BATHROOM": "Bathroom",
       "STATUS": "Status",
-      "CLEAR": "Clear filters"
+      "CLEAR": "Clear filters",
+      "OCCUPANCY": "Occupancy"
     },
     "TABLE": {
       "ROOM_NUMBER": "Room",
@@ -209,11 +210,13 @@
       "CAPACITY": "Beds",
       "BATHROOM": "Bathroom",
       "STATUS": "Status",
-      "ACTIONS": "Actions"
+      "ACTIONS": "Actions",
+      "FREE_BEDS": "Free beds"
     },
     "ACTIONS": {
       "EDIT_TOOLTIP": "Edit room",
-      "DELETE_TOOLTIP": "Delete room"
+      "DELETE_TOOLTIP": "Delete room",
+      "DETAILS_TOOLTIP": "Room details"
     },
     "ADD": {
       "TITLE": "New room"
@@ -246,6 +249,26 @@
       "ERROR_UPDATE": "Room could not be updated.",
       "ERROR_DELETE": "Room could not be deleted.",
       "ERROR_DELETE_HAS_STUDENTS": "This room cannot be deleted because students live in it."
+    },
+    "DETAILS": {
+      "TITLE": "Room {{room}}",
+      "ERROR_LOAD": "Room details could not be loaded.",
+      "MOVE_IN_HERE": "Move a student in",
+      "BEDS_TAKEN": "{{taken}} of {{capacity}} beds taken",
+      "BEDS_FREE": "{{free}} free",
+      "RESIDENTS": "Living here now",
+      "NO_RESIDENTS": "No one lives in this room right now.",
+      "HISTORY": "Past contracts",
+      "NO_HISTORY": "No one has moved out of this room yet.",
+      "END_NOTE": "Move-out note",
+      "HISTORY_HINT": "Only the latest {{max}} are shown. All contracts are in the contracts list."
+    },
+    "SUBTITLE_OVERVIEW": "Free beds and who lives where",
+    "FREE_OF": "{{free}} of {{capacity}} free",
+    "OCCUPANCY": {
+      "HAS_FREE_BED": "Has a free bed",
+      "FULL": "Full",
+      "EMPTY": "Empty"
     }
   },
   "CONTRACTS": {
@@ -272,7 +295,9 @@
       "ROOM": "Room",
       "START_DATE": "Move-in date",
       "PLANNED_END_DATE": "Planned end",
-      "STATUS": "Status"
+      "STATUS": "Status",
+      "END_DATE": "Move-out date",
+      "ACTIONS": "Actions"
     },
     "MOVE_IN_FORM": {
       "TITLE": "Move a student in",
@@ -304,7 +329,27 @@
       "ROOM_INACTIVE": "Room {{room}} is not in use any more. Pick another room.",
       "STUDENT_HAS_CONTRACT": "This student already lives in a room.",
       "NOT_STUDENT": "Only a user with the student role can move in.",
-      "STUDENT_DISABLED": "This student's account is disabled."
+      "STUDENT_DISABLED": "This student's account is disabled.",
+      "ALREADY_ENDED": "This student has already moved out.",
+      "END_BEFORE_START": "The move-out date cannot be before the move-in date."
+    },
+    "MOVE_OUT": "Move out",
+    "MOVED_OUT_ON": "Moved out on {{date}}",
+    "ACTIONS": {
+      "ROOM_TOOLTIP": "Open room details",
+      "MOVE_OUT_TOOLTIP": "Move the student out"
+    },
+    "MOVE_OUT_FORM": {
+      "TITLE": "Move a student out",
+      "ROOM": "Room {{room}}",
+      "MOVED_IN": "Moved in on {{date}}",
+      "END_DATE": "Move-out date",
+      "END_DATE_HINT": "Today or up to 30 days back.",
+      "NOTE": "Note",
+      "NOTE_PLACEHOLDER": "Optional, e.g. keys returned, state of the room",
+      "BED_FREED": "The bed in room {{room}} becomes free right away.",
+      "SUCCESS": "The student moved out of room {{room}}.",
+      "ERROR_SAVE": "The move-out could not be saved."
     }
   },
   "USERS": {

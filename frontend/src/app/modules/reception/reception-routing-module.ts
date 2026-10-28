@@ -4,6 +4,8 @@ import { RoleShellComponent } from '../shared/components/role-shell/role-shell.c
 import { RoleHomeComponent } from '../shared/components/role-home/role-home.component';
 import { ContractsComponent } from '../accommodation/contracts/contracts.component';
 import { MoveInComponent } from '../accommodation/contracts/move-in/move-in.component';
+import { RoomDetailsComponent } from '../accommodation/room-details/room-details.component';
+import { RoomsComponent } from '../accommodation/rooms/rooms.component';
 
 const routes: Routes = [
   {
@@ -24,6 +26,15 @@ const routes: Routes = [
       {
         path: 'contracts/move-in',
         component: MoveInComponent,
+      },
+      // ROOMS (read-only list: free beds; details with residents, move-out, history)
+      {
+        path: 'rooms',
+        component: RoomsComponent,
+      },
+      {
+        path: 'rooms/:id',
+        component: RoomDetailsComponent,
       },
     ],
   },

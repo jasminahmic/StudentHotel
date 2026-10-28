@@ -25,6 +25,10 @@ public class ContractConfiguration : IEntityTypeConfiguration<ContractEntity>
             .Property(x => x.Note)
             .HasMaxLength(ContractEntity.Constraints.NoteMaxLength);
 
+        builder
+            .Property(x => x.EndNote)
+            .HasMaxLength(ContractEntity.Constraints.NoteMaxLength);
+
         // Restrict: a student or room with contracts cannot be removed from the database
         builder
             .HasOne(x => x.Student)

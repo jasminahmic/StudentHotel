@@ -1,6 +1,7 @@
 using StudentHotel.Application.Modules.Accommodation.Rooms.Commands.Create;
 using StudentHotel.Application.Modules.Accommodation.Rooms.Commands.Delete;
 using StudentHotel.Application.Modules.Accommodation.Rooms.Commands.Update;
+using StudentHotel.Application.Modules.Accommodation.Rooms.Queries.Details;
 using StudentHotel.Application.Modules.Accommodation.Rooms.Queries.GetById;
 using StudentHotel.Application.Modules.Accommodation.Rooms.Queries.List;
 using StudentHotel.Application.Modules.Accommodation.Rooms.Queries.RoomNumberExists;
@@ -47,6 +48,15 @@ public class RoomsController(ISender sender) : ControllerBase
     public async Task<GetRoomByIdQueryDto> GetById(int id, CancellationToken ct)
     {
         return await sender.Send(new GetRoomByIdQuery { Id = id }, ct); // NotFoundException -> 404
+    }
+
+    /// <summary>
+    /// GET /Rooms/5/details -> room with its current residents and past contracts
+    /// </summary>
+    [HttpGet("{id:int}/details")]
+    public async Task<GetRoomDetailsQueryDto> Details(int id, CancellationToken ct)
+    {
+        return await sender.Send(new GetRoomDetailsQuery { Id = id }, ct); // NotFoundException -> 404
     }
 
     [HttpGet]

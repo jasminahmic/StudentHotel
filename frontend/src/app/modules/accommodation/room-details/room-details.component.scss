@@ -1,0 +1,262 @@
+$primary: #4976b5;
+$primary-light: #6b96d1;
+$primary-lighter: #e8f0f9;
+$primary-dark: #3a5e91;
+$text: #2c3e50;
+$text-secondary: #546e7a;
+$success: #2e7d32;
+$success-bg: #e8f5e9;
+$muted: #78909c;
+$muted-bg: #eceff1;
+$error: #c62828;
+$border: rgba(73, 118, 181, 0.15);
+
+.container {
+  padding: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background: white;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08);
+  margin-bottom: 16px;
+}
+
+// Header
+.header-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .title-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, $primary 0%, $primary-light 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(73, 118, 181, 0.25);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .subtitle {
+    margin: 4px 0 0;
+    color: $text-secondary;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    button {
+      height: 44px;
+      border-radius: 8px;
+    }
+  }
+}
+
+.status {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: $success-bg;
+  color: $success;
+
+  &.inactive {
+    background: $muted-bg;
+    color: $muted;
+  }
+}
+
+// One icon per bed: taken beds are filled, free beds are light
+.beds-row {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid $border;
+
+  .bed-icons {
+    display: flex;
+    gap: 6px;
+
+    mat-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 32px;
+      color: #c5d5ea;
+
+      &.taken {
+        color: $primary;
+      }
+    }
+  }
+
+  .beds-text {
+    color: $text;
+
+    strong {
+      color: $success;
+    }
+  }
+}
+
+.room-note {
+  flex-basis: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: $primary-lighter;
+  color: $text-secondary;
+  font-size: 14px;
+
+  mat-icon {
+    color: $primary;
+  }
+}
+
+// Residents and history
+.section-card {
+  padding: 20px 24px;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 600;
+    color: $text;
+
+    mat-icon {
+      color: $primary;
+    }
+  }
+
+  .empty {
+    margin: 0;
+    padding: 16px 0;
+    color: $text-secondary;
+  }
+
+  .history-hint {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: $muted;
+  }
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    padding: 10px 12px;
+    text-align: left;
+    background: $primary-lighter;
+    color: $primary-dark;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px;
+    border-bottom: 1px solid $border;
+    color: $text;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .actions-col {
+    text-align: right;
+  }
+
+  .student-name {
+    font-weight: 600;
+  }
+
+  .student-email {
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  .end-note {
+    max-width: 320px;
+    color: $text-secondary;
+  }
+
+  button.move-out {
+    border-radius: 8px;
+    color: #e65100;
+    white-space: nowrap;
+  }
+}
+
+// Error
+.error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  border-radius: 12px;
+  color: $error;
+  font-weight: 500;
+}
+
+mat-progress-bar {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header-card .header-actions {
+    width: 100%;
+
+    button {
+      flex: 1;
+    }
+  }
+}

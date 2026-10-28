@@ -1,0 +1,157 @@
+<div class="container">
+  @if (isLoading && !room) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  @if (!isLoading && errorMessage && !room) {
+    <div class="error">
+      <mat-icon>error_outline</mat-icon>
+      {{ errorMessage }}
+    </div>
+    <button mat-stroked-button class="back-button" (click)="onBack()">
+      <mat-icon>arrow_back</mat-icon>
+      {{ 'COMMON.BACK' | translate }}
+    </button>
+  }
+
+  @if (room) {
+    <!-- Header: room data and beds -->
+    <div class="card header-card">
+      <div class="title">
+        <span class="title-icon"><mat-icon>meeting_room</mat-icon></span>
+        <div>
+          <h1>{{ 'ROOMS.DETAILS.TITLE' | translate : { room: room.roomNumber } }}</h1>
+          <p class="subtitle">
+            {{ room.floor === 0 ? ('ROOMS.GROUND_FLOOR' | translate) : ('CONTRACTS.FLOOR_N' | translate : { floor: room.floor }) }}
+            · {{ 'ROOMS.TABLE.BATHROOM' | translate }}: {{ (room.hasPrivateBathroom ? 'ROOMS.BATHROOM_PRIVATE' : 'ROOMS.BATHROOM_SHARED') | translate }}
+            <span class="status" [class.inactive]="!room.isActive">
+              {{ (room.isActive ? 'ROOMS.STATUS_ACTIVE' : 'ROOMS.STATUS_INACTIVE') | translate }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button mat-stroked-button (click)="onBack()">
+          <mat-icon>arrow_back</mat-icon>
+          {{ 'COMMON.BACK' | translate }}
+        </button>
+        @if (canMoveIn) {
+          <button mat-flat-button color="primary" (click)="onMoveIn()">
+            <mat-icon>login</mat-icon>
+            {{ 'ROOMS.DETAILS.MOVE_IN_HERE' | translate }}
+          </button>
+        }
+      </div>
+
+      <div class="beds-row">
+        <div class="bed-icons">
+          @for (taken of beds; track $index) {
+            <mat-icon [class.taken]="taken">{{ taken ? 'hotel' : 'bed' }}</mat-icon>
+          }
+        </div>
+        <span class="beds-text">
+          {{ 'ROOMS.DETAILS.BEDS_TAKEN' | translate : { taken: room.residents.length, capacity: room.capacity } }}
+          @if (room.freeBeds > 0) {
+            · <strong>{{ 'ROOMS.DETAILS.BEDS_FREE' | translate : { free: room.freeBeds } }}</strong>
+          }
+        </span>
+      </div>
+
+      @if (room.note) {
+        <div class="room-note">
+          <mat-icon>sticky_note_2</mat-icon>
+          <span>{{ room.note }}</span>
+        </div>
+      }
+    </div>
+
+    @if (isLoading) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+
+    <!-- Current residents -->
+    <div class="card section-card">
+      <h2>
+        <mat-icon>group</mat-icon>
+        {{ 'ROOMS.DETAILS.RESIDENTS' | translate }}
+      </h2>
+
+      @if (room.residents.length === 0) {
+        <p class="empty">{{ 'ROOMS.DETAILS.NO_RESIDENTS' | translate }}</p>
+      } @else {
+        <div class="table-scroll">
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>{{ 'CONTRACTS.TABLE.STUDENT' | translate }}</th>
+                <th>{{ 'CONTRACTS.TABLE.START_DATE' | translate }}</th>
+                <th>{{ 'CONTRACTS.TABLE.PLANNED_END_DATE' | translate }}</th>
+                <th class="actions-col">{{ 'ROOMS.TABLE.ACTIONS' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of room.residents; track r.contractId) {
+                <tr>
+                  <td>
+                    <div class="student-name">{{ r.studentName }}</div>
+                    <div class="student-email">{{ r.studentEmail }}</div>
+                  </td>
+                  <td>{{ r.startDate | date : 'dd.MM.yyyy' }}</td>
+                  <td>{{ r.plannedEndDate | date : 'dd.MM.yyyy' }}</td>
+                  <td class="actions-col">
+                    <button mat-stroked-button class="move-out" (click)="onMoveOut(r)" [disabled]="isLoading">
+                      <mat-icon>logout</mat-icon>
+                      {{ 'CONTRACTS.MOVE_OUT' | translate }}
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+
+    <!-- Past contracts (history) -->
+    <div class="card section-card">
+      <h2>
+        <mat-icon>history</mat-icon>
+        {{ 'ROOMS.DETAILS.HISTORY' | translate }}
+      </h2>
+
+      @if (room.pastContracts.length === 0) {
+        <p class="empty">{{ 'ROOMS.DETAILS.NO_HISTORY' | translate }}</p>
+      } @else {
+        <div class="table-scroll">
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>{{ 'CONTRACTS.TABLE.STUDENT' | translate }}</th>
+                <th>{{ 'CONTRACTS.TABLE.START_DATE' | translate }}</th>
+                <th>{{ 'CONTRACTS.TABLE.END_DATE' | translate }}</th>
+                <th>{{ 'ROOMS.DETAILS.END_NOTE' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of room.pastContracts; track c.contractId) {
+                <tr>
+                  <td>
+                    <div class="student-name">{{ c.studentName }}</div>
+                    <div class="student-email">{{ c.studentEmail }}</div>
+                  </td>
+                  <td>{{ c.startDate | date : 'dd.MM.yyyy' }}</td>
+                  <td>{{ c.endDate | date : 'dd.MM.yyyy' }}</td>
+                  <td class="end-note">{{ c.endNote || '–' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (room.pastContracts.length >= maxPastContracts) {
+          <p class="history-hint">{{ 'ROOMS.DETAILS.HISTORY_HINT' | translate : { max: maxPastContracts } }}</p>
+        }
+      }
+    </div>
+  }
+</div>

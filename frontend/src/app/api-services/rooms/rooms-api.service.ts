@@ -6,6 +6,7 @@ import {
   ListRoomsRequest,
   ListRoomsResponse,
   GetRoomByIdQueryDto,
+  RoomDetailsDto,
   UpsertRoomCommand
 } from './rooms-api.models';
 import { buildHttpParams } from '../../core/models/build-http-params';
@@ -34,6 +35,14 @@ export class RoomsApiService {
    */
   getById(id: number): Observable<GetRoomByIdQueryDto> {
     return this.http.get<GetRoomByIdQueryDto>(`${this.baseUrl}/${id}`);
+  }
+
+  /**
+   * GET /Rooms/{id}/details
+   * Room with the students living in it and its latest past contracts.
+   */
+  details(id: number): Observable<RoomDetailsDto> {
+    return this.http.get<RoomDetailsDto>(`${this.baseUrl}/${id}/details`);
   }
 
   /**

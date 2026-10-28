@@ -14,6 +14,7 @@ public sealed class ListRoomsQueryHandler(IAppDbContext ctx)
             ["capacity"] = x => x.Capacity,
             ["hasPrivateBathroom"] = x => x.HasPrivateBathroom,
             ["isActive"] = x => x.IsActive,
+            ["freeBeds"] = x => x.Capacity - x.Contracts.Count(c => c.Status == ContractStatus.Active),
         };
 
     public async Task<PageResult<ListRoomsQueryDto>> Handle(
@@ -39,6 +40,15 @@ public sealed class ListRoomsQueryHandler(IAppDbContext ctx)
         if (request.IsActive is not null)
             q = q.Where(x => x.IsActive == request.IsActive);
 
+        // Taken beds = active contracts (EF turns the Count into a SQL sub-query)
+        q = request.Occupancy switch
+        {
+            RoomOccupancy.HasFreeBed => q.Where(x => x.Contracts.Count(c => c.Status == ContractStatus.Active) < x.Capacity),
+            RoomOccupancy.Full => q.Where(x => x.Contracts.Count(c => c.Status == ContractStatus.Active) >= x.Capacity),
+            RoomOccupancy.Empty => q.Where(x => !x.Contracts.Any(c => c.Status == ContractStatus.Active)),
+            _ => q
+        };
+
         // Room number is unique, so ThenBy gives a stable order between pages
         var projectedQuery = q
             .SortByColumn(request.SortBy, request.SortDescending, SortColumns, defaultColumn: "floor")
@@ -49,6 +59,7 @@ public sealed class ListRoomsQueryHandler(IAppDbContext ctx)
                 RoomNumber = x.RoomNumber,
                 Floor = x.Floor,
                 Capacity = x.Capacity,
+                OccupiedBeds = x.Contracts.Count(c => c.Status == ContractStatus.Active),
                 HasPrivateBathroom = x.HasPrivateBathroom,
                 IsActive = x.IsActive
             });

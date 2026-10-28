@@ -7,13 +7,14 @@ import { ProductsEditComponent } from './catalogs/products/products-edit/product
 import { ProductCategoriesComponent } from './catalogs/product-categories/product-categories.component';
 import {AdminOrdersComponent} from './orders/admin-orders.component';
 import {AdminSettingsComponent} from './admin-settings/admin-settings.component';
-import { RoomsComponent } from './accommodation/rooms/rooms.component';
+import { RoomsComponent } from '../accommodation/rooms/rooms.component';
 import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upsert.component';
 import { UsersComponent } from './identity/users/users.component';
 import { UserUpsertComponent } from './identity/users/user-upsert/user-upsert.component';
 import { RoleShellComponent } from '../shared/components/role-shell/role-shell.component';
 import { ContractsComponent } from '../accommodation/contracts/contracts.component';
 import { MoveInComponent } from '../accommodation/contracts/move-in/move-in.component';
+import { RoomDetailsComponent } from '../accommodation/room-details/room-details.component';
 
 const routes: Routes = [
   {
@@ -25,6 +26,7 @@ const routes: Routes = [
       {
         path: 'rooms',
         component: RoomsComponent,
+        data: { canManage: true }, // New / Edit / Delete (reception sees the same list read-only)
       },
       {
         path: 'rooms/add',
@@ -33,6 +35,11 @@ const routes: Routes = [
       {
         path: 'rooms/:id/edit',
         component: RoomUpsertComponent,
+      },
+      // After 'rooms/add', otherwise "add" would be read as an ID
+      {
+        path: 'rooms/:id',
+        component: RoomDetailsComponent,
       },
 
       // CONTRACTS (same pages as in the reception area)
