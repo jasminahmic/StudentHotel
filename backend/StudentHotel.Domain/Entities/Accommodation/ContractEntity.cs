@@ -4,9 +4,10 @@ using StudentHotel.Domain.Entities.Identity;
 namespace StudentHotel.Domain.Entities.Accommodation;
 
 /// <summary>
-/// Accommodation contract: a student lives in a room (move-in, story #8).
+/// Accommodation contract: a student lives in a room (move-in #8, move-out #9).
 /// Every active contract takes one bed, so a room is full when its
-/// active contracts reach its capacity.
+/// active contracts reach its capacity. An ended contract stays in the
+/// database as the room's history.
 /// </summary>
 public class ContractEntity : BaseEntity
 {
@@ -40,6 +41,16 @@ public class ContractEntity : BaseEntity
     public string? Note { get; set; }
 
     /// <summary>
+    /// Actual move-out date. Set when the contract ends, null while it is active.
+    /// </summary>
+    public DateOnly? EndDate { get; set; }
+
+    /// <summary>
+    /// Internal note written at move-out, e.g. the reason or the state of the room. (optional)
+    /// </summary>
+    public string? EndNote { get; set; }
+
+    /// <summary>
     /// Single source of truth for technical/business constraints.
     /// Used in validators and EF configuration.
     /// </summary>
@@ -55,5 +66,8 @@ public class ContractEntity : BaseEntity
         public const int MaxDurationMonths = 12;
 
         public const int NoteMaxLength = 500;
+
+        /// <summary>A move-out can be entered up to this many days after it happened.</summary>
+        public const int EndDateMaxDaysInPast = 30;
     }
 }

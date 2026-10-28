@@ -1,4 +1,5 @@
 using StudentHotel.Application.Modules.Accommodation.Contracts.Commands.MoveIn;
+using StudentHotel.Application.Modules.Accommodation.Contracts.Commands.MoveOut;
 using StudentHotel.Application.Modules.Accommodation.Contracts.Queries.FreeRooms;
 using StudentHotel.Application.Modules.Accommodation.Contracts.Queries.GetById;
 using StudentHotel.Application.Modules.Accommodation.Contracts.Queries.List;
@@ -8,7 +9,7 @@ using StudentHotel.Shared.Constants;
 namespace StudentHotel.API.Controllers;
 
 /// <summary>
-/// Accommodation contracts: reception and admin move students in (and out in story #9).
+/// Accommodation contracts: reception and admin move students in and out.
 /// </summary>
 [ApiController]
 [Route("[controller]")]
@@ -24,6 +25,18 @@ public class ContractsController(ISender sender) : ControllerBase
         int id = await sender.Send(command, ct);
 
         return CreatedAtAction(nameof(GetById), new { id }, new { id });
+    }
+
+    /// <summary>
+    /// POST /Contracts/5/move-out -> end the contract and free the bed
+    /// </summary>
+    [HttpPost("{id:int}/move-out")]
+    public async Task MoveOut(int id, MoveOutCommand command, CancellationToken ct)
+    {
+        // ID from the route takes precedence
+        command.ContractId = id;
+        await sender.Send(command, ct);
+        // no return -> 204 No Content
     }
 
     [HttpGet("{id:int}")]

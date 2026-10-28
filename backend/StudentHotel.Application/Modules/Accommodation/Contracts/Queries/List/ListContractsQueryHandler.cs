@@ -51,6 +51,7 @@ public sealed class ListContractsQueryHandler(IAppDbContext ctx)
                 Floor = x.Room.Floor,
                 StartDate = x.StartDate,
                 PlannedEndDate = x.PlannedEndDate,
+                EndDate = x.EndDate,
                 Status = x.Status
             });
 

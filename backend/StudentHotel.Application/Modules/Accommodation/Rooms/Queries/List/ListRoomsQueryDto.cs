@@ -6,6 +6,9 @@ public sealed class ListRoomsQueryDto
     public required string RoomNumber { get; init; }
     public required int Floor { get; init; }
     public required int Capacity { get; init; }
+
+    /// <summary>Beds taken by active contracts.</summary>
+    public required int OccupiedBeds { get; init; }
     public required bool HasPrivateBathroom { get; init; }
     public required bool IsActive { get; init; }
 }

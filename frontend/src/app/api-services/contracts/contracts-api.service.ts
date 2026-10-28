@@ -7,6 +7,7 @@ import {
   ListContractsRequest,
   ListContractsResponse,
   MoveInCommand,
+  MoveOutCommand,
   StudentWithoutRoomDto
 } from './contracts-api.models';
 import { buildHttpParams } from '../../core/models/build-http-params';
@@ -37,6 +38,14 @@ export class ContractsApiService {
    */
   moveIn(payload: MoveInCommand): Observable<{ id: number }> {
     return this.http.post<{ id: number }>(this.baseUrl, payload);
+  }
+
+  /**
+   * POST /Contracts/{id}/move-out
+   * Ends the contract, so the bed is free again.
+   */
+  moveOut(contractId: number, payload: MoveOutCommand): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/${contractId}/move-out`, payload);
   }
 
   /**

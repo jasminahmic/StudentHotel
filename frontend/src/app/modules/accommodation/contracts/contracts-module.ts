@@ -3,16 +3,22 @@ import { NgModule } from '@angular/core';
 import { SharedModule } from '../../shared/shared-module';
 import { ContractsComponent } from './contracts.component';
 import { MoveInComponent } from './move-in/move-in.component';
+import { MoveOutDialogComponent } from './move-out-dialog/move-out-dialog.component';
+import { RoomDetailsComponent } from '../room-details/room-details.component';
+import { RoomsComponent } from '../rooms/rooms.component';
 
 /**
- * Contract pages, used by two areas: admin (/admin/contracts) and reception
- * (/reception/contracts). A component can be declared in only one module, so both
- * area modules import this one and add the routes to their own routing.
+ * Accommodation pages used by two areas: admin and reception (rooms list,
+ * room details, contracts list, move-in, move-out dialog). A component can be declared in only one
+ * module, so both area modules import this one and add the routes to their own routing.
  */
 @NgModule({
   declarations: [
     ContractsComponent,
     MoveInComponent,
+    MoveOutDialogComponent,
+    RoomDetailsComponent,
+    RoomsComponent,
   ],
   imports: [
     SharedModule,
@@ -20,6 +26,8 @@ import { MoveInComponent } from './move-in/move-in.component';
   exports: [
     ContractsComponent,
     MoveInComponent,
+    RoomDetailsComponent,
+    RoomsComponent,
   ]
 })
 export class ContractsModule { }

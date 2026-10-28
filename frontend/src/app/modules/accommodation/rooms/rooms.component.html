@@ -5,17 +5,19 @@
       <span class="title-icon"><mat-icon>meeting_room</mat-icon></span>
       <div>
         <h1>{{ 'ROOMS.TITLE' | translate }}</h1>
-        <p class="subtitle">{{ 'ROOMS.SUBTITLE' | translate }}</p>
+        <p class="subtitle">{{ (canManage ? 'ROOMS.SUBTITLE' : 'ROOMS.SUBTITLE_OVERVIEW') | translate }}</p>
       </div>
     </div>
 
-    <button mat-flat-button color="primary" class="new-button" (click)="onCreate()">
-      <mat-icon>add</mat-icon>
-      {{ 'ROOMS.NEW_ROOM' | translate }}
-    </button>
+    @if (canManage) {
+      <button mat-flat-button color="primary" class="new-button" (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+        {{ 'ROOMS.NEW_ROOM' | translate }}
+      </button>
+    }
   </div>
 
-  <!-- Filters (5) -->
+  <!-- Filters (6) -->
   <div class="filters-card">
     <mat-form-field appearance="outline" class="filter search">
       <mat-label>{{ 'ROOMS.FILTERS.ROOM_NUMBER' | translate }}</mat-label>
@@ -46,6 +48,16 @@
         <mat-option *ngFor="let c of capacityOptions" [value]="c">
           {{ (c === 1 ? 'ROOMS.BED_ONE' : 'ROOMS.BED_MANY') | translate : { count: c } }}
         </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'ROOMS.FILTERS.OCCUPANCY' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.occupancy" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        @for (o of occupancyOptions; track o) {
+          <mat-option [value]="o">{{ occupancyKeys[o] | translate }}</mat-option>
+        }
       </mat-select>
     </mat-form-field>
 
@@ -97,7 +109,7 @@
         <ng-container matColumnDef="roomNumber">
           <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'ROOMS.TABLE.ROOM_NUMBER' | translate }}</th>
           <td mat-cell *matCellDef="let room">
-            <span class="room-number">{{ room.roomNumber }}</span>
+            <a class="room-number room-link" (click)="onDetails(room)">{{ room.roomNumber }}</a>
           </td>
         </ng-container>
 
@@ -115,6 +127,19 @@
               <mat-icon>bed</mat-icon>
               {{ (room.capacity === 1 ? 'ROOMS.BED_ONE' : 'ROOMS.BED_MANY') | translate : { count: room.capacity } }}
             </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="freeBeds">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'ROOMS.TABLE.FREE_BEDS' | translate }}</th>
+          <td mat-cell *matCellDef="let room">
+            @if (room.occupiedBeds >= room.capacity) {
+              <span class="free-beds full">{{ 'ROOMS.OCCUPANCY.FULL' | translate }}</span>
+            } @else {
+              <span class="free-beds">
+                {{ 'ROOMS.FREE_OF' | translate : { free: room.capacity - room.occupiedBeds, capacity: room.capacity } }}
+              </span>
+            }
           </td>
         </ng-container>
 
@@ -138,17 +163,22 @@
           <th mat-header-cell *matHeaderCellDef class="actions-col">{{ 'ROOMS.TABLE.ACTIONS' | translate }}</th>
           <td mat-cell *matCellDef="let room" class="actions-col">
             <div class="row-actions">
-              <button mat-icon-button (click)="onEdit(room)" [matTooltip]="'ROOMS.ACTIONS.EDIT_TOOLTIP' | translate">
-                <mat-icon>edit</mat-icon>
+              <button mat-icon-button (click)="onDetails(room)" [matTooltip]="'ROOMS.ACTIONS.DETAILS_TOOLTIP' | translate">
+                <mat-icon>visibility</mat-icon>
               </button>
-              <button
-                mat-icon-button
-                class="delete"
-                (click)="onDelete(room)"
-                [matTooltip]="'ROOMS.ACTIONS.DELETE_TOOLTIP' | translate"
-              >
-                <mat-icon>delete</mat-icon>
-              </button>
+              @if (canManage) {
+                <button mat-icon-button (click)="onEdit(room)" [matTooltip]="'ROOMS.ACTIONS.EDIT_TOOLTIP' | translate">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  class="delete"
+                  (click)="onDelete(room)"
+                  [matTooltip]="'ROOMS.ACTIONS.DELETE_TOOLTIP' | translate"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              }
             </div>
           </td>
         </ng-container>

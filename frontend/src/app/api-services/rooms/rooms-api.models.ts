@@ -1,6 +1,22 @@
 import { PageResult } from '../../core/models/paging/page-result';
 import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
 
+/**
+ * Corresponds to: RoomOccupancy.cs (same numbers - the API sends enums as numbers)
+ */
+export enum RoomOccupancy {
+  HasFreeBed = 1,
+  Full = 2,
+  Empty = 3,
+}
+
+/** Occupancy -> translation key */
+export const ROOM_OCCUPANCY_KEYS: Record<RoomOccupancy, string> = {
+  [RoomOccupancy.HasFreeBed]: 'ROOMS.OCCUPANCY.HAS_FREE_BED',
+  [RoomOccupancy.Full]: 'ROOMS.OCCUPANCY.FULL',
+  [RoomOccupancy.Empty]: 'ROOMS.OCCUPANCY.EMPTY',
+};
+
 // === QUERIES (READ) ===
 
 /**
@@ -14,6 +30,7 @@ export class ListRoomsRequest extends BasePagedQuery {
   capacity?: number | null;
   hasPrivateBathroom?: boolean | null;
   isActive?: boolean | null;
+  occupancy?: RoomOccupancy | null;
 }
 
 /**
@@ -25,6 +42,8 @@ export interface ListRoomsQueryDto {
   roomNumber: string;
   floor: number;
   capacity: number;
+  /** Beds taken by active contracts */
+  occupiedBeds: number;
   hasPrivateBathroom: boolean;
   isActive: boolean;
 }
@@ -41,6 +60,44 @@ export interface GetRoomByIdQueryDto {
   hasPrivateBathroom: boolean;
   isActive: boolean;
   note?: string | null;
+}
+
+/**
+ * Response for GET /Rooms/{id}/details
+ * Corresponds to: GetRoomDetailsQueryDto.cs
+ */
+export interface RoomDetailsDto {
+  id: number;
+  roomNumber: string;
+  floor: number;
+  capacity: number;
+  hasPrivateBathroom: boolean;
+  isActive: boolean;
+  note?: string | null;
+  freeBeds: number;
+  residents: RoomResidentDto[];
+  pastContracts: RoomPastContractDto[];
+}
+
+/** A student living in the room now (active contract). Corresponds to: RoomResidentDto */
+export interface RoomResidentDto {
+  contractId: number;
+  studentId: number;
+  studentName: string;
+  studentEmail: string;
+  startDate: string;
+  plannedEndDate: string;
+  note?: string | null;
+}
+
+/** An ended contract (room history). Corresponds to: RoomPastContractDto */
+export interface RoomPastContractDto {
+  contractId: number;
+  studentName: string;
+  studentEmail: string;
+  startDate: string;
+  endDate?: string | null;
+  endNote?: string | null;
 }
 
 /**

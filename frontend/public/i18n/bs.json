@@ -201,7 +201,8 @@
       "CAPACITY": "Kreveta",
       "BATHROOM": "Kupatilo",
       "STATUS": "Status",
-      "CLEAR": "Očisti filtere"
+      "CLEAR": "Očisti filtere",
+      "OCCUPANCY": "Popunjenost"
     },
     "TABLE": {
       "ROOM_NUMBER": "Soba",
@@ -209,11 +210,13 @@
       "CAPACITY": "Kreveta",
       "BATHROOM": "Kupatilo",
       "STATUS": "Status",
-      "ACTIONS": "Akcije"
+      "ACTIONS": "Akcije",
+      "FREE_BEDS": "Slobodni kreveti"
     },
     "ACTIONS": {
       "EDIT_TOOLTIP": "Uredi sobu",
-      "DELETE_TOOLTIP": "Obriši sobu"
+      "DELETE_TOOLTIP": "Obriši sobu",
+      "DETAILS_TOOLTIP": "Detalji sobe"
     },
     "ADD": {
       "TITLE": "Nova soba"
@@ -246,6 +249,26 @@
       "ERROR_UPDATE": "Sobu nije moguće ažurirati.",
       "ERROR_DELETE": "Sobu nije moguće obrisati.",
       "ERROR_DELETE_HAS_STUDENTS": "Ova soba se ne može obrisati jer u njoj žive studenti."
+    },
+    "DETAILS": {
+      "TITLE": "Soba {{room}}",
+      "ERROR_LOAD": "Detalji sobe se nisu mogli učitati.",
+      "MOVE_IN_HERE": "Useli studenta",
+      "BEDS_TAKEN": "Zauzeto {{taken}} od {{capacity}} kreveta",
+      "BEDS_FREE": "slobodno: {{free}}",
+      "RESIDENTS": "Trenutno stanuju",
+      "NO_RESIDENTS": "Trenutno niko ne stanuje u ovoj sobi.",
+      "HISTORY": "Raniji ugovori",
+      "NO_HISTORY": "Iz ove sobe još niko nije iseljen.",
+      "END_NOTE": "Napomena pri iseljenju",
+      "HISTORY_HINT": "Prikazano je samo zadnjih {{max}}. Svi ugovori su u listi ugovora."
+    },
+    "SUBTITLE_OVERVIEW": "Slobodni kreveti i ko gdje stanuje",
+    "FREE_OF": "slobodno {{free}} od {{capacity}}",
+    "OCCUPANCY": {
+      "HAS_FREE_BED": "Ima slobodan krevet",
+      "FULL": "Popunjena",
+      "EMPTY": "Prazna"
     }
   },
   "CONTRACTS": {
@@ -272,7 +295,9 @@
       "ROOM": "Soba",
       "START_DATE": "Datum useljenja",
       "PLANNED_END_DATE": "Planirani kraj",
-      "STATUS": "Status"
+      "STATUS": "Status",
+      "END_DATE": "Datum iseljenja",
+      "ACTIONS": "Akcije"
     },
     "MOVE_IN_FORM": {
       "TITLE": "Useljenje studenta",
@@ -304,7 +329,27 @@
       "ROOM_INACTIVE": "Soba {{room}} više nije u upotrebi. Odaberite drugu sobu.",
       "STUDENT_HAS_CONTRACT": "Ovaj student već živi u sobi.",
       "NOT_STUDENT": "Useliti se može samo korisnik sa ulogom studenta.",
-      "STUDENT_DISABLED": "Račun ovog studenta je blokiran."
+      "STUDENT_DISABLED": "Račun ovog studenta je blokiran.",
+      "ALREADY_ENDED": "Ovaj student je već iseljen.",
+      "END_BEFORE_START": "Datum iseljenja ne može biti prije datuma useljenja."
+    },
+    "MOVE_OUT": "Iseljenje",
+    "MOVED_OUT_ON": "Iseljenje: {{date}}",
+    "ACTIONS": {
+      "ROOM_TOOLTIP": "Otvori detalje sobe",
+      "MOVE_OUT_TOOLTIP": "Iseli studenta"
+    },
+    "MOVE_OUT_FORM": {
+      "TITLE": "Iseljenje studenta",
+      "ROOM": "Soba {{room}}",
+      "MOVED_IN": "Useljenje: {{date}}",
+      "END_DATE": "Datum iseljenja",
+      "END_DATE_HINT": "Danas ili do 30 dana unazad.",
+      "NOTE": "Napomena",
+      "NOTE_PLACEHOLDER": "Nije obavezno, npr. vraćeni ključevi, stanje sobe",
+      "BED_FREED": "Krevet u sobi {{room}} odmah postaje slobodan.",
+      "SUCCESS": "Student je iseljen iz sobe {{room}}.",
+      "ERROR_SAVE": "Iseljenje nije spremljeno."
     }
   },
   "USERS": {

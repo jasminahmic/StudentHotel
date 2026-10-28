@@ -1,0 +1,81 @@
+<div class="dialog-header">
+  <span class="header-icon"><mat-icon>logout</mat-icon></span>
+  <h2 mat-dialog-title>{{ 'CONTRACTS.MOVE_OUT_FORM.TITLE' | translate }}</h2>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="onConfirm()">
+  <div mat-dialog-content class="dialog-content">
+    <!-- Who moves out of which room -->
+    <div class="contract-info">
+      <div class="info-row">
+        <mat-icon>person</mat-icon>
+        <div>
+          <div class="info-main">{{ data.studentName }}</div>
+          <div class="info-sub">{{ data.studentEmail }}</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <mat-icon>meeting_room</mat-icon>
+        <div>
+          <div class="info-main">{{ 'CONTRACTS.MOVE_OUT_FORM.ROOM' | translate : { room: data.roomNumber } }}</div>
+          <div class="info-sub">
+            {{ 'CONTRACTS.MOVE_OUT_FORM.MOVED_IN' | translate : { date: (data.startDate | date : 'dd.MM.yyyy') } }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-banner">
+        <mat-icon>error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+    }
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'CONTRACTS.MOVE_OUT_FORM.END_DATE' | translate }}</mat-label>
+      <input
+        matInput
+        formControlName="endDate"
+        [matDatepicker]="endPicker"
+        [min]="minEndDate"
+        [max]="maxEndDate"
+      />
+      <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+      <mat-datepicker #endPicker></mat-datepicker>
+      <mat-hint>{{ 'CONTRACTS.MOVE_OUT_FORM.END_DATE_HINT' | translate }}</mat-hint>
+      @if (getError('endDate'); as e) {
+        <mat-error>{{ e.key | translate : e.params }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'CONTRACTS.MOVE_OUT_FORM.NOTE' | translate }}</mat-label>
+      <textarea
+        matInput
+        formControlName="note"
+        rows="3"
+        [placeholder]="'CONTRACTS.MOVE_OUT_FORM.NOTE_PLACEHOLDER' | translate"
+      ></textarea>
+      <mat-hint align="end">{{ form.get('note')?.value?.length || 0 }} / {{ noteMaxLength }}</mat-hint>
+      @if (getError('note'); as e) {
+        <mat-error>{{ e.key | translate : e.params }}</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="info-banner">
+      <mat-icon>bed</mat-icon>
+      <span>{{ 'CONTRACTS.MOVE_OUT_FORM.BED_FREED' | translate : { room: data.roomNumber } }}</span>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button type="button" mat-button (click)="onCancel()" [disabled]="isLoading">
+      {{ 'COMMON.CANCEL' | translate }}
+    </button>
+    <button type="submit" mat-flat-button color="warn" [disabled]="form.invalid || form.disabled || isLoading">
+      <mat-icon>logout</mat-icon>
+      {{ 'CONTRACTS.MOVE_OUT' | translate }}
+    </button>
+  </div>
+</form>
