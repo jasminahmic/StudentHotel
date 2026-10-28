@@ -27,7 +27,8 @@ public class MoveOutCommandHandler(IAppDbContext ctx)
         contract.EndDate = request.EndDate;
         contract.EndNote = string.IsNullOrWhiteSpace(request.Note) ? null : request.Note.Trim();
 
-        // todo (#10 monthly charges): no new charges after the move-out month
+        // No charges for the months after EndDate: GenerateMonthlyChargesCommandHandler
+        // only charges contracts that are still active or ended on/after the 1st of the month
 
         await ctx.SaveChangesAsync(ct);
 

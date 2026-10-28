@@ -239,6 +239,57 @@ namespace StudentHotel.Infrastructure.Migrations
                     b.ToTable("UserProductFavorites", (string)null);
                 });
 
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Finance.MonthlyChargeEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ContractId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PaidAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContractId", "Year", "Month")
+                        .IsUnique()
+                        .HasDatabaseName("IX_MonthlyCharges_ContractId_Period")
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.HasIndex("Year", "Month", "Status");
+
+                    b.ToTable("MonthlyCharges", (string)null);
+                });
+
             modelBuilder.Entity("StudentHotel.Domain.Entities.Identity.RefreshTokenEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -477,6 +528,35 @@ namespace StudentHotel.Infrastructure.Migrations
                     b.ToTable("OrderItems", (string)null);
                 });
 
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Settings.AppSettingsEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DueDay")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("MonthlyPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AppSettings", (string)null);
+                });
+
             modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.ContractEntity", b =>
                 {
                     b.HasOne("StudentHotel.Domain.Entities.Accommodation.RoomEntity", "Room")
@@ -524,6 +604,17 @@ namespace StudentHotel.Infrastructure.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Finance.MonthlyChargeEntity", b =>
+                {
+                    b.HasOne("StudentHotel.Domain.Entities.Accommodation.ContractEntity", "Contract")
+                        .WithMany()
+                        .HasForeignKey("ContractId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Contract");
                 });
 
             modelBuilder.Entity("StudentHotel.Domain.Entities.Identity.RefreshTokenEntity", b =>

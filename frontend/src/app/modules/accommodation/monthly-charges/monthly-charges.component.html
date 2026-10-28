@@ -1,0 +1,147 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="title">
+      <span class="title-icon"><mat-icon>receipt_long</mat-icon></span>
+      <div>
+        <h1>{{ 'CHARGES.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'CHARGES.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+
+    <button mat-flat-button color="primary" class="new-button" (click)="onGenerate()">
+      <mat-icon>playlist_add</mat-icon>
+      {{ 'CHARGES.GENERATE' | translate }}
+    </button>
+  </div>
+
+  <!-- Filters (4) -->
+  <div class="filters-card">
+    <mat-form-field appearance="outline" class="filter search">
+      <mat-label>{{ 'CHARGES.FILTERS.SEARCH' | translate }}</mat-label>
+      <input
+        matInput
+        [placeholder]="'CHARGES.FILTERS.SEARCH_PLACEHOLDER' | translate"
+        [(ngModel)]="request.search"
+        (ngModelChange)="typedFilterChange$.next()"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'CHARGES.FILTERS.MONTH' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.month" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        @for (m of months; track m) {
+          <mat-option [value]="m">{{ 'CHARGES.MONTHS.' + m | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'CHARGES.FILTERS.YEAR' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.year" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        @for (y of years; track y) {
+          <mat-option [value]="y">{{ y }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'CHARGES.FILTERS.STATUS' | translate }}</mat-label>
+      <mat-select [(ngModel)]="statusFilter" (selectionChange)="onStatusFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        <mat-option value="unpaid">{{ 'CHARGES.STATUS.UNPAID' | translate }}</mat-option>
+        <mat-option value="overdue">{{ 'CHARGES.STATUS.OVERDUE' | translate }}</mat-option>
+        <mat-option value="paid">{{ 'CHARGES.STATUS.PAID' | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button class="clear-button" (click)="onClearFilters()" [disabled]="!hasFilters">
+      <mat-icon>filter_alt_off</mat-icon>
+      {{ 'CHARGES.FILTERS.CLEAR' | translate }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  @if (!isLoading && errorMessage) {
+    <div class="error">
+      <mat-icon>error_outline</mat-icon>
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!errorMessage) {
+    <div class="table-card">
+      @if (isLoading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      <!-- Scrolls sideways on small screens, so no column gets cut off -->
+      <div class="table-scroll">
+        <table
+          mat-table
+          [dataSource]="items"
+          matSort
+          [matSortActive]="request.sortBy ?? ''"
+          [matSortDirection]="request.sortDescending ? 'desc' : 'asc'"
+          matSortDisableClear
+          (matSortChange)="onSortChange($event)"
+        >
+          <ng-container matColumnDef="student">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.STUDENT' | translate }}</th>
+            <td mat-cell *matCellDef="let c">
+              <div class="student-name">{{ c.studentName }}</div>
+              <div class="student-email">{{ c.studentEmail }}</div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="roomNumber">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.ROOM' | translate }}</th>
+            <td mat-cell *matCellDef="let c"><span class="room-number">{{ c.roomNumber }}</span></td>
+          </ng-container>
+
+          <ng-container matColumnDef="period">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.PERIOD' | translate }}</th>
+            <td mat-cell *matCellDef="let c">{{ 'CHARGES.MONTHS.' + c.month | translate }} {{ c.year }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.AMOUNT' | translate }}</th>
+            <td mat-cell *matCellDef="let c" class="amount">{{ c.amount | number : '1.2-2' }} {{ 'CHARGES.CURRENCY' | translate }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="dueDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.DUE_DATE' | translate }}</th>
+            <td mat-cell *matCellDef="let c">{{ c.dueDate | date : 'dd.MM.yyyy' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.STATUS' | translate }}</th>
+            <td mat-cell *matCellDef="let c">
+              <span class="status" [class]="statusOf(c)">
+                {{ 'CHARGES.STATUS.' + statusOf(c).toUpperCase() | translate }}
+              </span>
+              @if (c.paidAtUtc) {
+                <div class="paid-at">{{ 'CHARGES.PAID_ON' | translate : { date: (c.paidAtUtc | date : 'dd.MM.yyyy') } }}</div>
+              }
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+              {{ (hasFilters ? 'CHARGES.NO_DATA_FILTER' : 'CHARGES.NO_DATA') | translate }}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>

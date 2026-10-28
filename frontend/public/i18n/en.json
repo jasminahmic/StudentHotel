@@ -74,7 +74,8 @@
     "SECTIONS": {
       "ACCOMMODATION": "Accommodation",
       "SYSTEM": "System",
-      "TEMPLATE": "Template examples"
+      "TEMPLATE": "Template examples",
+      "FINANCE": "Finance"
     },
     "HOME": "Home",
     "ROOMS": "Rooms",
@@ -83,7 +84,9 @@
     "CATEGORIES": "Product categories",
     "PRODUCTS": "Products",
     "ORDERS": "Orders",
-    "CONTRACTS": "Contracts"
+    "CONTRACTS": "Contracts",
+    "CHARGES": "Monthly charges",
+    "MY_CHARGES": "My charges"
   },
   "HOME": {
     "WELCOME": "Welcome!",
@@ -350,6 +353,70 @@
       "BED_FREED": "The bed in room {{room}} becomes free right away.",
       "SUCCESS": "The student moved out of room {{room}}.",
       "ERROR_SAVE": "The move-out could not be saved."
+    }
+  },
+  "CHARGES": {
+    "TITLE": "Monthly charges",
+    "SUBTITLE": "What each student owes for their bed, month by month",
+    "GENERATE": "Generate charges",
+    "CURRENCY": "KM",
+    "ERROR_LOAD": "Monthly charges could not be loaded.",
+    "NO_DATA": "No charges yet. Generate the charges for a month to start.",
+    "NO_DATA_FILTER": "No charges match the filters.",
+    "PAID_ON": "Paid on {{date}}",
+    "MONTHS": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "STATUS": {
+      "UNPAID": "Unpaid",
+      "PAID": "Paid",
+      "OVERDUE": "Overdue"
+    },
+    "FILTERS": {
+      "SEARCH": "Student or room",
+      "SEARCH_PLACEHOLDER": "Name, e-mail or room number",
+      "MONTH": "Month",
+      "YEAR": "Year",
+      "STATUS": "Status",
+      "CLEAR": "Clear filters"
+    },
+    "TABLE": {
+      "STUDENT": "Student",
+      "ROOM": "Room",
+      "PERIOD": "Month",
+      "AMOUNT": "Amount",
+      "DUE_DATE": "Due date",
+      "STATUS": "Status"
+    },
+    "GENERATE_FORM": {
+      "TITLE": "Generate monthly charges",
+      "INFO": "Every student who lives in a room in {{period}} gets one charge at the monthly price. Students who already have a charge for this month are skipped.",
+      "TOO_FAR_AHEAD": "Charges can be generated at most one month ahead.",
+      "SUCCESS": "{{period}}: {{created}} new charge(s) created, {{skipped}} already existed.",
+      "ERROR_SAVE": "The charges could not be generated. Please try again."
+    },
+    "ERRORS": {
+      "SETTINGS_MISSING": "The monthly price is not set yet. Set it on the settings page first."
+    },
+    "MY": {
+      "TITLE": "My charges",
+      "SUBTITLE": "Your monthly charges for accommodation",
+      "UNPAID_TOTAL": "You still have to pay",
+      "UNPAID_COUNT": "Unpaid months: {{count}}",
+      "OVERDUE_COUNT": "overdue: {{count}}",
+      "ALL_PAID": "All your charges are paid. Thank you!",
+      "NO_DATA": "You have no charges yet."
     }
   },
   "USERS": {

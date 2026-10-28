@@ -35,6 +35,12 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
         ],
       },
       {
+        titleKey: 'MENU.SECTIONS.FINANCE',
+        items: [
+          { labelKey: 'MENU.CHARGES', icon: 'receipt_long', route: '/admin/charges' },
+        ],
+      },
+      {
         titleKey: 'MENU.SECTIONS.SYSTEM',
         items: [
           { labelKey: 'MENU.USERS', icon: 'group', route: '/admin/users' },
@@ -63,12 +69,23 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
           { labelKey: 'MENU.CONTRACTS', icon: 'assignment', route: '/reception/contracts' },
         ],
       },
+      {
+        titleKey: 'MENU.SECTIONS.FINANCE',
+        items: [
+          { labelKey: 'MENU.CHARGES', icon: 'receipt_long', route: '/reception/charges' },
+        ],
+      },
     ],
   },
   student: {
     titleKey: 'ROLES.STUDENT',
     sections: [
-      { items: [{ labelKey: 'MENU.HOME', icon: 'home', route: '/student', exact: true }] },
+      {
+        items: [
+          { labelKey: 'MENU.HOME', icon: 'home', route: '/student', exact: true },
+          { labelKey: 'MENU.MY_CHARGES', icon: 'receipt_long', route: '/student/charges' },
+        ],
+      },
     ],
   },
   // Kitchen pages (menus, meals, meal cards) are added by Member 3

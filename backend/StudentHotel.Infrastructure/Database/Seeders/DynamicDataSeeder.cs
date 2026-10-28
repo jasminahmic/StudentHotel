@@ -4,6 +4,8 @@ using StudentHotel.Domain.Entities.Catalog;
 using StudentHotel.Domain.Entities.Accommodation;
 using StudentHotel.Domain.Entities.Sales;
 using StudentHotel.Domain.Entities.Identity;
+using StudentHotel.Domain.Entities.Finance;
+using StudentHotel.Domain.Entities.Settings;
 
 namespace StudentHotel.Infrastructure.Database.Seeders;
 
@@ -25,6 +27,74 @@ public static class DynamicDataSeeder
         await SeedOrdersAsync(context);
         await SeedRoomsAsync(context);
         await SeedContractsAsync(context);
+        await SeedSettingsAsync(context);
+        await SeedMonthlyChargesAsync(context);
+    }
+
+    /// <summary>
+    /// Creates the single settings row with the default monthly price and due day.
+    /// The admin changes them on the settings page (#14).
+    /// </summary>
+    private static async Task SeedSettingsAsync(DatabaseContext context)
+    {
+        if (await context.AppSettings.AnyAsync())
+            return;
+
+        context.AppSettings.Add(new AppSettingsEntity
+        {
+            MonthlyPrice = 150.00m,
+            DueDay = 10,
+            CreatedAtUtc = DateTime.UtcNow
+        });
+
+        await context.SaveChangesAsync();
+
+        Console.WriteLine("✅ Dynamic seed: settings added (monthly price, due day).");
+    }
+
+    /// <summary>
+    /// Charges for every active contract from its move-in month up to the current month.
+    /// Past months are marked as paid and the current month stays unpaid,
+    /// so the charges list shows both states in the demo.
+    /// </summary>
+    private static async Task SeedMonthlyChargesAsync(DatabaseContext context)
+    {
+        if (await context.MonthlyCharges.AnyAsync())
+            return;
+
+        var settings = await context.AppSettings.FirstOrDefaultAsync();
+        if (settings is null)
+            return;
+
+        var contracts = await context.Contracts
+            .Where(x => x.Status == ContractStatus.Active)
+            .ToListAsync();
+
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        var currentMonth = new DateOnly(today.Year, today.Month, 1);
+
+        foreach (var contract in contracts)
+        {
+            var month = new DateOnly(contract.StartDate.Year, contract.StartDate.Month, 1);
+
+            for (; month <= currentMonth; month = month.AddMonths(1))
+            {
+                var charge = MonthlyChargeEntity.Create(contract.Id, month.Year, month.Month, settings);
+                charge.CreatedAtUtc = DateTime.UtcNow;
+
+                if (month < currentMonth)
+                {
+                    charge.Status = ChargeStatus.Paid;
+                    charge.PaidAtUtc = charge.DueDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+                }
+
+                context.MonthlyCharges.Add(charge);
+            }
+        }
+
+        await context.SaveChangesAsync();
+
+        Console.WriteLine("✅ Dynamic seed: monthly charges added for active contracts.");
     }
 
     /// <summary>
