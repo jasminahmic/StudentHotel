@@ -14,7 +14,11 @@ public class DeleteUserCommandHandler(IAppDbContext ctx, IAppCurrentUser current
         if (user.Id == currentUser.UserId)
             throw new StudentHotelBusinessRuleException("users.self_delete", "You cannot delete your own account.");
 
-        // todo (#8 move-in): do not allow deleting a student who has an active contract
+        bool hasActiveContract = await ctx.Contracts
+            .AnyAsync(x => x.StudentId == user.Id && x.Status == ContractStatus.Active, ct);
+
+        if (hasActiveContract)
+            throw new StudentHotelBusinessRuleException("users.has_contract", "This student lives in a room. Move them out first.");
 
         // Log the user out everywhere
         var tokens = await ctx.RefreshTokens

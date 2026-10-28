@@ -133,7 +133,11 @@ export class RoomsComponent
       },
       error: (err) => {
         this.stopLoading();
-        this.dialogHelper.showError('DIALOGS.TITLES.ERROR', 'ROOMS.DIALOGS.ERROR_DELETE').subscribe();
+        // Students live in the room -> say why, not just "error"
+        const messageKey = err.error?.code === 'rooms.has_students'
+          ? 'ROOMS.DIALOGS.ERROR_DELETE_HAS_STUDENTS'
+          : 'ROOMS.DIALOGS.ERROR_DELETE';
+        this.dialogHelper.showError('DIALOGS.TITLES.ERROR', messageKey).subscribe();
         console.error('Delete room error:', err);
       }
     });

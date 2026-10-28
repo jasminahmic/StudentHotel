@@ -1,0 +1,135 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="title">
+      <span class="title-icon"><mat-icon>assignment</mat-icon></span>
+      <div>
+        <h1>{{ 'CONTRACTS.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'CONTRACTS.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+
+    <button mat-flat-button color="primary" class="new-button" (click)="onMoveIn()">
+      <mat-icon>login</mat-icon>
+      {{ 'CONTRACTS.MOVE_IN' | translate }}
+    </button>
+  </div>
+
+  <!-- Filters (3) -->
+  <div class="filters-card">
+    <mat-form-field appearance="outline" class="filter search">
+      <mat-label>{{ 'CONTRACTS.FILTERS.SEARCH' | translate }}</mat-label>
+      <input
+        matInput
+        [placeholder]="'CONTRACTS.FILTERS.SEARCH_PLACEHOLDER' | translate"
+        [(ngModel)]="request.search"
+        (ngModelChange)="typedFilterChange$.next()"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'CONTRACTS.FILTERS.FLOOR' | translate }}</mat-label>
+      <input
+        matInput
+        type="number"
+        min="0"
+        [(ngModel)]="request.floor"
+        (ngModelChange)="typedFilterChange$.next()"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'CONTRACTS.FILTERS.STATUS' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.status" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        @for (s of statusOptions; track s) {
+          <mat-option [value]="s">{{ statusKeys[s] | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button class="clear-button" (click)="onClearFilters()" [disabled]="!hasFilters">
+      <mat-icon>filter_alt_off</mat-icon>
+      {{ 'CONTRACTS.FILTERS.CLEAR' | translate }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  @if (!isLoading && errorMessage) {
+    <div class="error">
+      <mat-icon>error_outline</mat-icon>
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!errorMessage) {
+    <div class="table-card">
+      @if (isLoading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      <!-- Scrolls sideways on small screens, so no column gets cut off -->
+      <div class="table-scroll">
+        <table
+          mat-table
+          [dataSource]="items"
+          matSort
+          [matSortActive]="request.sortBy ?? ''"
+          [matSortDirection]="request.sortDescending ? 'desc' : 'asc'"
+          matSortDisableClear
+          (matSortChange)="onSortChange($event)"
+        >
+          <ng-container matColumnDef="student">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CONTRACTS.TABLE.STUDENT' | translate }}</th>
+            <td mat-cell *matCellDef="let c">
+              <div class="student-name">{{ c.studentName }}</div>
+              <div class="student-email">{{ c.studentEmail }}</div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="roomNumber">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CONTRACTS.TABLE.ROOM' | translate }}</th>
+            <td mat-cell *matCellDef="let c">
+              <span class="room-number">{{ c.roomNumber }}</span>
+              <span class="floor">
+                {{ c.floor === 0 ? ('ROOMS.GROUND_FLOOR' | translate) : ('CONTRACTS.FLOOR_N' | translate : { floor: c.floor }) }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="startDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CONTRACTS.TABLE.START_DATE' | translate }}</th>
+            <td mat-cell *matCellDef="let c">{{ c.startDate | date : 'dd.MM.yyyy' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="plannedEndDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CONTRACTS.TABLE.PLANNED_END_DATE' | translate }}</th>
+            <td mat-cell *matCellDef="let c">{{ c.plannedEndDate | date : 'dd.MM.yyyy' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CONTRACTS.TABLE.STATUS' | translate }}</th>
+            <td mat-cell *matCellDef="let c">
+              <span class="status" [class.ended]="c.status === ContractStatus.Ended">
+                {{ statusKey(c.status) | translate }}
+              </span>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+              {{ (hasFilters ? 'CONTRACTS.NO_DATA_FILTER' : 'CONTRACTS.NO_DATA') | translate }}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>

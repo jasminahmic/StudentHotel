@@ -38,6 +38,11 @@ public class RoomEntity : BaseEntity
     public string? Note { get; set; }
 
     /// <summary>
+    /// All contracts for this room (active and ended). Active ones take the beds.
+    /// </summary>
+    public ICollection<ContractEntity> Contracts { get; private set; } = new List<ContractEntity>();
+
+    /// <summary>
     /// Single source of truth for technical/business constraints.
     /// Used in validators and EF configuration.
     /// </summary>

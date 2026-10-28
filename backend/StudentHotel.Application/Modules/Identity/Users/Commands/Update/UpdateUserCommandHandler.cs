@@ -24,6 +24,16 @@ public sealed class UpdateUserCommandHandler(IAppDbContext ctx, IAppCurrentUser 
                 throw new StudentHotelBusinessRuleException("users.self_role", "You cannot remove the admin role from yourself.");
         }
 
+        // A student who lives in a room keeps the student role until they move out
+        if (entity.IsStudent && role != UserRole.Student)
+        {
+            bool hasActiveContract = await ctx.Contracts
+                .AnyAsync(x => x.StudentId == entity.Id && x.Status == ContractStatus.Active, ct);
+
+            if (hasActiveContract)
+                throw new StudentHotelBusinessRuleException("users.has_contract", "This student lives in a room. Move them out first.");
+        }
+
         var email = request.Email.Trim().ToLowerInvariant();
 
         // Same e-mail is allowed only for this user itself

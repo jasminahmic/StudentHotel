@@ -11,7 +11,11 @@ public class DeleteRoomCommandHandler(IAppDbContext ctx)
         if (room is null)
             throw new StudentHotelNotFoundException($"Room (ID={request.Id}) not found.");
 
-        // todo (#8 move-in): do not allow deleting a room that has students living in it
+        bool hasStudents = await ctx.Contracts
+            .AnyAsync(x => x.RoomId == room.Id && x.Status == ContractStatus.Active, ct);
+
+        if (hasStudents)
+            throw new StudentHotelBusinessRuleException("rooms.has_students", $"Room {room.RoomNumber} has students living in it.");
 
         // Soft delete: DatabaseContext sets IsDeleted = true instead of removing the row
         ctx.Rooms.Remove(room);

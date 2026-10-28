@@ -23,6 +23,17 @@ public sealed class UpdateRoomCommandHandler(IAppDbContext ctx)
             throw new StudentHotelConflictException($"Room number {roomNumber} already exists.");
         }
 
+        // Fewer beds than students living in the room is not possible
+        int occupiedBeds = await ctx.Contracts
+            .CountAsync(x => x.RoomId == entity.Id && x.Status == ContractStatus.Active, ct);
+
+        if (request.Capacity < occupiedBeds)
+        {
+            throw new StudentHotelBusinessRuleException(
+                "rooms.capacity_below_occupied",
+                $"{occupiedBeds} students live in this room, so it needs at least {occupiedBeds} beds.");
+        }
+
         entity.RoomNumber = roomNumber;
         entity.Floor = request.Floor;
         entity.Capacity = request.Capacity;

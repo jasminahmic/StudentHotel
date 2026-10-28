@@ -1,0 +1,136 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>login</mat-icon></span>
+    <div>
+      <h1>{{ 'CONTRACTS.MOVE_IN_FORM.TITLE' | translate }}</h1>
+      <p class="subtitle">{{ 'CONTRACTS.MOVE_IN_FORM.SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    @if (form) {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        @if (errorMessage) {
+          <div class="error-banner">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <!-- Student (search with autocomplete) -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'CONTRACTS.MOVE_IN_FORM.STUDENT' | translate }}</mat-label>
+          <input
+            matInput
+            formControlName="student"
+            [matAutocomplete]="studentAuto"
+            [placeholder]="'CONTRACTS.MOVE_IN_FORM.STUDENT_PLACEHOLDER' | translate"
+          />
+          <mat-icon matSuffix>person_search</mat-icon>
+          <mat-autocomplete #studentAuto="matAutocomplete" [displayWith]="displayStudent">
+            @for (s of students$ | async; track s.id) {
+              <mat-option [value]="s">
+                <span class="option-main">{{ displayStudent(s) }}</span>
+                <span class="option-sub">{{ s.email }}</span>
+              </mat-option>
+            } @empty {
+              <mat-option disabled>{{ 'CONTRACTS.MOVE_IN_FORM.NO_STUDENTS' | translate }}</mat-option>
+            }
+          </mat-autocomplete>
+          <mat-hint>{{ 'CONTRACTS.MOVE_IN_FORM.STUDENT_HINT' | translate }}</mat-hint>
+          @if (getError('student'); as e) {
+            <mat-error>{{ e.key | translate : e.params }}</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Room (only rooms with a free bed) -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'CONTRACTS.MOVE_IN_FORM.ROOM' | translate }}</mat-label>
+          <mat-select formControlName="roomId">
+            @for (r of rooms; track r.id) {
+              <mat-option [value]="r.id">
+                <strong>{{ r.roomNumber }}</strong>
+                · {{ r.floor === 0 ? ('ROOMS.GROUND_FLOOR' | translate) : ('CONTRACTS.FLOOR_N' | translate : { floor: r.floor }) }}
+                · {{ 'CONTRACTS.MOVE_IN_FORM.FREE_BEDS' | translate : { free: r.freeBeds, capacity: r.capacity } }}
+                @if (r.hasPrivateBathroom) { · {{ 'ROOMS.BATHROOM_PRIVATE' | translate }} }
+              </mat-option>
+            }
+          </mat-select>
+          <mat-icon matSuffix>bed</mat-icon>
+          @if (roomsLoaded && rooms.length === 0) {
+            <mat-hint class="warn-hint">{{ 'CONTRACTS.MOVE_IN_FORM.NO_FREE_ROOMS' | translate }}</mat-hint>
+          } @else {
+            <mat-hint>{{ 'CONTRACTS.MOVE_IN_FORM.ROOM_HINT' | translate }}</mat-hint>
+          }
+          @if (getError('roomId'); as e) {
+            <mat-error>{{ e.key | translate : e.params }}</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Dates -->
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'CONTRACTS.MOVE_IN_FORM.START_DATE' | translate }}</mat-label>
+            <input
+              matInput
+              formControlName="startDate"
+              [matDatepicker]="startPicker"
+              [min]="minStartDate"
+              [max]="maxStartDate"
+            />
+            <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+            @if (getError('startDate'); as e) {
+              <mat-error>{{ e.key | translate : e.params }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'CONTRACTS.MOVE_IN_FORM.PLANNED_END_DATE' | translate }}</mat-label>
+            <input
+              matInput
+              formControlName="plannedEndDate"
+              [matDatepicker]="endPicker"
+              [min]="minEndDate"
+              [max]="maxEndDate"
+            />
+            <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+            <mat-hint>{{ 'CONTRACTS.MOVE_IN_FORM.PLANNED_END_DATE_HINT' | translate }}</mat-hint>
+            @if (getError('plannedEndDate'); as e) {
+              <mat-error>{{ e.key | translate : e.params }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- Note -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'CONTRACTS.MOVE_IN_FORM.NOTE' | translate }}</mat-label>
+          <textarea
+            matInput
+            formControlName="note"
+            rows="3"
+            [placeholder]="'CONTRACTS.MOVE_IN_FORM.NOTE_PLACEHOLDER' | translate"
+          ></textarea>
+          <mat-hint align="end">{{ form.get('note')?.value?.length || 0 }} / {{ noteMaxLength }}</mat-hint>
+          @if (getError('note'); as e) {
+            <mat-error>{{ e.key | translate : e.params }}</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button type="button" mat-stroked-button (click)="onCancel()" [disabled]="isLoading">
+            <mat-icon>close</mat-icon>
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+
+          <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid || isLoading">
+            <mat-icon>login</mat-icon>
+            {{ 'CONTRACTS.MOVE_IN' | translate }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

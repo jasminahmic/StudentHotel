@@ -184,7 +184,11 @@ export class UsersComponent
       },
       error: (err) => {
         this.stopLoading();
-        this.dialogHelper.showError('DIALOGS.TITLES.ERROR', 'USERS.DIALOGS.ERROR_DELETE').subscribe();
+        // The student lives in a room -> say why, not just "error"
+        const messageKey = err.error?.code === 'users.has_contract'
+          ? 'USERS.DIALOGS.ERROR_DELETE_HAS_CONTRACT'
+          : 'USERS.DIALOGS.ERROR_DELETE';
+        this.dialogHelper.showError('DIALOGS.TITLES.ERROR', messageKey).subscribe();
         console.error('Delete user error:', err);
       }
     });

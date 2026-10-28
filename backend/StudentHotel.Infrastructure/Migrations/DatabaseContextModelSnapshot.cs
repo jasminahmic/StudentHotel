@@ -22,6 +22,54 @@ namespace StudentHotel.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.ContractEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateOnly>("PlannedEndDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("RoomId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Contracts_StudentId_Active")
+                        .HasFilter("[Status] = 1 AND [IsDeleted] = 0");
+
+                    b.HasIndex("RoomId", "Status");
+
+                    b.ToTable("Contracts", (string)null);
+                });
+
             modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.RoomEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -422,6 +470,25 @@ namespace StudentHotel.Infrastructure.Migrations
                     b.ToTable("OrderItems", (string)null);
                 });
 
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.ContractEntity", b =>
+                {
+                    b.HasOne("StudentHotel.Domain.Entities.Accommodation.RoomEntity", "Room")
+                        .WithMany("Contracts")
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("StudentHotel.Domain.Entities.Identity.StudentHotelUserEntity", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Room");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("StudentHotel.Domain.Entities.Catalog.ProductEntity", b =>
                 {
                     b.HasOne("StudentHotel.Domain.Entities.Catalog.ProductCategoryEntity", "Category")
@@ -491,6 +558,11 @@ namespace StudentHotel.Infrastructure.Migrations
                     b.Navigation("Order");
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.RoomEntity", b =>
+                {
+                    b.Navigation("Contracts");
                 });
 
             modelBuilder.Entity("StudentHotel.Domain.Entities.Catalog.ProductCategoryEntity", b =>
