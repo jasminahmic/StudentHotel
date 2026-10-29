@@ -15,6 +15,7 @@ import { RoleShellComponent } from '../shared/components/role-shell/role-shell.c
 import { ContractsComponent } from '../accommodation/contracts/contracts.component';
 import { MoveInComponent } from '../accommodation/contracts/move-in/move-in.component';
 import { RoomDetailsComponent } from '../accommodation/room-details/room-details.component';
+import { MonthlyChargesComponent } from '../accommodation/monthly-charges/monthly-charges.component';
 
 const routes: Routes = [
   {
@@ -50,6 +51,12 @@ const routes: Routes = [
       {
         path: 'contracts/move-in',
         component: MoveInComponent,
+      },
+
+      // MONTHLY CHARGES (same page as in the reception area)
+      {
+        path: 'charges',
+        component: MonthlyChargesComponent,
       },
 
       // USERS

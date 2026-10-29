@@ -1,0 +1,214 @@
+$primary: #4976b5;
+$primary-light: #6b96d1;
+$primary-lighter: #e8f0f9;
+$primary-dark: #3a5e91;
+$text: #2c3e50;
+$text-secondary: #546e7a;
+$success: #2e7d32;
+$success-bg: #e8f5e9;
+$warning: #e65100;
+$warning-bg: #fff3e0;
+$error-bg: #ffebee;
+$error: #c62828;
+$border: rgba(73, 118, 181, 0.15);
+
+.container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+%card {
+  background: white;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08);
+}
+
+// Header
+.header-card {
+  @extend %card;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  margin-bottom: 16px;
+
+  .title-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, $primary 0%, $primary-light 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(73, 118, 181, 0.25);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .subtitle {
+    margin: 2px 0 0;
+    color: $text-secondary;
+  }
+}
+
+// What the student still owes: amber, red when something is overdue, green when all is paid
+.summary-card {
+  @extend %card;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 28px;
+  margin-bottom: 16px;
+  border-left: 6px solid $warning;
+
+  > mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    color: $warning;
+  }
+
+  .summary-label,
+  .summary-sub {
+    font-size: 13px;
+    color: $text-secondary;
+  }
+
+  .summary-amount {
+    font-size: 26px;
+    font-weight: 700;
+    color: $text;
+  }
+
+  .summary-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: $success;
+  }
+
+  &.overdue {
+    border-left-color: $error;
+
+    > mat-icon {
+      color: $error;
+    }
+  }
+
+  &.all-paid {
+    border-left-color: $success;
+
+    > mat-icon {
+      color: $success;
+    }
+  }
+}
+
+// Error
+.error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  border-radius: 12px;
+  color: $error;
+  font-weight: 500;
+}
+
+// Table
+.table-card {
+  @extend %card;
+  overflow: hidden;
+
+  table {
+    width: 100%;
+  }
+
+  th {
+    background: $primary-lighter;
+    color: $primary-dark;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    color: $text;
+  }
+
+  tr[mat-row]:hover {
+    background: rgba(73, 118, 181, 0.04);
+  }
+
+  .period {
+    font-weight: 600;
+  }
+
+  .amount {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .paid-at {
+    margin-top: 2px;
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  // Paid = green, unpaid = amber, overdue (unpaid after the due date) = red
+  .status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+
+    &.paid {
+      background: $success-bg;
+      color: $success;
+    }
+
+    &.unpaid {
+      background: $warning-bg;
+      color: $warning;
+    }
+
+    &.overdue {
+      background: $error-bg;
+      color: $error;
+    }
+  }
+
+  // The card clips its content (rounded corners), so the table scrolls inside it instead
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .no-data {
+    padding: 48px 16px;
+    text-align: center;
+    color: $text-secondary;
+  }
+
+  app-fit-paginator-bar {
+    display: block;
+    padding: 12px 16px;
+    border-top: 1px solid $border;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+}

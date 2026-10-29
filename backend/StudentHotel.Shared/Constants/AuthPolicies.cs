@@ -8,4 +8,5 @@ public static class AuthPolicies
 {
     public const string Admin = "Admin";
     public const string AdminOrReceptionist = "AdminOrReceptionist";
+    public const string Student = "Student";
 }

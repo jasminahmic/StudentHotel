@@ -13,3 +13,5 @@ global using System.Text.Json.Serialization;
 global using StudentHotel.Application.Common.Exceptions;
 global using StudentHotel.Domain.Entities.Identity;
 global using Microsoft.AspNetCore.Identity;
+global using StudentHotel.Domain.Entities.Finance;
+global using StudentHotel.Domain.Entities.Settings;

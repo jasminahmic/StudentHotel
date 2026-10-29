@@ -1,0 +1,104 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>receipt_long</mat-icon></span>
+    <div>
+      <h1>{{ 'CHARGES.MY.TITLE' | translate }}</h1>
+      <p class="subtitle">{{ 'CHARGES.MY.SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- What the student still owes -->
+  @if (summary) {
+    <div class="summary-card" [class.all-paid]="summary.unpaidCount === 0" [class.overdue]="summary.overdueCount > 0">
+      <mat-icon>{{ summary.unpaidCount === 0 ? 'check_circle' : 'account_balance_wallet' }}</mat-icon>
+      @if (summary.unpaidCount === 0) {
+        <div class="summary-text">{{ 'CHARGES.MY.ALL_PAID' | translate }}</div>
+      } @else {
+        <div>
+          <div class="summary-label">{{ 'CHARGES.MY.UNPAID_TOTAL' | translate }}</div>
+          <div class="summary-amount">{{ summary.unpaidTotal | number : '1.2-2' }} {{ 'CHARGES.CURRENCY' | translate }}</div>
+          <div class="summary-sub">
+            {{ 'CHARGES.MY.UNPAID_COUNT' | translate : { count: summary.unpaidCount } }}
+            @if (summary.overdueCount > 0) {
+              · {{ 'CHARGES.MY.OVERDUE_COUNT' | translate : { count: summary.overdueCount } }}
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Error -->
+  @if (!isLoading && errorMessage) {
+    <div class="error">
+      <mat-icon>error_outline</mat-icon>
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!errorMessage) {
+    <div class="table-card">
+      @if (isLoading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      <!-- Scrolls sideways on small screens, so no column gets cut off -->
+      <div class="table-scroll">
+        <table
+          mat-table
+          [dataSource]="items"
+          matSort
+          [matSortActive]="request.sortBy ?? ''"
+          [matSortDirection]="request.sortDescending ? 'desc' : 'asc'"
+          matSortDisableClear
+          (matSortChange)="onSortChange($event)"
+        >
+          <ng-container matColumnDef="period">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.PERIOD' | translate }}</th>
+            <td mat-cell *matCellDef="let c" class="period">{{ 'CHARGES.MONTHS.' + c.month | translate }} {{ c.year }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="roomNumber">
+            <th mat-header-cell *matHeaderCellDef>{{ 'CHARGES.TABLE.ROOM' | translate }}</th>
+            <td mat-cell *matCellDef="let c">{{ c.roomNumber }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.AMOUNT' | translate }}</th>
+            <td mat-cell *matCellDef="let c" class="amount">{{ c.amount | number : '1.2-2' }} {{ 'CHARGES.CURRENCY' | translate }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="dueDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.DUE_DATE' | translate }}</th>
+            <td mat-cell *matCellDef="let c">{{ c.dueDate | date : 'dd.MM.yyyy' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.STATUS' | translate }}</th>
+            <td mat-cell *matCellDef="let c">
+              <span class="status" [class]="statusOf(c)">
+                {{ 'CHARGES.STATUS.' + statusOf(c).toUpperCase() | translate }}
+              </span>
+              @if (c.paidAtUtc) {
+                <div class="paid-at">{{ 'CHARGES.PAID_ON' | translate : { date: (c.paidAtUtc | date : 'dd.MM.yyyy') } }}</div>
+              }
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+              {{ 'CHARGES.MY.NO_DATA' | translate }}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>

@@ -75,6 +75,7 @@ public static class DependencyInjection
             o.AddPolicy(AuthPolicies.AdminOrReceptionist, p => p.RequireAssertion(ctx =>
                 ctx.User.HasClaim("is_admin", "true") ||
                 ctx.User.HasClaim("is_receptionist", "true")));
+            o.AddPolicy(AuthPolicies.Student, p => p.RequireClaim("is_student", "true"));
         });
 
         // Swagger with Bearer auth

@@ -1,0 +1,57 @@
+<div class="dialog-header">
+  <span class="header-icon"><mat-icon>playlist_add</mat-icon></span>
+  <h2 mat-dialog-title>{{ 'CHARGES.GENERATE_FORM.TITLE' | translate }}</h2>
+</div>
+
+<div mat-dialog-content class="dialog-content">
+  @if (errorMessage) {
+    <div class="error-banner">
+      <mat-icon>error</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+  }
+
+  <div class="period">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'CHARGES.FILTERS.MONTH' | translate }}</mat-label>
+      <mat-select [(ngModel)]="month" [disabled]="isLoading">
+        @for (m of months; track m) {
+          <mat-option [value]="m">{{ 'CHARGES.MONTHS.' + m | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'CHARGES.FILTERS.YEAR' | translate }}</mat-label>
+      <mat-select [(ngModel)]="year" [disabled]="isLoading">
+        @for (y of years; track y) {
+          <mat-option [value]="y">{{ y }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (isTooFarAhead) {
+    <div class="error-banner">
+      <mat-icon>event_busy</mat-icon>
+      <span>{{ 'CHARGES.GENERATE_FORM.TOO_FAR_AHEAD' | translate }}</span>
+    </div>
+  } @else {
+    <div class="info-banner">
+      <mat-icon>info</mat-icon>
+      <span>
+        {{ 'CHARGES.GENERATE_FORM.INFO' | translate : { period: ('CHARGES.MONTHS.' + month | translate) + ' ' + year } }}
+      </span>
+    </div>
+  }
+</div>
+
+<div mat-dialog-actions class="dialog-actions">
+  <button type="button" mat-button (click)="onCancel()" [disabled]="isLoading">
+    {{ 'COMMON.CANCEL' | translate }}
+  </button>
+  <button type="button" mat-flat-button color="primary" (click)="onConfirm()" [disabled]="isTooFarAhead || isLoading">
+    <mat-icon>playlist_add</mat-icon>
+    {{ 'CHARGES.GENERATE' | translate }}
+  </button>
+</div>

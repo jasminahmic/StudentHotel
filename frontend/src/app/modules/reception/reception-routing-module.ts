@@ -6,6 +6,7 @@ import { ContractsComponent } from '../accommodation/contracts/contracts.compone
 import { MoveInComponent } from '../accommodation/contracts/move-in/move-in.component';
 import { RoomDetailsComponent } from '../accommodation/room-details/room-details.component';
 import { RoomsComponent } from '../accommodation/rooms/rooms.component';
+import { MonthlyChargesComponent } from '../accommodation/monthly-charges/monthly-charges.component';
 
 const routes: Routes = [
   {
@@ -35,6 +36,11 @@ const routes: Routes = [
       {
         path: 'rooms/:id',
         component: RoomDetailsComponent,
+      },
+      // MONTHLY CHARGES (reception generates them each month)
+      {
+        path: 'charges',
+        component: MonthlyChargesComponent,
       },
     ],
   },
