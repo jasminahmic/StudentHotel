@@ -74,7 +74,8 @@
     "SECTIONS": {
       "ACCOMMODATION": "Smještaj",
       "SYSTEM": "Sistem",
-      "TEMPLATE": "Primjeri iz templatea"
+      "TEMPLATE": "Primjeri iz templatea",
+      "FINANCE": "Finansije"
     },
     "HOME": "Početna",
     "ROOMS": "Sobe",
@@ -83,7 +84,9 @@
     "CATEGORIES": "Kategorije proizvoda",
     "PRODUCTS": "Proizvodi",
     "ORDERS": "Narudžbe",
-    "CONTRACTS": "Ugovori"
+    "CONTRACTS": "Ugovori",
+    "CHARGES": "Mjesečna zaduženja",
+    "MY_CHARGES": "Moja zaduženja"
   },
   "HOME": {
     "WELCOME": "Dobrodošli!",
@@ -350,6 +353,70 @@
       "BED_FREED": "Krevet u sobi {{room}} odmah postaje slobodan.",
       "SUCCESS": "Student je iseljen iz sobe {{room}}.",
       "ERROR_SAVE": "Iseljenje nije spremljeno."
+    }
+  },
+  "CHARGES": {
+    "TITLE": "Mjesečna zaduženja",
+    "SUBTITLE": "Koliko svaki student duguje za svoj krevet, mjesec po mjesec",
+    "GENERATE": "Generiši zaduženja",
+    "CURRENCY": "KM",
+    "ERROR_LOAD": "Mjesečna zaduženja nije moguće učitati.",
+    "NO_DATA": "Još nema zaduženja. Za početak generišite zaduženja za neki mjesec.",
+    "NO_DATA_FILTER": "Nijedno zaduženje ne odgovara filterima.",
+    "PAID_ON": "Plaćeno {{date}}",
+    "MONTHS": {
+      "1": "Januar",
+      "2": "Februar",
+      "3": "Mart",
+      "4": "April",
+      "5": "Maj",
+      "6": "Juni",
+      "7": "Juli",
+      "8": "August",
+      "9": "Septembar",
+      "10": "Oktobar",
+      "11": "Novembar",
+      "12": "Decembar"
+    },
+    "STATUS": {
+      "UNPAID": "Neplaćeno",
+      "PAID": "Plaćeno",
+      "OVERDUE": "Kasni"
+    },
+    "FILTERS": {
+      "SEARCH": "Student ili soba",
+      "SEARCH_PLACEHOLDER": "Ime, e-mail ili broj sobe",
+      "MONTH": "Mjesec",
+      "YEAR": "Godina",
+      "STATUS": "Status",
+      "CLEAR": "Očisti filtere"
+    },
+    "TABLE": {
+      "STUDENT": "Student",
+      "ROOM": "Soba",
+      "PERIOD": "Mjesec",
+      "AMOUNT": "Iznos",
+      "DUE_DATE": "Rok plaćanja",
+      "STATUS": "Status"
+    },
+    "GENERATE_FORM": {
+      "TITLE": "Generisanje mjesečnih zaduženja",
+      "INFO": "Svaki student koji stanuje u sobi u periodu {{period}} dobija jedno zaduženje po mjesečnoj cijeni. Studenti koji već imaju zaduženje za taj mjesec se preskaču.",
+      "TOO_FAR_AHEAD": "Zaduženja se mogu generisati najviše jedan mjesec unaprijed.",
+      "SUCCESS": "{{period}}: kreirano novih zaduženja: {{created}}, već postojalo: {{skipped}}.",
+      "ERROR_SAVE": "Zaduženja nije moguće generisati. Pokušajte ponovo."
+    },
+    "ERRORS": {
+      "SETTINGS_MISSING": "Mjesečna cijena još nije postavljena. Prvo je postavite na stranici postavki."
+    },
+    "MY": {
+      "TITLE": "Moja zaduženja",
+      "SUBTITLE": "Vaša mjesečna zaduženja za smještaj",
+      "UNPAID_TOTAL": "Još trebate platiti",
+      "UNPAID_COUNT": "Neplaćenih mjeseci: {{count}}",
+      "OVERDUE_COUNT": "kasni: {{count}}",
+      "ALL_PAID": "Sva vaša zaduženja su plaćena. Hvala!",
+      "NO_DATA": "Još nemate zaduženja."
     }
   },
   "USERS": {
