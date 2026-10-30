@@ -7,6 +7,7 @@ import { MoveInComponent } from '../accommodation/contracts/move-in/move-in.comp
 import { RoomDetailsComponent } from '../accommodation/room-details/room-details.component';
 import { RoomsComponent } from '../accommodation/rooms/rooms.component';
 import { MonthlyChargesComponent } from '../accommodation/monthly-charges/monthly-charges.component';
+import { PaymentsComponent } from '../accommodation/payments/payments.component';
 
 const routes: Routes = [
   {
@@ -41,6 +42,12 @@ const routes: Routes = [
       {
         path: 'charges',
         component: MonthlyChargesComponent,
+        data: { canMarkPaid: true }, // "Mark as paid" for cash payments (admin cannot)
+      },
+      // PAYMENTS (read-only list; cash is recorded on the charges page)
+      {
+        path: 'payments',
+        component: PaymentsComponent,
       },
     ],
   },

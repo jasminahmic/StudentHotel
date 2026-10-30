@@ -1,0 +1,190 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>payments</mat-icon></span>
+    <div>
+      <h1>{{ 'PAYMENTS.TITLE' | translate }}</h1>
+      <p class="subtitle">{{ 'PAYMENTS.SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- This month: paid / unpaid charges -->
+  @if (summary) {
+    <div class="summary-row">
+      <div class="tile paid">
+        <mat-icon>check_circle</mat-icon>
+        <div>
+          <div class="tile-label">
+            {{ 'PAYMENTS.SUMMARY.PAID' | translate : { period: ('CHARGES.MONTHS.' + summary.month | translate) + ' ' + summary.year } }}
+          </div>
+          <div class="tile-value">{{ summary.paidTotal | number : '1.2-2' }} {{ 'CHARGES.CURRENCY' | translate }}</div>
+          <div class="tile-sub">{{ 'PAYMENTS.SUMMARY.CHARGES_COUNT' | translate : { count: summary.paidCount } }}</div>
+        </div>
+      </div>
+
+      <div class="tile unpaid" [class.overdue]="summary.overdueCount > 0">
+        <mat-icon>{{ summary.overdueCount > 0 ? 'warning' : 'schedule' }}</mat-icon>
+        <div class="tile-body">
+          <div class="tile-label">
+            {{ 'PAYMENTS.SUMMARY.UNPAID' | translate : { period: ('CHARGES.MONTHS.' + summary.month | translate) + ' ' + summary.year } }}
+          </div>
+          <div class="tile-value">{{ summary.unpaidTotal | number : '1.2-2' }} {{ 'CHARGES.CURRENCY' | translate }}</div>
+          <div class="tile-sub">
+            {{ 'PAYMENTS.SUMMARY.CHARGES_COUNT' | translate : { count: summary.unpaidCount } }}
+            @if (summary.overdueCount > 0) {
+              · {{ 'CHARGES.MY.OVERDUE_COUNT' | translate : { count: summary.overdueCount } }}
+            }
+          </div>
+        </div>
+        @if (summary.unpaidCount > 0) {
+          <button mat-stroked-button class="tile-link" (click)="onShowUnpaid()">
+            {{ 'PAYMENTS.SUMMARY.SHOW_UNPAID' | translate }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Filters (4) -->
+  <div class="filters-card">
+    <mat-form-field appearance="outline" class="filter search">
+      <mat-label>{{ 'CHARGES.FILTERS.SEARCH' | translate }}</mat-label>
+      <input
+        matInput
+        [placeholder]="'CHARGES.FILTERS.SEARCH_PLACEHOLDER' | translate"
+        [(ngModel)]="request.search"
+        (ngModelChange)="typedFilterChange$.next()"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'PAYMENTS.FILTERS.METHOD' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.method" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        @for (m of methods; track m) {
+          <mat-option [value]="m">{{ methodKeys[m] | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'PAYMENTS.FILTERS.DATE_FROM' | translate }}</mat-label>
+      <input
+        matInput
+        [matDatepicker]="fromPicker"
+        [(ngModel)]="dateFrom"
+        [max]="dateTo ?? today"
+        (dateChange)="onDateChange()"
+      />
+      <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+      <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'PAYMENTS.FILTERS.DATE_TO' | translate }}</mat-label>
+      <input
+        matInput
+        [matDatepicker]="toPicker"
+        [(ngModel)]="dateTo"
+        [min]="dateFrom"
+        [max]="today"
+        (dateChange)="onDateChange()"
+      />
+      <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+
+    <button mat-stroked-button class="clear-button" (click)="onClearFilters()" [disabled]="!hasFilters">
+      <mat-icon>filter_alt_off</mat-icon>
+      {{ 'CHARGES.FILTERS.CLEAR' | translate }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  @if (!isLoading && errorMessage) {
+    <div class="error">
+      <mat-icon>error_outline</mat-icon>
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!errorMessage) {
+    <div class="table-card">
+      @if (isLoading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      <!-- Scrolls sideways on small screens, so no column gets cut off -->
+      <div class="table-scroll">
+        <table
+          mat-table
+          [dataSource]="items"
+          matSort
+          [matSortActive]="request.sortBy ?? ''"
+          [matSortDirection]="request.sortDescending ? 'desc' : 'asc'"
+          matSortDisableClear
+          (matSortChange)="onSortChange($event)"
+        >
+          <ng-container matColumnDef="paidAt">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PAYMENTS.TABLE.PAID_AT' | translate }}</th>
+            <td mat-cell *matCellDef="let p" class="paid-at">{{ p.paidAtUtc | date : 'dd.MM.yyyy HH:mm' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="student">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.STUDENT' | translate }}</th>
+            <td mat-cell *matCellDef="let p">
+              <div class="student-name">{{ p.studentName }}</div>
+              <div class="sub">{{ p.studentEmail }}</div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="roomNumber">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.ROOM' | translate }}</th>
+            <td mat-cell *matCellDef="let p"><span class="room-number">{{ p.roomNumber }}</span></td>
+          </ng-container>
+
+          <ng-container matColumnDef="period">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PAYMENTS.TABLE.FOR_MONTH' | translate }}</th>
+            <td mat-cell *matCellDef="let p">{{ 'CHARGES.MONTHS.' + p.month | translate }} {{ p.year }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'CHARGES.TABLE.AMOUNT' | translate }}</th>
+            <td mat-cell *matCellDef="let p" class="amount">{{ p.amount | number : '1.2-2' }} {{ 'CHARGES.CURRENCY' | translate }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="method">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PAYMENTS.TABLE.METHOD' | translate }}</th>
+            <td mat-cell *matCellDef="let p">
+              <span class="method" [class.stripe]="p.method === PaymentMethod.Stripe" [class.cash]="p.method === PaymentMethod.Cash">
+                {{ methodKey(p) | translate }}
+              </span>
+              @if (p.stripePaymentIntentId) {
+                <div class="sub reference">{{ p.stripePaymentIntentId }}</div>
+              }
+              @if (p.recordedByName) {
+                <div class="sub">{{ 'PAYMENTS.TABLE.RECORDED_BY' | translate : { name: p.recordedByName } }}</div>
+              }
+              @if (p.note) {
+                <div class="sub">{{ p.note }}</div>
+              }
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+              {{ (hasFilters ? 'PAYMENTS.NO_DATA_FILTER' : 'PAYMENTS.NO_DATA') | translate }}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>

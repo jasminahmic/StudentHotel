@@ -1,0 +1,260 @@
+$primary: #4976b5;
+$primary-light: #6b96d1;
+$primary-lighter: #e8f0f9;
+$primary-dark: #3a5e91;
+$text: #2c3e50;
+$text-secondary: #546e7a;
+$success: #2e7d32;
+$success-bg: #e8f5e9;
+$warning: #e65100;
+$warning-bg: #fff3e0;
+$error: #c62828;
+$stripe: #635bff;
+$stripe-bg: #eeedff;
+$border: rgba(73, 118, 181, 0.15);
+
+.container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+%card {
+  background: white;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08);
+}
+
+// Header
+.header-card {
+  @extend %card;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  margin-bottom: 16px;
+
+  .title-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, $primary 0%, $primary-light 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(73, 118, 181, 0.25);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .subtitle {
+    margin: 2px 0 0;
+    color: $text-secondary;
+  }
+}
+
+// This month: paid (green) and unpaid (amber, red when something is overdue)
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tile {
+  @extend %card;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 24px;
+  border-left: 6px solid $success;
+
+  > mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: $success;
+  }
+
+  .tile-body {
+    flex: 1;
+  }
+
+  .tile-label,
+  .tile-sub {
+    font-size: 13px;
+    color: $text-secondary;
+  }
+
+  .tile-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: $text;
+  }
+
+  .tile-link {
+    border-radius: 8px;
+  }
+
+  &.unpaid {
+    border-left-color: $warning;
+
+    > mat-icon {
+      color: $warning;
+    }
+  }
+
+  &.overdue {
+    border-left-color: $error;
+
+    > mat-icon {
+      color: $error;
+    }
+  }
+}
+
+// Filters
+.filters-card {
+  @extend %card;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 0;
+  margin-bottom: 16px;
+
+  .filter {
+    flex: 1 1 150px;
+    min-width: 140px;
+
+    &.search {
+      flex: 2 1 260px;
+    }
+  }
+
+  .clear-button {
+    margin-bottom: 20px; // aligns with form fields (they reserve space for hints)
+    height: 44px;
+  }
+}
+
+// Error
+.error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  border-radius: 12px;
+  color: $error;
+  font-weight: 500;
+}
+
+// Table
+.table-card {
+  @extend %card;
+  overflow: hidden;
+
+  table {
+    width: 100%;
+  }
+
+  th {
+    background: $primary-lighter;
+    color: $primary-dark;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    color: $text;
+  }
+
+  tr[mat-row]:hover {
+    background: rgba(73, 118, 181, 0.04);
+  }
+
+  .paid-at {
+    white-space: nowrap;
+  }
+
+  .student-name {
+    font-weight: 600;
+  }
+
+  .sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  // Stripe ids are long; break them instead of widening the table
+  .reference {
+    font-family: monospace;
+    word-break: break-all;
+  }
+
+  .room-number {
+    font-weight: 600;
+    font-size: 15px;
+    color: $primary-dark;
+  }
+
+  .amount {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  // Stripe = purple (Stripe's own colour), cash = green
+  .method {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+
+    &.stripe {
+      background: $stripe-bg;
+      color: $stripe;
+    }
+
+    &.cash {
+      background: $success-bg;
+      color: $success;
+    }
+  }
+
+  // The card clips its content (rounded corners), so the table scrolls inside it instead
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .no-data {
+    padding: 48px 16px;
+    text-align: center;
+    color: $text-secondary;
+  }
+
+  app-fit-paginator-bar {
+    display: block;
+    padding: 12px 16px;
+    border-top: 1px solid $border;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+}

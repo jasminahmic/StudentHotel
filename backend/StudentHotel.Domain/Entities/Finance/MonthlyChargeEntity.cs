@@ -56,6 +56,15 @@ public class MonthlyChargeEntity : BaseEntity
         };
 
     /// <summary>
+    /// Marks the charge as paid (Stripe payment or reception's "mark as paid", story #11).
+    /// </summary>
+    public void MarkAsPaid(DateTime paidAtUtc)
+    {
+        Status = ChargeStatus.Paid;
+        PaidAtUtc = paidAtUtc;
+    }
+
+    /// <summary>
     /// Single source of truth for technical/business constraints.
     /// Used in validators and EF configuration.
     /// </summary>

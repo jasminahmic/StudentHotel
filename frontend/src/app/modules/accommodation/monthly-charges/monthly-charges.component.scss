@@ -156,6 +156,15 @@ $border: rgba(73, 118, 181, 0.15);
     white-space: nowrap;
   }
 
+  .actions {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .mark-paid-button {
+    border-radius: 8px;
+  }
+
   .paid-at {
     margin-top: 2px;
     font-size: 12px;

@@ -29,6 +29,35 @@ public static class DynamicDataSeeder
         await SeedContractsAsync(context);
         await SeedSettingsAsync(context);
         await SeedMonthlyChargesAsync(context);
+        await SeedPaymentsAsync(context);
+    }
+
+    /// <summary>
+    /// The demo charges of past months are already paid (see SeedMonthlyChargesAsync).
+    /// Each of them gets a cash payment recorded by reception, so every paid charge has a
+    /// payment and the payments list has data. New payments in the demo are made with Stripe.
+    /// </summary>
+    private static async Task SeedPaymentsAsync(DatabaseContext context)
+    {
+        if (await context.Payments.AnyAsync())
+            return;
+
+        var receptionist = await context.Users.FirstOrDefaultAsync(x => x.Email == "reception@studenthotel.local");
+
+        var paidCharges = await context.MonthlyCharges
+            .Where(x => x.Status == ChargeStatus.Paid && x.PaidAtUtc != null)
+            .ToListAsync();
+
+        foreach (var charge in paidCharges)
+        {
+            var payment = PaymentEntity.Cash(charge.Id, charge.Amount, receptionist?.Id, "Demo data", charge.PaidAtUtc!.Value);
+            payment.CreatedAtUtc = DateTime.UtcNow;
+            context.Payments.Add(payment);
+        }
+
+        await context.SaveChangesAsync();
+
+        Console.WriteLine($"✅ Dynamic seed: {paidCharges.Count} payments added for paid demo charges.");
     }
 
     /// <summary>

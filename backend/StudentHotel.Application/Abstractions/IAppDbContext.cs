@@ -18,6 +18,7 @@ public interface IAppDbContext
 
     DbSet<MonthlyChargeEntity> MonthlyCharges { get; }
     DbSet<AppSettingsEntity> AppSettings { get; }
+    DbSet<PaymentEntity> Payments { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

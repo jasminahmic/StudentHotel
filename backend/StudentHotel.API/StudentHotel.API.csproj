@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <PreserveCompilationContext>true</PreserveCompilationContext>
+    <UserSecretsId>8b305c2d-d92e-4e3d-b850-4b9caa9980b2</UserSecretsId>
   </PropertyGroup>
 
 
