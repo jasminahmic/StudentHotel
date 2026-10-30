@@ -86,7 +86,8 @@
     "ORDERS": "Orders",
     "CONTRACTS": "Contracts",
     "CHARGES": "Monthly charges",
-    "MY_CHARGES": "My charges"
+    "MY_CHARGES": "My charges",
+    "PAYMENTS": "Payments"
   },
   "HOME": {
     "WELCOME": "Welcome!",
@@ -417,6 +418,61 @@
       "OVERDUE_COUNT": "overdue: {{count}}",
       "ALL_PAID": "All your charges are paid. Thank you!",
       "NO_DATA": "You have no charges yet."
+    }
+  },
+  "PAYMENTS": {
+    "TITLE": "Payments",
+    "SUBTITLE": "Every payment of a monthly charge: online with Stripe or recorded in cash",
+    "ERROR_LOAD": "Payments could not be loaded.",
+    "NO_DATA": "No payments yet.",
+    "NO_DATA_FILTER": "No payments match the filters.",
+    "METHOD": {
+      "STRIPE": "Card (Stripe)",
+      "CASH": "Cash"
+    },
+    "SUMMARY": {
+      "PAID": "Paid for {{period}}",
+      "UNPAID": "Unpaid for {{period}}",
+      "CHARGES_COUNT": "Charges: {{count}}",
+      "SHOW_UNPAID": "Show unpaid"
+    },
+    "FILTERS": {
+      "METHOD": "Method",
+      "DATE_FROM": "Paid from",
+      "DATE_TO": "Paid to"
+    },
+    "TABLE": {
+      "PAID_AT": "Paid at",
+      "FOR_MONTH": "For month",
+      "METHOD": "Method",
+      "RECORDED_BY": "Recorded by {{name}}"
+    },
+    "MY": {
+      "PAY": "Pay",
+      "REDIRECTING": "Opening...",
+      "CONFIRMING": "Checking your payment with Stripe...",
+      "SUCCESS": "Thank you! Your payment of {{amount}} KM for {{month}}/{{year}} is received.",
+      "NOT_PAID": "The payment was not completed. You can try again.",
+      "CANCELLED": "Payment cancelled. Nothing was charged.",
+      "ERROR_START": "The payment page could not be opened. Please try again.",
+      "ERROR_CONFIRM": "We could not confirm the payment yet. If your card was charged, the payment will show here shortly."
+    },
+    "MARK_PAID": {
+      "BUTTON": "Mark as paid",
+      "TOOLTIP": "Record an exceptional cash payment",
+      "TITLE": "Record cash payment",
+      "NOTE": "Note (optional)",
+      "NOTE_PLACEHOLDER": "e.g. receipt number",
+      "INFO": "Only for an exceptional cash payment. Students normally pay online with a card.",
+      "CONFIRM": "Mark as paid",
+      "SUCCESS": "Cash payment recorded for {{student}}.",
+      "ERROR_SAVE": "The payment could not be recorded. Please try again."
+    },
+    "ERRORS": {
+      "NOT_CONFIGURED": "Online payment is not set up yet. Please contact the reception.",
+      "ALREADY_PAID": "This charge is already paid.",
+      "STRIPE_ERROR": "The payment service is not available right now. Please try again later.",
+      "AMOUNT_MISMATCH": "The paid amount does not match the charge. Please contact the reception."
     }
   },
   "USERS": {

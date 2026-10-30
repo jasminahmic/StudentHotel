@@ -16,6 +16,7 @@ import { ContractsComponent } from '../accommodation/contracts/contracts.compone
 import { MoveInComponent } from '../accommodation/contracts/move-in/move-in.component';
 import { RoomDetailsComponent } from '../accommodation/room-details/room-details.component';
 import { MonthlyChargesComponent } from '../accommodation/monthly-charges/monthly-charges.component';
+import { PaymentsComponent } from '../accommodation/payments/payments.component';
 
 const routes: Routes = [
   {
@@ -57,6 +58,12 @@ const routes: Routes = [
       {
         path: 'charges',
         component: MonthlyChargesComponent,
+      },
+
+      // PAYMENTS (read-only, same page as in the reception area)
+      {
+        path: 'payments',
+        component: PaymentsComponent,
       },
 
       // USERS

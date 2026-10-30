@@ -111,6 +111,22 @@ $border: rgba(73, 118, 181, 0.15);
   }
 }
 
+// Info line above the table (checking a payment)
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+
+  &.confirming {
+    background: $primary-lighter;
+    color: $primary-dark;
+  }
+}
+
 // Error
 .error {
   display: flex;
@@ -157,6 +173,15 @@ $border: rgba(73, 118, 181, 0.15);
   .amount {
     font-weight: 600;
     white-space: nowrap;
+  }
+
+  .actions {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .pay-button {
+    border-radius: 8px;
   }
 
   .paid-at {

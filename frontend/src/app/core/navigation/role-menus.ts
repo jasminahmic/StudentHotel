@@ -38,6 +38,7 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
         titleKey: 'MENU.SECTIONS.FINANCE',
         items: [
           { labelKey: 'MENU.CHARGES', icon: 'receipt_long', route: '/admin/charges' },
+          { labelKey: 'MENU.PAYMENTS', icon: 'payments', route: '/admin/payments' },
         ],
       },
       {
@@ -73,6 +74,7 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
         titleKey: 'MENU.SECTIONS.FINANCE',
         items: [
           { labelKey: 'MENU.CHARGES', icon: 'receipt_long', route: '/reception/charges' },
+          { labelKey: 'MENU.PAYMENTS', icon: 'payments', route: '/reception/payments' },
         ],
       },
     ],

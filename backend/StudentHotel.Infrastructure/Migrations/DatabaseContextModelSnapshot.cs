@@ -290,6 +290,66 @@ namespace StudentHotel.Infrastructure.Migrations
                     b.ToTable("MonthlyCharges", (string)null);
                 });
 
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Finance.PaymentEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Method")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MonthlyChargeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<DateTime>("PaidAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("RecordedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StripePaymentIntentId")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("StripeSessionId")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MonthlyChargeId");
+
+                    b.HasIndex("PaidAtUtc");
+
+                    b.HasIndex("RecordedByUserId");
+
+                    b.HasIndex("StripeSessionId")
+                        .IsUnique()
+                        .HasFilter("[StripeSessionId] IS NOT NULL AND [IsDeleted] = 0");
+
+                    b.ToTable("Payments", (string)null);
+                });
+
             modelBuilder.Entity("StudentHotel.Domain.Entities.Identity.RefreshTokenEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -615,6 +675,24 @@ namespace StudentHotel.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Contract");
+                });
+
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Finance.PaymentEntity", b =>
+                {
+                    b.HasOne("StudentHotel.Domain.Entities.Finance.MonthlyChargeEntity", "MonthlyCharge")
+                        .WithMany()
+                        .HasForeignKey("MonthlyChargeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("StudentHotel.Domain.Entities.Identity.StudentHotelUserEntity", "RecordedByUser")
+                        .WithMany()
+                        .HasForeignKey("RecordedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("MonthlyCharge");
+
+                    b.Navigation("RecordedByUser");
                 });
 
             modelBuilder.Entity("StudentHotel.Domain.Entities.Identity.RefreshTokenEntity", b =>
