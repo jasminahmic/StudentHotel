@@ -1,4 +1,5 @@
 ﻿using StudentHotel.Application.Common.Behaviors;
+using StudentHotel.Application.Modules.Finance.Payments;
 using StudentHotel.Application.Modules.Identity.Users.Activation;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
@@ -22,6 +23,9 @@ public static class DependencyInjection
 
         // Activation e-mail (used by CreateUser and ResendActivation)
         services.AddScoped<UserActivationMailer>();
+
+        // Saves a paid Stripe session (used by the return page and the webhook, story #11)
+        services.AddScoped<StripePaymentRecorder>();
 
         // TimeProvider — if used by handlers
         services.AddSingleton(TimeProvider.System);

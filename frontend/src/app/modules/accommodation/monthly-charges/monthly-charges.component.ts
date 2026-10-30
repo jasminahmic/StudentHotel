@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute } from '@angular/router';
 import { Subject, debounceTime } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import {
@@ -13,6 +14,7 @@ import {
 import { MonthlyChargesApiService } from '../../../api-services/monthly-charges/monthly-charges-api.service';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
 import { GenerateChargesDialogComponent } from './generate-charges-dialog/generate-charges-dialog.component';
+import { MarkPaidDialogComponent } from './mark-paid-dialog/mark-paid-dialog.component';
 
 /** One "Status" select in the UI; "overdue" is sent to the API as overdue=true. */
 export type ChargeStatusFilter = 'unpaid' | 'paid' | 'overdue' | null;
@@ -20,6 +22,8 @@ export type ChargeStatusFilter = 'unpaid' | 'paid' | 'overdue' | null;
 /**
  * Monthly charges list. The same page is used in the admin and the reception area
  * (/admin/charges and /reception/charges); both can generate the charges for a month.
+ * Only reception (route data { canMarkPaid: true }) can mark a charge as paid in cash.
+ * ?status=unpaid opens the list filtered (link from the payments page).
  */
 @Component({
   selector: 'app-monthly-charges',
@@ -35,6 +39,10 @@ export class MonthlyChargesComponent
   private translate = inject(TranslateService);
   private dialog = inject(MatDialog);
   private destroyRef = inject(DestroyRef);
+  private route = inject(ActivatedRoute);
+
+  /** Reception: "Mark as paid" for exceptional cash payments. */
+  canMarkPaid = this.route.snapshot.data['canMarkPaid'] === true;
 
   typedFilterChange$ = new Subject<void>();
 
@@ -61,6 +69,16 @@ export class MonthlyChargesComponent
     this.request.month = today.getMonth() + 1;
     this.request.sortBy = 'student';
     this.request.sortDescending = false;
+
+    if (this.canMarkPaid) {
+      this.displayedColumns.push('actions');
+    }
+
+    const status = this.route.snapshot.queryParamMap.get('status');
+    if (status === 'unpaid' || status === 'paid' || status === 'overdue') {
+      this.statusFilter = status;
+      this.applyStatusFilter();
+    }
   }
 
   ngOnInit(): void {
@@ -101,11 +119,15 @@ export class MonthlyChargesComponent
   }
 
   onStatusFilterChange(): void {
+    this.applyStatusFilter();
+    this.onFilterChange();
+  }
+
+  private applyStatusFilter(): void {
     this.request.status =
       this.statusFilter === 'paid' ? ChargeStatus.Paid :
       this.statusFilter === 'unpaid' ? ChargeStatus.Unpaid : null;
     this.request.overdue = this.statusFilter === 'overdue' ? true : null;
-    this.onFilterChange();
   }
 
   onClearFilters(): void {
@@ -125,6 +147,18 @@ export class MonthlyChargesComponent
   }
 
   // === UI Actions ===
+
+  /** Reception: exceptional cash payment, confirmed in a dialog. */
+  onMarkPaid(c: ListMonthlyChargesQueryDto): void {
+    this.dialog
+      .open(MarkPaidDialogComponent, { data: c, width: '480px', maxWidth: '95vw' })
+      .afterClosed()
+      .subscribe((changed?: boolean) => {
+        if (changed) {
+          this.loadPagedData();
+        }
+      });
+  }
 
   onGenerate(): void {
     // Suggest the month that is shown, or the current month

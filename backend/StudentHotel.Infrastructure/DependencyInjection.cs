@@ -53,6 +53,13 @@ public static class DependencyInjection
             .ValidateOnStart();
         services.AddTransient<IEmailSender, SmtpEmailSender>();
 
+        // Stripe online payments (story #11). Keys come from user-secrets, see StripeOptions.
+        services.AddOptions<StripeOptions>()
+            .Bind(configuration.GetSection(StripeOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+        services.AddScoped<IStripePaymentGateway, StripePaymentGateway>();
+
         // HttpContext accessor + current user
         services.AddHttpContextAccessor();
         services.AddScoped<IAppCurrentUser, AppCurrentUser>();

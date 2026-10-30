@@ -1,0 +1,65 @@
+<div class="dialog-header">
+  <span class="header-icon"><mat-icon>payments</mat-icon></span>
+  <h2 mat-dialog-title>{{ 'PAYMENTS.MARK_PAID.TITLE' | translate }}</h2>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="onConfirm()">
+  <div mat-dialog-content class="dialog-content">
+    <!-- Which charge is paid -->
+    <div class="charge-info">
+      <div class="info-row">
+        <mat-icon>person</mat-icon>
+        <div>
+          <div class="info-main">{{ charge.studentName }}</div>
+          <div class="info-sub">{{ charge.studentEmail }} · {{ 'CHARGES.TABLE.ROOM' | translate }} {{ charge.roomNumber }}</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <mat-icon>receipt_long</mat-icon>
+        <div>
+          <div class="info-main">
+            {{ 'CHARGES.MONTHS.' + charge.month | translate }} {{ charge.year }} ·
+            {{ charge.amount | number : '1.2-2' }} {{ 'CHARGES.CURRENCY' | translate }}
+          </div>
+          <div class="info-sub">{{ 'CHARGES.TABLE.DUE_DATE' | translate }}: {{ charge.dueDate | date : 'dd.MM.yyyy' }}</div>
+        </div>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-banner">
+        <mat-icon>error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+    }
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'PAYMENTS.MARK_PAID.NOTE' | translate }}</mat-label>
+      <textarea
+        matInput
+        formControlName="note"
+        rows="2"
+        [placeholder]="'PAYMENTS.MARK_PAID.NOTE_PLACEHOLDER' | translate"
+      ></textarea>
+      <mat-hint align="end">{{ form.get('note')?.value?.length || 0 }} / {{ noteMaxLength }}</mat-hint>
+      @if (form.get('note')?.hasError('maxlength')) {
+        <mat-error>{{ 'VALIDATION.MAX_LENGTH' | translate : { max: noteMaxLength } }}</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="info-banner">
+      <mat-icon>info</mat-icon>
+      <span>{{ 'PAYMENTS.MARK_PAID.INFO' | translate }}</span>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button type="button" mat-button (click)="onCancel()" [disabled]="isLoading">
+      {{ 'COMMON.CANCEL' | translate }}
+    </button>
+    <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid || form.disabled || isLoading">
+      <mat-icon>check</mat-icon>
+      {{ 'PAYMENTS.MARK_PAID.CONFIRM' | translate }}
+    </button>
+  </div>
+</form>

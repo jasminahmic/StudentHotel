@@ -18,6 +18,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 
     public DbSet<MonthlyChargeEntity> MonthlyCharges => Set<MonthlyChargeEntity>();
     public DbSet<AppSettingsEntity> AppSettings => Set<AppSettingsEntity>();
+    public DbSet<PaymentEntity> Payments => Set<PaymentEntity>();
 
     private readonly TimeProvider _clock;
     public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)

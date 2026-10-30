@@ -86,7 +86,8 @@
     "ORDERS": "Narudžbe",
     "CONTRACTS": "Ugovori",
     "CHARGES": "Mjesečna zaduženja",
-    "MY_CHARGES": "Moja zaduženja"
+    "MY_CHARGES": "Moja zaduženja",
+    "PAYMENTS": "Uplate"
   },
   "HOME": {
     "WELCOME": "Dobrodošli!",
@@ -417,6 +418,61 @@
       "OVERDUE_COUNT": "kasni: {{count}}",
       "ALL_PAID": "Sva vaša zaduženja su plaćena. Hvala!",
       "NO_DATA": "Još nemate zaduženja."
+    }
+  },
+  "PAYMENTS": {
+    "TITLE": "Uplate",
+    "SUBTITLE": "Sve uplate mjesečnih zaduženja: online putem Stripea ili evidentirane gotovinom",
+    "ERROR_LOAD": "Uplate nije moguće učitati.",
+    "NO_DATA": "Još nema uplata.",
+    "NO_DATA_FILTER": "Nijedna uplata ne odgovara filterima.",
+    "METHOD": {
+      "STRIPE": "Kartica (Stripe)",
+      "CASH": "Gotovina"
+    },
+    "SUMMARY": {
+      "PAID": "Plaćeno za {{period}}",
+      "UNPAID": "Neplaćeno za {{period}}",
+      "CHARGES_COUNT": "Zaduženja: {{count}}",
+      "SHOW_UNPAID": "Prikaži neplaćena"
+    },
+    "FILTERS": {
+      "METHOD": "Način",
+      "DATE_FROM": "Plaćeno od",
+      "DATE_TO": "Plaćeno do"
+    },
+    "TABLE": {
+      "PAID_AT": "Vrijeme uplate",
+      "FOR_MONTH": "Za mjesec",
+      "METHOD": "Način",
+      "RECORDED_BY": "Evidentirao/la {{name}}"
+    },
+    "MY": {
+      "PAY": "Plati",
+      "REDIRECTING": "Otvaram...",
+      "CONFIRMING": "Provjeravamo vašu uplatu kod Stripea...",
+      "SUCCESS": "Hvala! Vaša uplata od {{amount}} KM za {{month}}/{{year}} je primljena.",
+      "NOT_PAID": "Plaćanje nije završeno. Možete pokušati ponovo.",
+      "CANCELLED": "Plaćanje je otkazano. Ništa nije naplaćeno.",
+      "ERROR_START": "Stranicu za plaćanje nije moguće otvoriti. Pokušajte ponovo.",
+      "ERROR_CONFIRM": "Uplatu još nije moguće potvrditi. Ako je kartica terećena, uplata će se uskoro pojaviti ovdje."
+    },
+    "MARK_PAID": {
+      "BUTTON": "Označi plaćeno",
+      "TOOLTIP": "Evidentiraj izuzetnu uplatu gotovinom",
+      "TITLE": "Evidentiranje uplate gotovinom",
+      "NOTE": "Napomena (opcionalno)",
+      "NOTE_PLACEHOLDER": "npr. broj priznanice",
+      "INFO": "Samo za izuzetnu uplatu gotovinom. Studenti inače plaćaju online karticom.",
+      "CONFIRM": "Označi kao plaćeno",
+      "SUCCESS": "Uplata gotovinom evidentirana za: {{student}}.",
+      "ERROR_SAVE": "Uplatu nije moguće evidentirati. Pokušajte ponovo."
+    },
+    "ERRORS": {
+      "NOT_CONFIGURED": "Online plaćanje još nije podešeno. Obratite se recepciji.",
+      "ALREADY_PAID": "Ovo zaduženje je već plaćeno.",
+      "STRIPE_ERROR": "Servis za plaćanje trenutno nije dostupan. Pokušajte ponovo kasnije.",
+      "AMOUNT_MISMATCH": "Uplaćeni iznos se ne slaže sa zaduženjem. Obratite se recepciji."
     }
   },
   "USERS": {

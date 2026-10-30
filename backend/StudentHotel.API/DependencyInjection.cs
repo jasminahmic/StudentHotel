@@ -72,10 +72,15 @@ public static class DependencyInjection
 
             // Role policies read the boolean role claims from the JWT (see JwtTokenService)
             o.AddPolicy(AuthPolicies.Admin, p => p.RequireClaim("is_admin", "true"));
+            o.AddPolicy(AuthPolicies.Receptionist, p => p.RequireClaim("is_receptionist", "true"));
             o.AddPolicy(AuthPolicies.AdminOrReceptionist, p => p.RequireAssertion(ctx =>
                 ctx.User.HasClaim("is_admin", "true") ||
                 ctx.User.HasClaim("is_receptionist", "true")));
             o.AddPolicy(AuthPolicies.Student, p => p.RequireClaim("is_student", "true"));
+            o.AddPolicy(AuthPolicies.Staff, p => p.RequireAssertion(ctx =>
+                ctx.User.HasClaim("is_admin", "true") ||
+                ctx.User.HasClaim("is_receptionist", "true") ||
+                ctx.User.HasClaim("is_kitchen_staff", "true")));
         });
 
         // Swagger with Bearer auth
