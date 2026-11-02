@@ -2,6 +2,7 @@
 using StudentHotel.Application.Modules.Auth.Commands.Logout;
 using StudentHotel.Application.Modules.Auth.Commands.Refresh;
 using StudentHotel.Application.Modules.Auth.Commands.Activate;
+using StudentHotel.Application.Modules.Auth.Commands.ChangePassword;
 using StudentHotel.Application.Modules.Auth.Queries.ActivationInfo;
 
 [ApiController]
@@ -45,6 +46,17 @@ public sealed class AuthController(IMediator mediator) : ControllerBase
     [HttpPost("activate")]
     [AllowAnonymous]
     public async Task Activate([FromBody] ActivateAccountCommand command, CancellationToken ct)
+    {
+        await mediator.Send(command, ct);
+    }
+
+    /// <summary>
+    /// POST api/auth/change-password -> any logged-in user changes their own password (204),
+    /// 409 "auth.wrong_password" if the current password is wrong
+    /// </summary>
+    [HttpPost("change-password")]
+    [Authorize]
+    public async Task ChangePassword([FromBody] ChangePasswordCommand command, CancellationToken ct)
     {
         await mediator.Send(command, ct);
     }

@@ -7,10 +7,12 @@ import { AuthFacadeService } from '../../../../core/services/auth/auth-facade.se
 import { AppArea, AreaMenu, ROLE_MENUS } from '../../../../core/navigation/role-menus';
 import { DialogHelperService } from '../../services/dialog-helper.service';
 import { DialogButton } from '../../models/dialog-config.model';
+import { MatDialog } from '@angular/material/dialog';
+import { ChangePasswordDialogComponent } from '../change-password-dialog/change-password-dialog.component';
 
 /**
  * Page frame for every role area (admin, reception, student, kitchen):
- * top bar (brand, area name, language, user, logout) + side menu + router outlet.
+ * top bar (brand, area name, language, user menu with "change password", logout) + side menu + router outlet.
  * On small screens the menu is hidden and opens with the menu button.
  *
  * Route data: { area: 'reception' } -> menu from ROLE_MENUS
@@ -25,6 +27,7 @@ export class RoleShellComponent {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private dialogHelper = inject(DialogHelperService);
+  private dialog = inject(MatDialog);
   auth = inject(AuthFacadeService);
 
   menu: AreaMenu = ROLE_MENUS[this.route.snapshot.data['area'] as AppArea];
@@ -36,6 +39,10 @@ export class RoleShellComponent {
       .pipe(map((state) => state.matches)),
     { initialValue: false }
   );
+
+  onChangePassword(): void {
+    this.dialog.open(ChangePasswordDialogComponent, { width: '460px', maxWidth: '95vw' });
+  }
 
   onLogout(): void {
     this.dialogHelper

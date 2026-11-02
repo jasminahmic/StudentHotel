@@ -68,7 +68,8 @@
     "MENU": "Meni",
     "LOGOUT": "Odjava",
     "LOGOUT_TITLE": "Odjava",
-    "LOGOUT_MESSAGE": "Da li ste sigurni da se želite odjaviti?"
+    "LOGOUT_MESSAGE": "Da li ste sigurni da se želite odjaviti?",
+    "ACCOUNT_MENU": "Račun"
   },
   "MENU": {
     "SECTIONS": {
@@ -90,12 +91,12 @@
     "PAYMENTS": "Uplate",
     "ABSENCES": "Odsustva",
     "MY_ABSENCES": "Moja odsustva",
-    "BLACKLIST": "Crna lista"
+    "BLACKLIST": "Crna lista",
+    "DASHBOARD": "Pregled"
   },
   "HOME": {
     "WELCOME": "Dobrodošli!",
     "LOGGED_IN_AS": "Prijavljeni ste kao",
-    "RECEPTION_TEXT": "Ovo je početna stranica recepcije. Ovdje će se pojaviti sobe, useljenja i plaćanja.",
     "STUDENT_TEXT": "Ovo je vaša studentska stranica. Ovdje će se pojaviti vaša soba, mjesečna zaduženja i plaćanja.",
     "KITCHEN_TEXT": "Ovo je početna stranica kuhinje. Ovdje će se pojaviti jelovnici i obroci."
   },
@@ -871,6 +872,93 @@
     "MESSAGES": {
       "STATUS_UPDATED": "Status narudžbe uspješno ažuriran",
       "CANNOT_CHANGE_STATUS": "Status ove narudžbe ne može se promijeniti"
+    }
+  },
+  "SETTINGS": {
+    "TITLE": "Postavke",
+    "SUBTITLE": "Mjesečna cijena i rok plaćanja za nova zaduženja, te vaša lozinka.",
+    "CHARGES_SECTION": "Mjesečna zaduženja",
+    "ACCOUNT_SECTION": "Vaš račun",
+    "ACCOUNT_TEXT": "Promijenite lozinku kojom se prijavljujete.",
+    "LAST_CHANGED": "Zadnja promjena: {{date}}",
+    "SUCCESS": "Postavke su sačuvane.",
+    "ERROR_LOAD": "Postavke nije moguće učitati.",
+    "ERROR_SAVE": "Postavke nisu sačuvane. Pokušajte ponovo.",
+    "FORM": {
+      "MONTHLY_PRICE": "Mjesečna cijena jednog kreveta",
+      "MONTHLY_PRICE_HINT": "Koristi se za svako novo mjesečno zaduženje",
+      "PRICE_DECIMALS": "Unesite cijenu sa najviše 2 decimale",
+      "DUE_DAY": "Dan dospijeća",
+      "DUE_DAY_HINT": "Dan u mjesecu do kojeg se zaduženje mora platiti ({{min}}-{{max}})",
+      "INFO": "Promjene važe samo za zaduženja generisana od sada. Postojeća zaduženja zadržavaju svoj iznos i rok."
+    },
+    "CONFIRM": {
+      "TITLE": "Sačuvati postavke?",
+      "MESSAGE": "Nova zaduženja će iznositi {{price}} KM, sa rokom {{dueDay}}. dana u mjesecu. Postojeća zaduženja se ne mijenjaju."
+    }
+  },
+  "DASHBOARD": {
+    "TITLE": "Pregled recepcije",
+    "ERROR_LOAD": "Pregled nije moguće učitati.",
+    "ROOM": "Soba",
+    "SHOW_ALL": "Prikaži sve",
+    "AND_MORE": "... i još {{count}}",
+    "ACTIONS": {
+      "MOVE_IN": "Useljenje",
+      "CHARGES": "Mjesečna zaduženja"
+    },
+    "ALERTS": {
+      "NO_SETTINGS": "Mjesečna cijena nije postavljena. Zamolite administratora da je postavi u postavkama.",
+      "NOT_GENERATED": "Stanari bez zaduženja za {{period}}: {{count}}.",
+      "GENERATE": "Generiši zaduženja",
+      "OVERDUE": "Zaduženja ovog mjeseca kojima je istekao rok: {{count}}.",
+      "SHOW": "Prikaži"
+    },
+    "TILES": {
+      "FREE_BEDS": "Slobodni kreveti",
+      "ROOMS_WITH_FREE_BED": "Sobe sa slobodnim krevetom: {{count}} od {{rooms}}",
+      "RESIDENTS": "Stanari",
+      "WAITING": "Studenti koji čekaju sobu: {{count}}",
+      "AWAY_NOW": "Odsutni danas",
+      "AWAY_SUB": "Studenti sa prijavljenim odsustvom",
+      "BLACKLIST": "Crna lista",
+      "BLACKLIST_SUB": "Aktivni unosi"
+    },
+    "OCCUPANCY": {
+      "TITLE": "Popunjenost",
+      "TEXT": "Zauzeto {{occupied}} od {{total}} kreveta"
+    },
+    "CHARGES": {
+      "TITLE": "Zaduženja za {{period}}",
+      "PAYMENTS": "Uplate",
+      "PAID": "plaćeno",
+      "PAID_SUM": "Plaćeno ({{count}})",
+      "UNPAID_SUM": "Neplaćeno ({{count}})",
+      "SETTINGS": "Trenutna cijena: {{price}} KM, rok {{dueDay}}. u mjesecu"
+    },
+    "AWAY": {
+      "TITLE": "Odsutni danas",
+      "BACK_ON": "vraća se {{date}}",
+      "EMPTY": "Danas niko nije odsutan."
+    },
+    "MOVE_OUTS": {
+      "TITLE": "Planirana iseljenja (narednih 30 dana)",
+      "EMPTY": "Nema planiranih iseljenja u narednih 30 dana."
+    }
+  },
+  "ACCOUNT": {
+    "CHANGE_PASSWORD": {
+      "TITLE": "Promjena lozinke",
+      "CURRENT": "Trenutna lozinka",
+      "NEW": "Nova lozinka",
+      "CONFIRM": "Ponovite novu lozinku",
+      "SHOW": "Prikaži ili sakrij lozinke",
+      "BUTTON": "Promijeni lozinku",
+      "INFO": "Ovdje ostajete prijavljeni. Na drugim uređajima na kojima ste prijavljeni bit ćete odjavljeni.",
+      "SUCCESS": "Vaša lozinka je promijenjena.",
+      "WRONG_CURRENT": "Trenutna lozinka nije tačna.",
+      "SAME_AS_CURRENT": "Nova lozinka mora biti drugačija od trenutne.",
+      "ERROR": "Lozinka nije promijenjena. Pokušajte ponovo."
     }
   },
   "COMMON": {

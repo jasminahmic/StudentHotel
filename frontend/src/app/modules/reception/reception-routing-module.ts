@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { RoleShellComponent } from '../shared/components/role-shell/role-shell.component';
-import { RoleHomeComponent } from '../shared/components/role-home/role-home.component';
+import { ReceptionDashboardComponent } from './reception-dashboard/reception-dashboard.component';
 import { ContractsComponent } from '../accommodation/contracts/contracts.component';
 import { MoveInComponent } from '../accommodation/contracts/move-in/move-in.component';
 import { RoomDetailsComponent } from '../accommodation/room-details/room-details.component';
@@ -18,10 +18,10 @@ const routes: Routes = [
     component: RoleShellComponent,
     data: { area: 'reception' },
     children: [
+      // DASHBOARD (start page: what needs attention today)
       {
         path: '',
-        component: RoleHomeComponent,
-        data: { icon: 'room_service', roleKey: 'ROLES.RECEPTIONIST', textKey: 'HOME.RECEPTION_TEXT' },
+        component: ReceptionDashboardComponent,
       },
       // CONTRACTS (same pages as in the admin area)
       {

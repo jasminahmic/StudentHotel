@@ -67,6 +67,27 @@ export interface ActivateAccountCommand {
   password: string;
 }
 
+/**
+ * Password rules: same as StudentHotelUserEntity.Constraints
+ * (used on activation and on "change password").
+ */
+export const PASSWORD_RULES = {
+  minLength: 8,
+  maxLength: 100,
+  pattern: /^(?=.*[A-Za-z])(?=.*\d).+$/, // at least one letter and one digit
+};
+
+/**
+ * Command for POST /Auth/change-password (any logged-in user)
+ * Corresponds to: ChangePasswordCommand.cs
+ */
+export interface ChangePasswordCommand {
+  currentPassword: string;
+  newPassword: string;
+  /** This browser's refresh token: it stays valid, other devices are logged out. */
+  refreshToken?: string | null;
+}
+
 // === QUERIES (READ) ===
 
 /**

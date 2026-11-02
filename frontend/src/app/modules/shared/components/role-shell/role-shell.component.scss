@@ -67,11 +67,19 @@ $nav-width: 248px;
   flex: 1;
 }
 
+// User menu button (e-mail + arrow); white text on the dark toolbar
 .user {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  color: $white !important;
   font-size: 14px;
+  font-weight: 400;
+
+  mat-icon {
+    margin-right: 6px;
+  }
+
+  .caret {
+    margin: 0 0 0 2px;
+  }
 }
 
 .logout-button {

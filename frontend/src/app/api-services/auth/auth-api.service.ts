@@ -9,6 +9,7 @@ import {
   RefreshTokenCommandDto,
   LogoutCommand,
   ActivateAccountCommand,
+  ChangePasswordCommand,
   GetActivationInfoQueryDto
 } from './auth-api.model';
 
@@ -58,5 +59,13 @@ export class AuthApiService {
    */
   activate(payload: ActivateAccountCommand): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/activate`, payload);
+  }
+
+  /**
+   * POST /Auth/change-password
+   * The logged-in user changes their password; 409 'auth.wrong_password' = current password is wrong.
+   */
+  changePassword(payload: ChangePasswordCommand): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/change-password`, payload);
   }
 }
