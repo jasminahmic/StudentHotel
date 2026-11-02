@@ -15,6 +15,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 
     public DbSet<RoomEntity> Rooms => Set<RoomEntity>();
     public DbSet<ContractEntity> Contracts => Set<ContractEntity>();
+    public DbSet<AbsenceNoticeEntity> AbsenceNotices => Set<AbsenceNoticeEntity>();
 
     public DbSet<MonthlyChargeEntity> MonthlyCharges => Set<MonthlyChargeEntity>();
     public DbSet<AppSettingsEntity> AppSettings => Set<AppSettingsEntity>();

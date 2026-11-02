@@ -10,10 +10,11 @@ import { MonthlyChargesComponent } from '../monthly-charges/monthly-charges.comp
 import { GenerateChargesDialogComponent } from '../monthly-charges/generate-charges-dialog/generate-charges-dialog.component';
 import { MarkPaidDialogComponent } from '../monthly-charges/mark-paid-dialog/mark-paid-dialog.component';
 import { PaymentsComponent } from '../payments/payments.component';
+import { AbsencesComponent } from '../absences/absences.component';
 
 /**
  * Accommodation pages used by two areas: admin and reception (rooms list,
- * room details, contracts list, move-in, move-out dialog, monthly charges, payments). A component can be declared in only one
+ * room details, contracts list, move-in, move-out dialog, monthly charges, payments, absences). A component can be declared in only one
  * module, so both area modules import this one and add the routes to their own routing.
  */
 @NgModule({
@@ -27,6 +28,7 @@ import { PaymentsComponent } from '../payments/payments.component';
     GenerateChargesDialogComponent,
     MarkPaidDialogComponent,
     PaymentsComponent,
+    AbsencesComponent,
   ],
   imports: [
     SharedModule,
@@ -38,6 +40,7 @@ import { PaymentsComponent } from '../payments/payments.component';
     RoomsComponent,
     MonthlyChargesComponent,
     PaymentsComponent,
+    AbsencesComponent,
   ]
 })
 export class ContractsModule { }

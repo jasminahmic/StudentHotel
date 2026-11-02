@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { RoleShellComponent } from '../shared/components/role-shell/role-shell.component';
 import { RoleHomeComponent } from '../shared/components/role-home/role-home.component';
 import { MyChargesComponent } from './my-charges/my-charges.component';
+import { MyAbsencesComponent } from './my-absences/my-absences.component';
 
 const routes: Routes = [
   {
@@ -18,6 +19,10 @@ const routes: Routes = [
       {
         path: 'charges',
         component: MyChargesComponent,
+      },
+      {
+        path: 'absences',
+        component: MyAbsencesComponent,
       },
     ],
   },

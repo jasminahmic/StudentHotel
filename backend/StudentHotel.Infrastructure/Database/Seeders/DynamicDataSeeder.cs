@@ -30,6 +30,37 @@ public static class DynamicDataSeeder
         await SeedSettingsAsync(context);
         await SeedMonthlyChargesAsync(context);
         await SeedPaymentsAsync(context);
+        await SeedAbsenceNoticesAsync(context);
+    }
+
+    /// <summary>
+    /// The demo student is away right now, so reception's "who is away" list has data.
+    /// </summary>
+    private static async Task SeedAbsenceNoticesAsync(DatabaseContext context)
+    {
+        if (await context.AbsenceNotices.IgnoreQueryFilters().AnyAsync())
+            return;
+
+        var contract = await context.Contracts
+            .FirstOrDefaultAsync(x => x.Student.Email == "student@studenthotel.local" && x.Status == ContractStatus.Active);
+
+        if (contract is null)
+            return;
+
+        var today = DateOnly.FromDateTime(DateTime.Today);
+
+        context.AbsenceNotices.Add(new AbsenceNoticeEntity
+        {
+            ContractId = contract.Id,
+            LeaveDate = today.AddDays(-1),
+            ReturnDate = today.AddDays(3),
+            Note = "Going home to my family.",
+            CreatedAtUtc = DateTime.UtcNow
+        });
+
+        await context.SaveChangesAsync();
+
+        Console.WriteLine("✅ Dynamic seed: demo absence notice added.");
     }
 
     /// <summary>
