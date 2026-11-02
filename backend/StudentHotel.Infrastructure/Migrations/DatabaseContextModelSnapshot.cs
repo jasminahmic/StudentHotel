@@ -22,6 +22,45 @@ namespace StudentHotel.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.AbsenceNoticeEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ContractId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateOnly>("LeaveDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<DateOnly>("ReturnDate")
+                        .HasColumnType("date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContractId");
+
+                    b.HasIndex("LeaveDate", "ReturnDate");
+
+                    b.ToTable("AbsenceNotices", (string)null);
+                });
+
             modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.ContractEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -615,6 +654,17 @@ namespace StudentHotel.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("AppSettings", (string)null);
+                });
+
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.AbsenceNoticeEntity", b =>
+                {
+                    b.HasOne("StudentHotel.Domain.Entities.Accommodation.ContractEntity", "Contract")
+                        .WithMany()
+                        .HasForeignKey("ContractId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Contract");
                 });
 
             modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.ContractEntity", b =>

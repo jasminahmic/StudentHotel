@@ -8,6 +8,7 @@ import { RoomDetailsComponent } from '../accommodation/room-details/room-details
 import { RoomsComponent } from '../accommodation/rooms/rooms.component';
 import { MonthlyChargesComponent } from '../accommodation/monthly-charges/monthly-charges.component';
 import { PaymentsComponent } from '../accommodation/payments/payments.component';
+import { AbsencesComponent } from '../accommodation/absences/absences.component';
 
 const routes: Routes = [
   {
@@ -48,6 +49,11 @@ const routes: Routes = [
       {
         path: 'payments',
         component: PaymentsComponent,
+      },
+      // ABSENCES (read-only: who is away)
+      {
+        path: 'absences',
+        component: AbsencesComponent,
       },
     ],
   },

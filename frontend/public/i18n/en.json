@@ -87,7 +87,9 @@
     "CONTRACTS": "Contracts",
     "CHARGES": "Monthly charges",
     "MY_CHARGES": "My charges",
-    "PAYMENTS": "Payments"
+    "PAYMENTS": "Payments",
+    "ABSENCES": "Absences",
+    "MY_ABSENCES": "My absences"
   },
   "HOME": {
     "WELCOME": "Welcome!",
@@ -473,6 +475,58 @@
       "ALREADY_PAID": "This charge is already paid.",
       "STRIPE_ERROR": "The payment service is not available right now. Please try again later.",
       "AMOUNT_MISMATCH": "The paid amount does not match the charge. Please contact the reception."
+    }
+  },
+  "ABSENCES": {
+    "TITLE": "Absences",
+    "SUBTITLE": "Which students are away and when they return",
+    "ERROR_LOAD": "Absences could not be loaded.",
+    "NO_ONE_AWAY": "No one is away today.",
+    "NO_DATA_FILTER": "No absences match the filters.",
+    "STATUS": {
+      "UPCOMING": "Upcoming",
+      "AWAY": "Away",
+      "FINISHED": "Finished"
+    },
+    "TABLE": {
+      "STUDENT": "Student",
+      "ROOM": "Room",
+      "LEAVE_DATE": "Leaving",
+      "RETURN_DATE": "Returning",
+      "STATUS": "Status",
+      "NOTE": "Note"
+    },
+    "MY": {
+      "TITLE": "My absences",
+      "SUBTITLE": "Tell the reception when you leave and when you return",
+      "NO_DATA": "You have not reported any absences yet.",
+      "IM_BACK": "I'm back"
+    },
+    "FORM": {
+      "LEAVE_DATE": "Leaving on",
+      "RETURN_DATE": "Returning on",
+      "NOTE": "Note for the reception (optional)",
+      "NOTE_PLACEHOLDER": "e.g. going home for the weekend",
+      "SUBMIT": "Report absence",
+      "SUCCESS": "Your absence has been reported.",
+      "ERROR_SAVE": "The absence could not be saved.",
+      "LEAVE_RANGE": "Choose today or a date up to 180 days ahead",
+      "RETURN_RANGE": "Choose a date after you leave, up to 90 days later"
+    },
+    "DIALOGS": {
+      "BACK_TITLE": "Back at the hotel?",
+      "BACK_MESSAGE": "Your absence will end today.",
+      "BACK_SUCCESS": "Welcome back!",
+      "CANCEL_TITLE": "Cancel the absence?",
+      "CANCEL_MESSAGE": "The absence notice will be removed.",
+      "CANCEL_SUCCESS": "The absence has been cancelled.",
+      "ERROR": "The absence could not be changed."
+    },
+    "ERRORS": {
+      "NO_CONTRACT": "You can report an absence only while you have a room at the hotel.",
+      "BEFORE_MOVE_IN": "The absence cannot start before your move-in date.",
+      "OVERLAP": "You already have an absence for these dates.",
+      "ALREADY_FINISHED": "This absence is already finished."
     }
   },
   "USERS": {
