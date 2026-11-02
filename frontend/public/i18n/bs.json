@@ -89,7 +89,8 @@
     "MY_CHARGES": "Moja zaduženja",
     "PAYMENTS": "Uplate",
     "ABSENCES": "Odsustva",
-    "MY_ABSENCES": "Moja odsustva"
+    "MY_ABSENCES": "Moja odsustva",
+    "BLACKLIST": "Crna lista"
   },
   "HOME": {
     "WELCOME": "Dobrodošli!",
@@ -337,7 +338,8 @@
       "NOT_STUDENT": "Useliti se može samo korisnik sa ulogom studenta.",
       "STUDENT_DISABLED": "Račun ovog studenta je blokiran.",
       "ALREADY_ENDED": "Ovaj student je već iseljen.",
-      "END_BEFORE_START": "Datum iseljenja ne može biti prije datuma useljenja."
+      "END_BEFORE_START": "Datum iseljenja ne može biti prije datuma useljenja.",
+      "STUDENT_BLACKLISTED": "Ovaj student je na crnoj listi i ne može se useliti."
     },
     "MOVE_OUT": "Iseljenje",
     "MOVED_OUT_ON": "Iseljenje: {{date}}",
@@ -527,6 +529,98 @@
       "BEFORE_MOVE_IN": "Odsustvo ne može početi prije datuma useljenja.",
       "OVERLAP": "Već imate odsustvo za ove datume.",
       "ALREADY_FINISHED": "Ovo odsustvo je već završeno."
+    }
+  },
+  "BLACKLIST": {
+    "TITLE": "Crna lista",
+    "SUBTITLE": "Studenti koji se ne mogu ponovo useliti i razlog",
+    "NEW_ENTRY": "Dodaj na crnu listu",
+    "NO_DATA": "Niko nije na crnoj listi",
+    "NO_DATA_FILTER": "Nijedan unos ne odgovara filterima",
+    "ERROR_LOAD": "Crnu listu nije moguće učitati.",
+    "ERROR_NOT_FOUND": "Unos nije pronađen.",
+    "LIFT": "Skini",
+    "LIFTED_ON": "Skinut {{date}}",
+    "LIVES_IN": "Stanuje u {{room}}",
+    "LIVES_HERE_TOOLTIP": "Student sada stanuje ovdje. Crna lista blokira sljedeće useljenje; iseljenje je poseban korak.",
+    "CATEGORY": {
+      "UNPAID_DEBT": "Neplaćeni dug",
+      "DAMAGE": "Šteta",
+      "HOUSE_RULES": "Kućni red",
+      "OTHER": "Ostalo"
+    },
+    "STATUS": {
+      "ACTIVE": "Aktivan",
+      "LIFTED": "Skinut"
+    },
+    "FILTERS": {
+      "SEARCH": "Student",
+      "SEARCH_PLACEHOLDER": "Ime ili e-mail",
+      "CATEGORY": "Kategorija",
+      "STATUS": "Status",
+      "ADDED_FROM": "Dodan od",
+      "ADDED_TO": "Dodan do",
+      "CLEAR": "Očisti filtere"
+    },
+    "TABLE": {
+      "STUDENT": "Student",
+      "CATEGORY": "Kategorija",
+      "REASON": "Razlog",
+      "ADDED": "Dodan",
+      "STATUS": "Status",
+      "ACTIONS": "Akcije"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Uredi unos",
+      "LIFT_TOOLTIP": "Skini: student se može ponovo useliti",
+      "DELETE_TOOLTIP": "Obriši unos dodan greškom"
+    },
+    "ADD": {
+      "TITLE": "Dodaj na crnu listu"
+    },
+    "EDIT": {
+      "TITLE": "Uređivanje unosa na crnoj listi"
+    },
+    "FORM": {
+      "SUBTITLE": "Student na crnoj listi se ne može useliti.",
+      "STUDENT": "Student",
+      "STUDENT_PLACEHOLDER": "Upišite ime ili e-mail",
+      "STUDENT_HINT": "Prikazani su samo studenti koji nisu na crnoj listi.",
+      "STUDENT_NOT_SELECTED": "Odaberite studenta sa liste",
+      "NO_STUDENTS": "Nema pronađenih studenata",
+      "ADDED_ON": "dodan {{date}}",
+      "CATEGORY": "Kategorija",
+      "REASON": "Razlog",
+      "REASON_PLACEHOLDER": "Šta se desilo, npr. iselio se sa dva neplaćena mjesečna zaduženja",
+      "INFO": "Student koji sada stanuje ovdje se ne iseljava automatski. Nakon spremanja ga možete iseliti."
+    },
+    "LIFT_FORM": {
+      "TITLE": "Skidanje sa crne liste",
+      "NOTE": "Napomena",
+      "NOTE_PLACEHOLDER": "Zašto, npr. dug je u potpunosti plaćen",
+      "INFO": "Student se može ponovo useliti. Unos ostaje u historiji.",
+      "SUCCESS": "{{name}} više nije na crnoj listi.",
+      "ERROR_SAVE": "Unos nije moguće skinuti."
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Obrisati unos na crnoj listi za \"{{name}}\"? Koristite ovo samo za unos dodan greškom; da se student može ponovo useliti, skinite unos.",
+      "SUCCESS_CREATE": "Student je dodan na crnu listu.",
+      "SUCCESS_UPDATE": "Unos je ažuriran.",
+      "SUCCESS_DELETE": "Unos je obrisan.",
+      "ERROR_CREATE": "Studenta nije moguće dodati na crnu listu.",
+      "ERROR_UPDATE": "Unos nije moguće ažurirati.",
+      "ERROR_DELETE": "Unos nije moguće obrisati."
+    },
+    "ERRORS": {
+      "NOT_STUDENT": "Na crnu listu se može dodati samo korisnik sa ulogom studenta.",
+      "ALREADY_LISTED": "Ovaj student je već na crnoj listi. Odaberite drugog studenta.",
+      "ALREADY_LIFTED": "Ovaj unos je već skinut."
+    },
+    "MOVE_OUT_PROMPT": {
+      "TITLE": "Iseliti sada?",
+      "MESSAGE": "{{name}} stanuje u sobi {{room}}. Želite li ga sada iseliti? Datum iseljenja birate u sljedećem koraku.",
+      "MOVE_OUT": "Iseli",
+      "NOT_NOW": "Ne sada"
     }
   },
   "USERS": {

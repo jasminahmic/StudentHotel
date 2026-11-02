@@ -1,0 +1,62 @@
+<div class="dialog-header">
+  <span class="header-icon"><mat-icon>lock_open</mat-icon></span>
+  <h2 mat-dialog-title>{{ 'BLACKLIST.LIFT_FORM.TITLE' | translate }}</h2>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="onConfirm()">
+  <div mat-dialog-content class="dialog-content">
+    <!-- Whose entry is lifted -->
+    <div class="entry-info">
+      <div class="info-row">
+        <mat-icon>person</mat-icon>
+        <div>
+          <div class="info-main">{{ data.studentName }}</div>
+          <div class="info-sub">{{ data.studentEmail }}</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <mat-icon>report</mat-icon>
+        <div>
+          <div class="info-main">{{ categoryKeys[data.category] | translate }}</div>
+          <div class="info-sub">{{ data.reason }}</div>
+        </div>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-banner">
+        <mat-icon>error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+    }
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'BLACKLIST.LIFT_FORM.NOTE' | translate }}</mat-label>
+      <textarea
+        matInput
+        formControlName="note"
+        rows="3"
+        [placeholder]="'BLACKLIST.LIFT_FORM.NOTE_PLACEHOLDER' | translate"
+      ></textarea>
+      <mat-hint align="end">{{ form.get('note')?.value?.length || 0 }} / {{ noteMaxLength }}</mat-hint>
+      @if (form.get('note')?.hasError('maxlength')) {
+        <mat-error>{{ 'VALIDATION.MAX_LENGTH' | translate : { max: noteMaxLength } }}</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="info-banner">
+      <mat-icon>info</mat-icon>
+      <span>{{ 'BLACKLIST.LIFT_FORM.INFO' | translate }}</span>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button type="button" mat-button (click)="onCancel()" [disabled]="isLoading">
+      {{ 'COMMON.CANCEL' | translate }}
+    </button>
+    <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid || form.disabled || isLoading">
+      <mat-icon>lock_open</mat-icon>
+      {{ 'BLACKLIST.LIFT' | translate }}
+    </button>
+  </div>
+</form>

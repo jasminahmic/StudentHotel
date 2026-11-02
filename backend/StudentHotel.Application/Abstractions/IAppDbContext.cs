@@ -16,6 +16,7 @@ public interface IAppDbContext
     DbSet<RoomEntity> Rooms { get; }
     DbSet<ContractEntity> Contracts { get; }
     DbSet<AbsenceNoticeEntity> AbsenceNotices { get; }
+    DbSet<BlacklistEntryEntity> BlacklistEntries { get; }
 
     DbSet<MonthlyChargeEntity> MonthlyCharges { get; }
     DbSet<AppSettingsEntity> AppSettings { get; }
