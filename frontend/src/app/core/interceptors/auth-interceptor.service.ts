@@ -22,7 +22,7 @@ const refreshTokenSubject = new BehaviorSubject<string | null>(null);
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const auth = inject(AuthFacadeService);
 
-    // 1) Skip auth endpoints (login/refresh/logout)
+    // 1) Skip anonymous auth endpoints (login/refresh/logout/activation)
     if (isAuthEndpoint(req.url)) {
         return next(req);
     }
@@ -51,10 +51,16 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 };
 
 /**
- * Check if URL is an auth endpoint that should not be intercepted.
+ * Anonymous auth endpoints: no token is sent and a 401 does not start a refresh
+ * (a failed refresh must not try to refresh again).
+ * Other auth endpoints, such as change-password, need the logged-in user, so they get the token.
  */
+const ANONYMOUS_AUTH_ENDPOINTS = ['/login', '/refresh', '/logout', '/activation-info', '/activate'];
+
 function isAuthEndpoint(url: string): boolean {
-    return url.includes('/Auth/');
+    const path = url.split('?')[0].toLowerCase();
+    return path.includes('/auth/')
+        && ANONYMOUS_AUTH_ENDPOINTS.some((endpoint) => path.endsWith(endpoint));
 }
 
 /**

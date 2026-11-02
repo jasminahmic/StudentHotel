@@ -12,6 +12,7 @@ import { FitTableSkeletonComponent } from './components/fit-table-skeleton/fit-t
 import { LanguageSwitcherComponent } from './components/language-switcher/language-switcher.component';
 import { RoleShellComponent } from './components/role-shell/role-shell.component';
 import { RoleHomeComponent } from './components/role-home/role-home.component';
+import { ChangePasswordDialogComponent } from './components/change-password-dialog/change-password-dialog.component';
 
 
 
@@ -23,7 +24,8 @@ import { RoleHomeComponent } from './components/role-home/role-home.component';
     FitTableSkeletonComponent,
     LanguageSwitcherComponent,
     RoleShellComponent,
-    RoleHomeComponent
+    RoleHomeComponent,
+    ChangePasswordDialogComponent
   ],
   imports: [
     CommonModule,

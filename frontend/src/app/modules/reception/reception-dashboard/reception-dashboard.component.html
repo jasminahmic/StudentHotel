@@ -1,0 +1,180 @@
+<div class="container">
+  <!-- Header + quick actions -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>room_service</mat-icon></span>
+    <div class="header-text">
+      <h1>{{ 'DASHBOARD.TITLE' | translate }}</h1>
+      <p class="subtitle">
+        {{ auth.currentUser()?.email }}
+        @if (data) {
+          · {{ data.today | date : 'dd.MM.yyyy' }}
+        }
+      </p>
+    </div>
+    <div class="actions">
+      <a mat-flat-button color="primary" routerLink="contracts/move-in">
+        <mat-icon>login</mat-icon>
+        {{ 'DASHBOARD.ACTIONS.MOVE_IN' | translate }}
+      </a>
+      <a mat-stroked-button routerLink="charges">
+        <mat-icon>receipt_long</mat-icon>
+        {{ 'DASHBOARD.ACTIONS.CHARGES' | translate }}
+      </a>
+      <button mat-icon-button type="button" (click)="load()" [disabled]="isLoading" [attr.aria-label]="'COMMON.REFRESH' | translate">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading && !data) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  @if (errorMessage) {
+    <div class="banner error">
+      <mat-icon>error</mat-icon>
+      <span>{{ errorMessage }}</span>
+      <button mat-stroked-button type="button" (click)="load()">{{ 'COMMON.RETRY' | translate }}</button>
+    </div>
+  }
+
+  @if (data) {
+    <!-- What needs attention -->
+    @if (data.monthlyPrice == null) {
+      <div class="banner warning">
+        <mat-icon>warning</mat-icon>
+        <span>{{ 'DASHBOARD.ALERTS.NO_SETTINGS' | translate }}</span>
+      </div>
+    }
+    @if (data.charges.residentsWithoutCharge > 0) {
+      <div class="banner warning">
+        <mat-icon>receipt_long</mat-icon>
+        <span>{{ 'DASHBOARD.ALERTS.NOT_GENERATED' | translate : { count: data.charges.residentsWithoutCharge, period: period } }}</span>
+        <a mat-stroked-button routerLink="charges">{{ 'DASHBOARD.ALERTS.GENERATE' | translate }}</a>
+      </div>
+    }
+    @if (data.charges.overdueCount > 0) {
+      <div class="banner error">
+        <mat-icon>schedule</mat-icon>
+        <span>{{ 'DASHBOARD.ALERTS.OVERDUE' | translate : { count: data.charges.overdueCount } }}</span>
+        <a mat-stroked-button routerLink="charges" [queryParams]="{ status: 'overdue' }">{{ 'DASHBOARD.ALERTS.SHOW' | translate }}</a>
+      </div>
+    }
+
+    <!-- Numbers (each tile opens its page) -->
+    <div class="tiles">
+      <a class="tile" routerLink="rooms">
+        <mat-icon>bed</mat-icon>
+        <div>
+          <div class="tile-label">{{ 'DASHBOARD.TILES.FREE_BEDS' | translate }}</div>
+          <div class="tile-value">{{ data.freeBeds }} <small>/ {{ data.totalBeds }}</small></div>
+          <div class="tile-sub">{{ 'DASHBOARD.TILES.ROOMS_WITH_FREE_BED' | translate : { count: data.roomsWithFreeBed, rooms: data.activeRooms } }}</div>
+        </div>
+      </a>
+
+      <a class="tile" routerLink="contracts">
+        <mat-icon>groups</mat-icon>
+        <div>
+          <div class="tile-label">{{ 'DASHBOARD.TILES.RESIDENTS' | translate }}</div>
+          <div class="tile-value">{{ data.residents }}</div>
+          <div class="tile-sub">{{ 'DASHBOARD.TILES.WAITING' | translate : { count: data.studentsWithoutRoom } }}</div>
+        </div>
+      </a>
+
+      <a class="tile" routerLink="absences">
+        <mat-icon>luggage</mat-icon>
+        <div>
+          <div class="tile-label">{{ 'DASHBOARD.TILES.AWAY_NOW' | translate }}</div>
+          <div class="tile-value">{{ data.awayNowCount }}</div>
+          <div class="tile-sub">{{ 'DASHBOARD.TILES.AWAY_SUB' | translate }}</div>
+        </div>
+      </a>
+
+      <a class="tile" routerLink="blacklist" [class.alert]="data.activeBlacklistEntries > 0">
+        <mat-icon>block</mat-icon>
+        <div>
+          <div class="tile-label">{{ 'DASHBOARD.TILES.BLACKLIST' | translate }}</div>
+          <div class="tile-value">{{ data.activeBlacklistEntries }}</div>
+          <div class="tile-sub">{{ 'DASHBOARD.TILES.BLACKLIST_SUB' | translate }}</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="grid">
+      <!-- Occupancy -->
+      <div class="card">
+        <h2><mat-icon>meeting_room</mat-icon> {{ 'DASHBOARD.OCCUPANCY.TITLE' | translate }}</h2>
+        <div class="big">{{ occupancyPercent }}%</div>
+        <mat-progress-bar mode="determinate" [value]="occupancyPercent"></mat-progress-bar>
+        <p class="muted">
+          {{ 'DASHBOARD.OCCUPANCY.TEXT' | translate : { occupied: data.occupiedBeds, total: data.totalBeds } }}
+        </p>
+      </div>
+
+      <!-- This month's charges -->
+      <div class="card">
+        <h2>
+          <mat-icon>payments</mat-icon> {{ 'DASHBOARD.CHARGES.TITLE' | translate : { period: period } }}
+          <a mat-button routerLink="payments" class="more">{{ 'DASHBOARD.CHARGES.PAYMENTS' | translate }}</a>
+        </h2>
+        <div class="big">{{ paidPercent }}% <small>{{ 'DASHBOARD.CHARGES.PAID' | translate }}</small></div>
+        <mat-progress-bar mode="determinate" [value]="paidPercent"></mat-progress-bar>
+        <div class="money">
+          <span class="paid">
+            {{ 'DASHBOARD.CHARGES.PAID_SUM' | translate : { count: data.charges.paidCount } }}:
+            <strong>{{ data.charges.paidTotal | number : '1.2-2' }} {{ 'CHARGES.CURRENCY' | translate }}</strong>
+          </span>
+          <a class="unpaid" routerLink="charges" [queryParams]="{ status: 'unpaid' }">
+            {{ 'DASHBOARD.CHARGES.UNPAID_SUM' | translate : { count: data.charges.unpaidCount } }}:
+            <strong>{{ data.charges.unpaidTotal | number : '1.2-2' }} {{ 'CHARGES.CURRENCY' | translate }}</strong>
+          </a>
+        </div>
+        @if (data.monthlyPrice != null) {
+          <p class="muted">
+            {{ 'DASHBOARD.CHARGES.SETTINGS' | translate : { price: (data.monthlyPrice | number : '1.2-2'), dueDay: data.dueDay } }}
+          </p>
+        }
+      </div>
+
+      <!-- Away now -->
+      <div class="card">
+        <h2>
+          <mat-icon>luggage</mat-icon> {{ 'DASHBOARD.AWAY.TITLE' | translate }}
+          <a mat-button routerLink="absences" class="more">{{ 'DASHBOARD.SHOW_ALL' | translate }}</a>
+        </h2>
+        @for (a of data.awayNow; track $index) {
+          <div class="list-row">
+            <span class="name">{{ a.studentName }}</span>
+            <a class="room" [routerLink]="['rooms', a.roomId]">{{ 'DASHBOARD.ROOM' | translate }} {{ a.roomNumber }}</a>
+            <span class="date">{{ 'DASHBOARD.AWAY.BACK_ON' | translate : { date: (a.returnDate | date : 'dd.MM.') } }}</span>
+          </div>
+        } @empty {
+          <p class="muted">{{ 'DASHBOARD.AWAY.EMPTY' | translate }}</p>
+        }
+        @if (data.awayNowCount > data.awayNow.length) {
+          <p class="muted">{{ 'DASHBOARD.AND_MORE' | translate : { count: data.awayNowCount - data.awayNow.length } }}</p>
+        }
+      </div>
+
+      <!-- Planned move-outs -->
+      <div class="card">
+        <h2>
+          <mat-icon>logout</mat-icon> {{ 'DASHBOARD.MOVE_OUTS.TITLE' | translate }}
+          <a mat-button routerLink="contracts" class="more">{{ 'DASHBOARD.SHOW_ALL' | translate }}</a>
+        </h2>
+        @for (m of data.upcomingMoveOuts; track m.contractId) {
+          <div class="list-row">
+            <span class="name">{{ m.studentName }}</span>
+            <a class="room" [routerLink]="['rooms', m.roomId]">{{ 'DASHBOARD.ROOM' | translate }} {{ m.roomNumber }}</a>
+            <span class="date" [class.late]="isPastDate(m.plannedEndDate)">{{ m.plannedEndDate | date : 'dd.MM.yyyy' }}</span>
+          </div>
+        } @empty {
+          <p class="muted">{{ 'DASHBOARD.MOVE_OUTS.EMPTY' | translate }}</p>
+        }
+        @if (data.upcomingMoveOutsCount > data.upcomingMoveOuts.length) {
+          <p class="muted">{{ 'DASHBOARD.AND_MORE' | translate : { count: data.upcomingMoveOutsCount - data.upcomingMoveOuts.length } }}</p>
+        }
+      </div>
+    </div>
+  }
+</div>
