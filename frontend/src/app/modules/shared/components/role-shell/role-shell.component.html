@@ -22,10 +22,24 @@
 
     <app-language-switcher></app-language-switcher>
 
-    <span class="user">
+    <!-- User menu: account actions for every role -->
+    <button
+      mat-button
+      type="button"
+      class="user"
+      [matMenuTriggerFor]="userMenu"
+      [attr.aria-label]="'SHELL.ACCOUNT_MENU' | translate"
+    >
       <mat-icon>account_circle</mat-icon>
       <span class="email">{{ auth.currentUser()?.email }}</span>
-    </span>
+      <mat-icon class="caret">arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #userMenu="matMenu" xPosition="before">
+      <button mat-menu-item type="button" (click)="onChangePassword()">
+        <mat-icon>lock_reset</mat-icon>
+        <span>{{ 'ACCOUNT.CHANGE_PASSWORD.TITLE' | translate }}</span>
+      </button>
+    </mat-menu>
 
     <button mat-stroked-button type="button" class="logout-button" (click)="onLogout()">
       <mat-icon>logout</mat-icon>

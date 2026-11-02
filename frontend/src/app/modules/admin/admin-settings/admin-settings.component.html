@@ -1,1 +1,81 @@
-<p>admin-settings works!</p>
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>settings</mat-icon></span>
+    <div>
+      <h1>{{ 'SETTINGS.TITLE' | translate }}</h1>
+      <p class="subtitle">{{ 'SETTINGS.SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Hotel settings: price and due day of the monthly charge -->
+  <div class="form-card">
+    <h2><mat-icon>receipt_long</mat-icon> {{ 'SETTINGS.CHARGES_SECTION' | translate }}</h2>
+
+    @if (isLoading && !model) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      @if (errorMessage) {
+        <div class="error-banner">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'SETTINGS.FORM.MONTHLY_PRICE' | translate }}</mat-label>
+          <input matInput formControlName="monthlyPrice" inputmode="decimal" />
+          <span matTextSuffix>{{ 'CHARGES.CURRENCY' | translate }}</span>
+          <mat-hint>{{ 'SETTINGS.FORM.MONTHLY_PRICE_HINT' | translate }}</mat-hint>
+          @if (getError('monthlyPrice'); as e) {
+            <mat-error>{{ e.key | translate : e.params }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'SETTINGS.FORM.DUE_DAY' | translate }}</mat-label>
+          <input matInput formControlName="dueDay" inputmode="numeric" />
+          <mat-hint>{{ 'SETTINGS.FORM.DUE_DAY_HINT' | translate : { min: limits.dueDayMin, max: limits.dueDayMax } }}</mat-hint>
+          @if (getError('dueDay'); as e) {
+            <mat-error>{{ e.key | translate : e.params }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="info-banner">
+        <mat-icon>info</mat-icon>
+        <span>{{ 'SETTINGS.FORM.INFO' | translate }}</span>
+      </div>
+
+      @if (model?.modifiedAtUtc) {
+        <p class="last-changed">
+          {{ 'SETTINGS.LAST_CHANGED' | translate : { date: (model!.modifiedAtUtc | date : 'dd.MM.yyyy HH:mm') } }}
+        </p>
+      }
+
+      <div class="form-actions">
+        <button type="button" mat-stroked-button (click)="onReset()" [disabled]="isLoading || form.pristine">
+          <mat-icon>undo</mat-icon>
+          {{ 'COMMON.RESET' | translate }}
+        </button>
+        <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid || form.pristine || isLoading">
+          <mat-icon>save</mat-icon>
+          {{ 'COMMON.SAVE' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- The admin's own account -->
+  <div class="form-card account-card">
+    <h2><mat-icon>account_circle</mat-icon> {{ 'SETTINGS.ACCOUNT_SECTION' | translate }}</h2>
+    <p class="account-text">{{ 'SETTINGS.ACCOUNT_TEXT' | translate }}</p>
+    <button mat-stroked-button color="primary" type="button" (click)="onChangePassword()">
+      <mat-icon>lock_reset</mat-icon>
+      {{ 'ACCOUNT.CHANGE_PASSWORD.TITLE' | translate }}
+    </button>
+  </div>
+</div>

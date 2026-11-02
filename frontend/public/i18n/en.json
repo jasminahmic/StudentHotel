@@ -68,7 +68,8 @@
     "MENU": "Menu",
     "LOGOUT": "Log out",
     "LOGOUT_TITLE": "Log out",
-    "LOGOUT_MESSAGE": "Are you sure you want to log out?"
+    "LOGOUT_MESSAGE": "Are you sure you want to log out?",
+    "ACCOUNT_MENU": "Account"
   },
   "MENU": {
     "SECTIONS": {
@@ -90,12 +91,12 @@
     "PAYMENTS": "Payments",
     "ABSENCES": "Absences",
     "MY_ABSENCES": "My absences",
-    "BLACKLIST": "Blacklist"
+    "BLACKLIST": "Blacklist",
+    "DASHBOARD": "Dashboard"
   },
   "HOME": {
     "WELCOME": "Welcome!",
     "LOGGED_IN_AS": "You are logged in as",
-    "RECEPTION_TEXT": "This is the reception start page. Rooms, move-ins and payments will appear here.",
     "STUDENT_TEXT": "This is your student page. Your room, monthly charges and payments will appear here.",
     "KITCHEN_TEXT": "This is the kitchen start page. Menus and meals will appear here."
   },
@@ -871,6 +872,93 @@
     "MESSAGES": {
       "STATUS_UPDATED": "Order status updated successfully",
       "CANNOT_CHANGE_STATUS": "This order status cannot be changed"
+    }
+  },
+  "SETTINGS": {
+    "TITLE": "Settings",
+    "SUBTITLE": "Monthly price and due day for new charges, and your own password.",
+    "CHARGES_SECTION": "Monthly charges",
+    "ACCOUNT_SECTION": "Your account",
+    "ACCOUNT_TEXT": "Change the password you use to log in.",
+    "LAST_CHANGED": "Last changed: {{date}}",
+    "SUCCESS": "Settings saved.",
+    "ERROR_LOAD": "The settings could not be loaded.",
+    "ERROR_SAVE": "The settings could not be saved. Please try again.",
+    "FORM": {
+      "MONTHLY_PRICE": "Monthly price of one bed",
+      "MONTHLY_PRICE_HINT": "Used for every new monthly charge",
+      "PRICE_DECIMALS": "Enter a price with at most 2 decimals",
+      "DUE_DAY": "Due day",
+      "DUE_DAY_HINT": "Day of the month by which the charge must be paid ({{min}}-{{max}})",
+      "INFO": "Changes apply only to charges generated from now on. Charges that already exist keep their amount and due date."
+    },
+    "CONFIRM": {
+      "TITLE": "Save settings?",
+      "MESSAGE": "New charges will be {{price}} KM, due on day {{dueDay}} of the month. Existing charges do not change."
+    }
+  },
+  "DASHBOARD": {
+    "TITLE": "Reception dashboard",
+    "ERROR_LOAD": "The dashboard could not be loaded.",
+    "ROOM": "Room",
+    "SHOW_ALL": "Show all",
+    "AND_MORE": "... and {{count}} more",
+    "ACTIONS": {
+      "MOVE_IN": "Move in",
+      "CHARGES": "Monthly charges"
+    },
+    "ALERTS": {
+      "NO_SETTINGS": "The monthly price is not set. Ask the administrator to set it on the settings page.",
+      "NOT_GENERATED": "{{count}} resident(s) have no charge for {{period}} yet.",
+      "GENERATE": "Generate charges",
+      "OVERDUE": "{{count}} charge(s) of this month are overdue.",
+      "SHOW": "Show"
+    },
+    "TILES": {
+      "FREE_BEDS": "Free beds",
+      "ROOMS_WITH_FREE_BED": "{{count}} of {{rooms}} rooms have a free bed",
+      "RESIDENTS": "Residents",
+      "WAITING": "{{count}} student(s) waiting for a room",
+      "AWAY_NOW": "Away today",
+      "AWAY_SUB": "Students with an absence notice",
+      "BLACKLIST": "Blacklist",
+      "BLACKLIST_SUB": "Active entries"
+    },
+    "OCCUPANCY": {
+      "TITLE": "Occupancy",
+      "TEXT": "{{occupied}} of {{total}} beds are taken"
+    },
+    "CHARGES": {
+      "TITLE": "Charges for {{period}}",
+      "PAYMENTS": "Payments",
+      "PAID": "paid",
+      "PAID_SUM": "Paid ({{count}})",
+      "UNPAID_SUM": "Unpaid ({{count}})",
+      "SETTINGS": "Current price: {{price}} KM, due on day {{dueDay}}"
+    },
+    "AWAY": {
+      "TITLE": "Away today",
+      "BACK_ON": "back on {{date}}",
+      "EMPTY": "Nobody is away today."
+    },
+    "MOVE_OUTS": {
+      "TITLE": "Planned move-outs (next 30 days)",
+      "EMPTY": "No move-outs planned in the next 30 days."
+    }
+  },
+  "ACCOUNT": {
+    "CHANGE_PASSWORD": {
+      "TITLE": "Change password",
+      "CURRENT": "Current password",
+      "NEW": "New password",
+      "CONFIRM": "Repeat new password",
+      "SHOW": "Show or hide passwords",
+      "BUTTON": "Change password",
+      "INFO": "You stay logged in here. Other devices where you are logged in will be logged out.",
+      "SUCCESS": "Your password has been changed.",
+      "WRONG_CURRENT": "The current password is not correct.",
+      "SAME_AS_CURRENT": "The new password must be different from the current one.",
+      "ERROR": "The password could not be changed. Please try again."
     }
   },
   "COMMON": {

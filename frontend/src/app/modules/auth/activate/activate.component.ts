@@ -4,16 +4,7 @@ import { AbstractControl, FormBuilder, ValidationErrors, Validators } from '@ang
 import { ActivatedRoute } from '@angular/router';
 import { BaseComponent } from '../../../core/components/base-classes/base-component';
 import { AuthApiService } from '../../../api-services/auth/auth-api.service';
-import { GetActivationInfoQueryDto } from '../../../api-services/auth/auth-api.model';
-
-/**
- * Same rules as StudentHotelUserEntity.Constraints / ActivateAccountCommandValidator.
- */
-const PASSWORD_RULES = {
-  minLength: 8,
-  maxLength: 100,
-  pattern: /^(?=.*[A-Za-z])(?=.*\d).+$/, // at least one letter and one digit
-};
+import { GetActivationInfoQueryDto, PASSWORD_RULES } from '../../../api-services/auth/auth-api.model';
 
 /** Form-level validator: "repeat password" must equal "password". */
 function passwordsMatch(group: AbstractControl): ValidationErrors | null {
