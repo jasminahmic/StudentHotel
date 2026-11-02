@@ -87,7 +87,9 @@
     "CONTRACTS": "Ugovori",
     "CHARGES": "Mjesečna zaduženja",
     "MY_CHARGES": "Moja zaduženja",
-    "PAYMENTS": "Uplate"
+    "PAYMENTS": "Uplate",
+    "ABSENCES": "Odsustva",
+    "MY_ABSENCES": "Moja odsustva"
   },
   "HOME": {
     "WELCOME": "Dobrodošli!",
@@ -473,6 +475,58 @@
       "ALREADY_PAID": "Ovo zaduženje je već plaćeno.",
       "STRIPE_ERROR": "Servis za plaćanje trenutno nije dostupan. Pokušajte ponovo kasnije.",
       "AMOUNT_MISMATCH": "Uplaćeni iznos se ne slaže sa zaduženjem. Obratite se recepciji."
+    }
+  },
+  "ABSENCES": {
+    "TITLE": "Odsustva",
+    "SUBTITLE": "Koji studenti su odsutni i kada se vraćaju",
+    "ERROR_LOAD": "Odsustva nije moguće učitati.",
+    "NO_ONE_AWAY": "Danas niko nije odsutan.",
+    "NO_DATA_FILTER": "Nema odsustava koja odgovaraju filterima.",
+    "STATUS": {
+      "UPCOMING": "Predstojeće",
+      "AWAY": "Odsutan/na",
+      "FINISHED": "Završeno"
+    },
+    "TABLE": {
+      "STUDENT": "Student",
+      "ROOM": "Soba",
+      "LEAVE_DATE": "Odlazak",
+      "RETURN_DATE": "Povratak",
+      "STATUS": "Status",
+      "NOTE": "Napomena"
+    },
+    "MY": {
+      "TITLE": "Moja odsustva",
+      "SUBTITLE": "Javite recepciji kada odlazite i kada se vraćate",
+      "NO_DATA": "Još niste prijavili nijedno odsustvo.",
+      "IM_BACK": "Vratio/la sam se"
+    },
+    "FORM": {
+      "LEAVE_DATE": "Datum odlaska",
+      "RETURN_DATE": "Datum povratka",
+      "NOTE": "Napomena za recepciju (opcionalno)",
+      "NOTE_PLACEHOLDER": "npr. idem kući za vikend",
+      "SUBMIT": "Prijavi odsustvo",
+      "SUCCESS": "Vaše odsustvo je prijavljeno.",
+      "ERROR_SAVE": "Odsustvo nije moguće sačuvati.",
+      "LEAVE_RANGE": "Odaberite danas ili datum do 180 dana unaprijed",
+      "RETURN_RANGE": "Odaberite datum nakon odlaska, najviše 90 dana kasnije"
+    },
+    "DIALOGS": {
+      "BACK_TITLE": "Vratili ste se u hotel?",
+      "BACK_MESSAGE": "Vaše odsustvo će se završiti danas.",
+      "BACK_SUCCESS": "Dobro došli nazad!",
+      "CANCEL_TITLE": "Otkazati odsustvo?",
+      "CANCEL_MESSAGE": "Prijava odsustva će biti uklonjena.",
+      "CANCEL_SUCCESS": "Odsustvo je otkazano.",
+      "ERROR": "Odsustvo nije moguće izmijeniti."
+    },
+    "ERRORS": {
+      "NO_CONTRACT": "Odsustvo možete prijaviti samo dok imate sobu u hotelu.",
+      "BEFORE_MOVE_IN": "Odsustvo ne može početi prije datuma useljenja.",
+      "OVERLAP": "Već imate odsustvo za ove datume.",
+      "ALREADY_FINISHED": "Ovo odsustvo je već završeno."
     }
   },
   "USERS": {

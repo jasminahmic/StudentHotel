@@ -1,0 +1,128 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>luggage</mat-icon></span>
+    <div>
+      <h1>{{ 'ABSENCES.MY.TITLE' | translate }}</h1>
+      <p class="subtitle">{{ 'ABSENCES.MY.SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Report an absence -->
+  <form class="form-card" [formGroup]="form" #formDirective="ngForm" (ngSubmit)="onSubmit(formDirective)">
+    <mat-form-field appearance="outline" class="date-field">
+      <mat-label>{{ 'ABSENCES.FORM.LEAVE_DATE' | translate }}</mat-label>
+      <input matInput [matDatepicker]="leavePicker" formControlName="leaveDate" [min]="today" [max]="leaveMax" />
+      <mat-datepicker-toggle matSuffix [for]="leavePicker"></mat-datepicker-toggle>
+      <mat-datepicker #leavePicker></mat-datepicker>
+      <mat-error>{{ (dateErrorKey('leaveDate') ?? '') | translate }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="date-field">
+      <mat-label>{{ 'ABSENCES.FORM.RETURN_DATE' | translate }}</mat-label>
+      <input matInput [matDatepicker]="returnPicker" formControlName="returnDate" [min]="returnMin" [max]="returnMax" />
+      <mat-datepicker-toggle matSuffix [for]="returnPicker"></mat-datepicker-toggle>
+      <mat-datepicker #returnPicker></mat-datepicker>
+      <mat-error>{{ (dateErrorKey('returnDate') ?? '') | translate }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="note-field">
+      <mat-label>{{ 'ABSENCES.FORM.NOTE' | translate }}</mat-label>
+      <input matInput formControlName="note" [placeholder]="'ABSENCES.FORM.NOTE_PLACEHOLDER' | translate" />
+      <mat-hint align="end">{{ form.get('note')?.value?.length || 0 }} / {{ noteMaxLength }}</mat-hint>
+      @if (form.get('note')?.hasError('maxlength')) {
+        <mat-error>{{ 'VALIDATION.MAX_LENGTH' | translate : { max: noteMaxLength } }}</mat-error>
+      }
+    </mat-form-field>
+
+    <button type="submit" mat-flat-button color="primary" class="submit-button" [disabled]="isSaving">
+      <mat-icon>send</mat-icon>
+      {{ 'ABSENCES.FORM.SUBMIT' | translate }}
+    </button>
+  </form>
+
+  <!-- Error -->
+  @if (!isLoading && errorMessage) {
+    <div class="error">
+      <mat-icon>error_outline</mat-icon>
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!errorMessage) {
+    <div class="table-card">
+      @if (isLoading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      <!-- Scrolls sideways on small screens, so no column gets cut off -->
+      <div class="table-scroll">
+        <table
+          mat-table
+          [dataSource]="items"
+          matSort
+          [matSortActive]="request.sortBy ?? ''"
+          [matSortDirection]="request.sortDescending ? 'desc' : 'asc'"
+          matSortDisableClear
+          (matSortChange)="onSortChange($event)"
+        >
+          <ng-container matColumnDef="leaveDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'ABSENCES.TABLE.LEAVE_DATE' | translate }}</th>
+            <td mat-cell *matCellDef="let a">{{ a.leaveDate | date : 'dd.MM.yyyy' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="returnDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'ABSENCES.TABLE.RETURN_DATE' | translate }}</th>
+            <td mat-cell *matCellDef="let a">{{ a.returnDate | date : 'dd.MM.yyyy' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="roomNumber">
+            <th mat-header-cell *matHeaderCellDef>{{ 'ABSENCES.TABLE.ROOM' | translate }}</th>
+            <td mat-cell *matCellDef="let a">{{ a.roomNumber }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>{{ 'ABSENCES.TABLE.STATUS' | translate }}</th>
+            <td mat-cell *matCellDef="let a">
+              <span class="status" [class]="statusClass(a)">{{ statusKey(a) | translate }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="note">
+            <th mat-header-cell *matHeaderCellDef>{{ 'ABSENCES.TABLE.NOTE' | translate }}</th>
+            <td mat-cell *matCellDef="let a" class="note">{{ a.note }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let a" class="actions">
+              @if (a.status === AbsenceStatus.Away) {
+                <button mat-stroked-button color="primary" (click)="onEnd(a)">
+                  <mat-icon>home</mat-icon>
+                  {{ 'ABSENCES.MY.IM_BACK' | translate }}
+                </button>
+              } @else if (a.status === AbsenceStatus.Upcoming) {
+                <button mat-stroked-button (click)="onEnd(a)">
+                  <mat-icon>event_busy</mat-icon>
+                  {{ 'COMMON.CANCEL' | translate }}
+                </button>
+              }
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+              {{ 'ABSENCES.MY.NO_DATA' | translate }}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>
