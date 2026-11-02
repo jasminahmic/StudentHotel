@@ -89,7 +89,8 @@
     "MY_CHARGES": "My charges",
     "PAYMENTS": "Payments",
     "ABSENCES": "Absences",
-    "MY_ABSENCES": "My absences"
+    "MY_ABSENCES": "My absences",
+    "BLACKLIST": "Blacklist"
   },
   "HOME": {
     "WELCOME": "Welcome!",
@@ -337,7 +338,8 @@
       "NOT_STUDENT": "Only a user with the student role can move in.",
       "STUDENT_DISABLED": "This student's account is disabled.",
       "ALREADY_ENDED": "This student has already moved out.",
-      "END_BEFORE_START": "The move-out date cannot be before the move-in date."
+      "END_BEFORE_START": "The move-out date cannot be before the move-in date.",
+      "STUDENT_BLACKLISTED": "This student is on the blacklist and cannot move in."
     },
     "MOVE_OUT": "Move out",
     "MOVED_OUT_ON": "Moved out on {{date}}",
@@ -527,6 +529,98 @@
       "BEFORE_MOVE_IN": "The absence cannot start before your move-in date.",
       "OVERLAP": "You already have an absence for these dates.",
       "ALREADY_FINISHED": "This absence is already finished."
+    }
+  },
+  "BLACKLIST": {
+    "TITLE": "Blacklist",
+    "SUBTITLE": "Students who cannot move in again, and why",
+    "NEW_ENTRY": "Add to blacklist",
+    "NO_DATA": "No one is on the blacklist",
+    "NO_DATA_FILTER": "No entries match the filters",
+    "ERROR_LOAD": "The blacklist could not be loaded.",
+    "ERROR_NOT_FOUND": "The entry was not found.",
+    "LIFT": "Lift",
+    "LIFTED_ON": "Lifted {{date}}",
+    "LIVES_IN": "Lives in {{room}}",
+    "LIVES_HERE_TOOLTIP": "The student lives here now. The blacklist blocks the next move-in; moving out is a separate step.",
+    "CATEGORY": {
+      "UNPAID_DEBT": "Unpaid debt",
+      "DAMAGE": "Damage",
+      "HOUSE_RULES": "House rules",
+      "OTHER": "Other"
+    },
+    "STATUS": {
+      "ACTIVE": "Active",
+      "LIFTED": "Lifted"
+    },
+    "FILTERS": {
+      "SEARCH": "Student",
+      "SEARCH_PLACEHOLDER": "Name or e-mail",
+      "CATEGORY": "Category",
+      "STATUS": "Status",
+      "ADDED_FROM": "Added from",
+      "ADDED_TO": "Added to",
+      "CLEAR": "Clear filters"
+    },
+    "TABLE": {
+      "STUDENT": "Student",
+      "CATEGORY": "Category",
+      "REASON": "Reason",
+      "ADDED": "Added",
+      "STATUS": "Status",
+      "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Edit entry",
+      "LIFT_TOOLTIP": "Lift: the student can move in again",
+      "DELETE_TOOLTIP": "Delete an entry added by mistake"
+    },
+    "ADD": {
+      "TITLE": "Add to blacklist"
+    },
+    "EDIT": {
+      "TITLE": "Edit blacklist entry"
+    },
+    "FORM": {
+      "SUBTITLE": "A student on the blacklist cannot move in.",
+      "STUDENT": "Student",
+      "STUDENT_PLACEHOLDER": "Type a name or e-mail",
+      "STUDENT_HINT": "Only students who are not on the blacklist are shown.",
+      "STUDENT_NOT_SELECTED": "Pick a student from the list",
+      "NO_STUDENTS": "No students found",
+      "ADDED_ON": "added {{date}}",
+      "CATEGORY": "Category",
+      "REASON": "Reason",
+      "REASON_PLACEHOLDER": "What happened, e.g. moved out owing two monthly charges",
+      "INFO": "A student who lives here now is not moved out automatically. After saving, you can move them out."
+    },
+    "LIFT_FORM": {
+      "TITLE": "Lift blacklist entry",
+      "NOTE": "Note",
+      "NOTE_PLACEHOLDER": "Why, e.g. the debt is paid in full",
+      "INFO": "The student can move in again. The entry stays in the history.",
+      "SUCCESS": "{{name}} is no longer on the blacklist.",
+      "ERROR_SAVE": "The entry could not be lifted."
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Delete the blacklist entry of \"{{name}}\"? Use this only for an entry added by mistake; to let the student move in again, lift the entry instead.",
+      "SUCCESS_CREATE": "The student is on the blacklist.",
+      "SUCCESS_UPDATE": "The entry was updated.",
+      "SUCCESS_DELETE": "The entry was deleted.",
+      "ERROR_CREATE": "The student could not be added to the blacklist.",
+      "ERROR_UPDATE": "The entry could not be updated.",
+      "ERROR_DELETE": "The entry could not be deleted."
+    },
+    "ERRORS": {
+      "NOT_STUDENT": "Only a user with the student role can be blacklisted.",
+      "ALREADY_LISTED": "This student is already on the blacklist. Pick another student.",
+      "ALREADY_LIFTED": "This entry has already been lifted."
+    },
+    "MOVE_OUT_PROMPT": {
+      "TITLE": "Move out now?",
+      "MESSAGE": "{{name}} lives in room {{room}}. Do you want to move them out now? You pick the move-out date in the next step.",
+      "MOVE_OUT": "Move out",
+      "NOT_NOW": "Not now"
     }
   },
   "USERS": {

@@ -33,6 +33,7 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
           { labelKey: 'MENU.ROOMS', icon: 'meeting_room', route: '/admin/rooms' },
           { labelKey: 'MENU.CONTRACTS', icon: 'assignment', route: '/admin/contracts' },
           { labelKey: 'MENU.ABSENCES', icon: 'luggage', route: '/admin/absences' },
+          { labelKey: 'MENU.BLACKLIST', icon: 'block', route: '/admin/blacklist' },
         ],
       },
       {
@@ -70,6 +71,7 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
           { labelKey: 'MENU.ROOMS', icon: 'meeting_room', route: '/reception/rooms' },
           { labelKey: 'MENU.CONTRACTS', icon: 'assignment', route: '/reception/contracts' },
           { labelKey: 'MENU.ABSENCES', icon: 'luggage', route: '/reception/absences' },
+          { labelKey: 'MENU.BLACKLIST', icon: 'block', route: '/reception/blacklist' },
         ],
       },
       {

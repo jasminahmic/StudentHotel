@@ -24,6 +24,7 @@ const RULE_ERROR_KEYS: Record<string, string> = {
   'contracts.student_has_contract': 'CONTRACTS.ERRORS.STUDENT_HAS_CONTRACT',
   'contracts.not_student': 'CONTRACTS.ERRORS.NOT_STUDENT',
   'contracts.student_disabled': 'CONTRACTS.ERRORS.STUDENT_DISABLED',
+  'contracts.student_blacklisted': 'CONTRACTS.ERRORS.STUDENT_BLACKLISTED',
 };
 
 /**
