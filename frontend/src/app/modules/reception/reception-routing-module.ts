@@ -9,6 +9,8 @@ import { RoomsComponent } from '../accommodation/rooms/rooms.component';
 import { MonthlyChargesComponent } from '../accommodation/monthly-charges/monthly-charges.component';
 import { PaymentsComponent } from '../accommodation/payments/payments.component';
 import { AbsencesComponent } from '../accommodation/absences/absences.component';
+import { BlacklistComponent } from '../accommodation/blacklist/blacklist.component';
+import { BlacklistUpsertComponent } from '../accommodation/blacklist/blacklist-upsert/blacklist-upsert.component';
 
 const routes: Routes = [
   {
@@ -54,6 +56,19 @@ const routes: Routes = [
       {
         path: 'absences',
         component: AbsencesComponent,
+      },
+      // BLACKLIST (add, edit, lift; delete is admin only)
+      {
+        path: 'blacklist',
+        component: BlacklistComponent,
+      },
+      {
+        path: 'blacklist/add',
+        component: BlacklistUpsertComponent,
+      },
+      {
+        path: 'blacklist/:id/edit',
+        component: BlacklistUpsertComponent,
       },
     ],
   },

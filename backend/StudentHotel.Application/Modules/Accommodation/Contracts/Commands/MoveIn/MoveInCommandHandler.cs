@@ -21,7 +21,12 @@ public class MoveInCommandHandler(IAppDbContext ctx)
         if (!student.IsEnabled)
             throw new StudentHotelBusinessRuleException("contracts.student_disabled", "This student's account is disabled.");
 
-        // todo (#13 blacklist): a blacklisted student cannot move in
+        // A student with an active blacklist entry cannot move in (story #13)
+        bool isBlacklisted = await ctx.BlacklistEntries
+            .AnyAsync(x => x.StudentId == request.StudentId && x.LiftedAtUtc == null, ct);
+
+        if (isBlacklisted)
+            throw new StudentHotelBusinessRuleException("contracts.student_blacklisted", "This student is on the blacklist and cannot move in.");
 
         // 2) One active contract per student
         bool hasActiveContract = await ctx.Contracts

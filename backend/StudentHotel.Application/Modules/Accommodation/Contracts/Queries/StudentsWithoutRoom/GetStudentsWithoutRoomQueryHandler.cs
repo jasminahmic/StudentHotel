@@ -9,9 +9,9 @@ public sealed class GetStudentsWithoutRoomQueryHandler(IAppDbContext ctx)
         var q = ctx.Users
             .AsNoTracking()
             .Where(x => x.IsStudent && x.IsEnabled)
-            .Where(x => !ctx.Contracts.Any(c => c.StudentId == x.Id && c.Status == ContractStatus.Active));
-
-        // todo (#13 blacklist): leave out blacklisted students
+            .Where(x => !ctx.Contracts.Any(c => c.StudentId == x.Id && c.Status == ContractStatus.Active))
+            // Blacklisted students cannot move in, so they are not offered (story #13)
+            .Where(x => !ctx.BlacklistEntries.Any(b => b.StudentId == x.Id && b.LiftedAtUtc == null));
 
         if (!string.IsNullOrWhiteSpace(request.Search))
         {

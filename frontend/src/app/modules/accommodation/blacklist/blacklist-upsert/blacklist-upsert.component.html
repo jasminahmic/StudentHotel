@@ -1,0 +1,112 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>{{ isEditMode ? 'edit' : 'block' }}</mat-icon></span>
+    <div>
+      <h1>{{ (isEditMode ? 'BLACKLIST.EDIT.TITLE' : 'BLACKLIST.ADD.TITLE') | translate }}</h1>
+      <p class="subtitle">{{ 'BLACKLIST.FORM.SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    @if (isLoading && isEditMode && !model) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      @if (errorMessage) {
+        <div class="error-banner">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      @if (isEditMode) {
+        <!-- The student cannot be changed -->
+        @if (model) {
+          <div class="student-info">
+            <mat-icon>person</mat-icon>
+            <div>
+              <div class="info-main">{{ model.studentName }}</div>
+              <div class="info-sub">
+                {{ model.studentEmail }} ·
+                {{ 'BLACKLIST.FORM.ADDED_ON' | translate : { date: (model.addedAtUtc | date : 'dd.MM.yyyy') } }}
+              </div>
+            </div>
+          </div>
+        }
+      } @else {
+        <!-- Student (search with autocomplete) -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'BLACKLIST.FORM.STUDENT' | translate }}</mat-label>
+          <input
+            matInput
+            formControlName="student"
+            [matAutocomplete]="studentAuto"
+            [placeholder]="'BLACKLIST.FORM.STUDENT_PLACEHOLDER' | translate"
+          />
+          <mat-icon matSuffix>person_search</mat-icon>
+          <mat-autocomplete #studentAuto="matAutocomplete" [displayWith]="displayStudent">
+            @for (s of students$ | async; track s.id) {
+              <mat-option [value]="s">
+                <span class="option-main">{{ displayStudent(s) }}</span>
+                <span class="option-sub">{{ s.email }}</span>
+              </mat-option>
+            } @empty {
+              <mat-option disabled>{{ 'BLACKLIST.FORM.NO_STUDENTS' | translate }}</mat-option>
+            }
+          </mat-autocomplete>
+          <mat-hint>{{ 'BLACKLIST.FORM.STUDENT_HINT' | translate }}</mat-hint>
+          @if (getError('student'); as e) {
+            <mat-error>{{ e.key | translate : e.params }}</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      <!-- Category -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'BLACKLIST.FORM.CATEGORY' | translate }}</mat-label>
+        <mat-select formControlName="category">
+          @for (c of categories; track c) {
+            <mat-option [value]="c">{{ categoryKeys[c] | translate }}</mat-option>
+          }
+        </mat-select>
+        @if (getError('category'); as e) {
+          <mat-error>{{ e.key | translate : e.params }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Reason -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'BLACKLIST.FORM.REASON' | translate }}</mat-label>
+        <textarea
+          matInput
+          formControlName="reason"
+          rows="4"
+          [placeholder]="'BLACKLIST.FORM.REASON_PLACEHOLDER' | translate"
+        ></textarea>
+        <mat-hint align="end">{{ form.get('reason')?.value?.length || 0 }} / {{ reasonMaxLength }}</mat-hint>
+        @if (getError('reason'); as e) {
+          <mat-error>{{ e.key | translate : e.params }}</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="info-banner">
+        <mat-icon>info</mat-icon>
+        <span>{{ 'BLACKLIST.FORM.INFO' | translate }}</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" mat-stroked-button (click)="onCancel()" [disabled]="isLoading">
+          <mat-icon>close</mat-icon>
+          {{ 'COMMON.CANCEL' | translate }}
+        </button>
+
+        <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid || isLoading">
+          <mat-icon>save</mat-icon>
+          {{ 'COMMON.SAVE' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -61,6 +61,61 @@ namespace StudentHotel.Infrastructure.Migrations
                     b.ToTable("AbsenceNotices", (string)null);
                 });
 
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.BlacklistEntryEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AddedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LiftNote")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<DateTime?>("LiftedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("LiftedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddedByUserId");
+
+                    b.HasIndex("LiftedByUserId");
+
+                    b.HasIndex("StudentId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_BlacklistEntries_StudentId_Active")
+                        .HasFilter("[LiftedAtUtc] IS NULL AND [IsDeleted] = 0");
+
+                    b.ToTable("BlacklistEntries", (string)null);
+                });
+
             modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.ContractEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -665,6 +720,31 @@ namespace StudentHotel.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Contract");
+                });
+
+            modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.BlacklistEntryEntity", b =>
+                {
+                    b.HasOne("StudentHotel.Domain.Entities.Identity.StudentHotelUserEntity", "AddedByUser")
+                        .WithMany()
+                        .HasForeignKey("AddedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("StudentHotel.Domain.Entities.Identity.StudentHotelUserEntity", "LiftedByUser")
+                        .WithMany()
+                        .HasForeignKey("LiftedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("StudentHotel.Domain.Entities.Identity.StudentHotelUserEntity", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AddedByUser");
+
+                    b.Navigation("LiftedByUser");
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("StudentHotel.Domain.Entities.Accommodation.ContractEntity", b =>

@@ -18,6 +18,8 @@ import { RoomDetailsComponent } from '../accommodation/room-details/room-details
 import { MonthlyChargesComponent } from '../accommodation/monthly-charges/monthly-charges.component';
 import { PaymentsComponent } from '../accommodation/payments/payments.component';
 import { AbsencesComponent } from '../accommodation/absences/absences.component';
+import { BlacklistComponent } from '../accommodation/blacklist/blacklist.component';
+import { BlacklistUpsertComponent } from '../accommodation/blacklist/blacklist-upsert/blacklist-upsert.component';
 
 const routes: Routes = [
   {
@@ -71,6 +73,21 @@ const routes: Routes = [
       {
         path: 'absences',
         component: AbsencesComponent,
+      },
+
+      // BLACKLIST (same pages as in the reception area; only admin can delete)
+      {
+        path: 'blacklist',
+        component: BlacklistComponent,
+        data: { canDelete: true },
+      },
+      {
+        path: 'blacklist/add',
+        component: BlacklistUpsertComponent,
+      },
+      {
+        path: 'blacklist/:id/edit',
+        component: BlacklistUpsertComponent,
       },
 
       // USERS

@@ -31,6 +31,73 @@ public static class DynamicDataSeeder
         await SeedMonthlyChargesAsync(context);
         await SeedPaymentsAsync(context);
         await SeedAbsenceNoticesAsync(context);
+        await SeedBlacklistAsync(context);
+    }
+
+    /// <summary>
+    /// A former student who left owing rent: one lifted entry (history) and one active
+    /// entry, so the blacklist has data and the move-in block can be shown.
+    /// The demo students (student@, test@) are left alone so the move-in demo still works.
+    /// </summary>
+    private static async Task SeedBlacklistAsync(DatabaseContext context)
+    {
+        if (await context.BlacklistEntries.IgnoreQueryFilters().AnyAsync())
+            return;
+
+        const string formerEmail = "former.student@studenthotel.local";
+
+        var former = await context.Users.FirstOrDefaultAsync(x => x.Email == formerEmail);
+
+        // Added here (not in SeedUsersAsync), so it also appears in a database that already has users.
+        // No password and not activated, like a user the admin just created. Enabled on purpose:
+        // the blacklist is then the only thing that stops this student from moving in.
+        if (former is null)
+        {
+            former = new StudentHotelUserEntity
+            {
+                Firstname = "Haris",
+                Lastname = "Former",
+                Email = formerEmail,
+                IsStudent = true,
+                IsEnabled = true,
+                CreatedAtUtc = DateTime.UtcNow.AddMonths(-14)
+            };
+            context.Users.Add(former);
+            await context.SaveChangesAsync();
+        }
+
+        var admin = await context.Users.FirstOrDefaultAsync(x => x.Email == "admin@studenthotel.local");
+        var receptionist = await context.Users.FirstOrDefaultAsync(x => x.Email == "reception@studenthotel.local");
+
+        var lifted = new BlacklistEntryEntity
+        {
+            StudentId = former.Id,
+            Category = BlacklistCategory.HouseRules,
+            Reason = "Repeated loud parties after quiet hours, three written warnings.",
+            AddedByUserId = receptionist?.Id,
+            LiftedAtUtc = DateTime.UtcNow.AddMonths(-8),
+            LiftedByUserId = admin?.Id,
+            LiftNote = "Apologised in writing, no further complaints."
+        };
+
+        var active = new BlacklistEntryEntity
+        {
+            StudentId = former.Id,
+            Category = BlacklistCategory.UnpaidDebt,
+            Reason = "Moved out owing two monthly charges.",
+            AddedByUserId = receptionist?.Id
+        };
+
+        context.BlacklistEntries.AddRange(lifted, active);
+        await context.SaveChangesAsync();
+
+        // The context sets CreatedAtUtc to "now" on insert, so the past "added" dates
+        // are set in a second save (an update only touches ModifiedAtUtc)
+        lifted.CreatedAtUtc = DateTime.UtcNow.AddMonths(-10);
+        active.CreatedAtUtc = DateTime.UtcNow.AddMonths(-2);
+        await context.SaveChangesAsync();
+
+        Console.WriteLine("✅ Dynamic seed: demo blacklist entries added.");
     }
 
     /// <summary>

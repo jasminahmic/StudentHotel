@@ -1,0 +1,255 @@
+$primary: #4976b5;
+$primary-light: #6b96d1;
+$primary-lighter: #e8f0f9;
+$primary-dark: #3a5e91;
+$text: #2c3e50;
+$text-secondary: #546e7a;
+$muted: #78909c;
+$muted-bg: #eceff1;
+$error: #c62828;
+$border: rgba(73, 118, 181, 0.15);
+
+.container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+%card {
+  background: white;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08);
+}
+
+%pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header-card {
+  @extend %card;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 28px;
+  margin-bottom: 16px;
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .title-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, $primary 0%, $primary-light 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(73, 118, 181, 0.25);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .subtitle {
+    margin: 2px 0 0;
+    color: $text-secondary;
+  }
+
+  .new-button {
+    height: 44px;
+    border-radius: 8px;
+  }
+}
+
+.filters-card {
+  @extend %card;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 0;
+  margin-bottom: 16px;
+
+  .filter {
+    flex: 1 1 150px;
+    min-width: 140px;
+
+    &.search {
+      flex: 2 1 220px;
+    }
+  }
+
+  .clear-button {
+    margin-bottom: 20px; // aligns with form fields (they reserve space for hints)
+    height: 44px;
+  }
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  border-radius: 12px;
+  color: $error;
+  font-weight: 500;
+}
+
+.table-card {
+  @extend %card;
+  overflow: hidden;
+
+  table {
+    width: 100%;
+  }
+
+  th {
+    background: $primary-lighter;
+    color: $primary-dark;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    color: $text;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  tr[mat-row]:hover {
+    background: rgba(73, 118, 181, 0.04);
+  }
+
+  // History rows are greyed out a little
+  tr.lifted-row td {
+    color: $text-secondary;
+  }
+
+  .student-name {
+    font-weight: 600;
+    color: $primary-dark;
+  }
+
+  .sub {
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  // "Lives in 101": the block applies to the next move-in, not to the current one
+  .room-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #fff3e0;
+    color: #e65100;
+
+    mat-icon {
+      font-size: 14px;
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .category {
+    @extend %pill;
+    background: $primary-lighter;
+    color: $primary-dark;
+  }
+
+  .reason-col {
+    max-width: 280px;
+  }
+
+  // Long reasons are cut to two lines; the full text is in the tooltip
+  .reason {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .status {
+    @extend %pill;
+
+    &.active {
+      background: #ffebee;
+      color: $error;
+    }
+
+    &.lifted {
+      background: $muted-bg;
+      color: $muted;
+    }
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .actions-col {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .row-actions {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  button.lift {
+    color: #2e7d32;
+  }
+
+  button.delete {
+    color: #e53935;
+  }
+
+  .no-data {
+    padding: 48px 16px;
+    text-align: center;
+    color: $text-secondary;
+  }
+
+  app-fit-paginator-bar {
+    display: block;
+    padding: 12px 16px;
+    border-top: 1px solid $border;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header-card .new-button {
+    width: 100%;
+  }
+}
