@@ -1,4 +1,5 @@
 ﻿using StudentHotel.Application.Abstractions;
+using StudentHotel.Domain.Entities.Jobs;
 using StudentHotel.Domain.Entities.Sales;
 
 namespace StudentHotel.Infrastructure.Database;
@@ -21,6 +22,8 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<MonthlyChargeEntity> MonthlyCharges => Set<MonthlyChargeEntity>();
     public DbSet<AppSettingsEntity> AppSettings => Set<AppSettingsEntity>();
     public DbSet<PaymentEntity> Payments => Set<PaymentEntity>();
+
+    public DbSet<JobRunEntity> JobRuns => Set<JobRunEntity>();
 
     private readonly TimeProvider _clock;
     public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)

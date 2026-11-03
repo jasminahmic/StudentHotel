@@ -42,6 +42,16 @@ public class MonthlyChargeEntity : BaseEntity
     public DateTime? PaidAtUtc { get; set; }
 
     /// <summary>
+    /// When the last "please pay" reminder e-mail for this charge was sent (story #15).
+    /// Null = no reminder yet. Used so a student gets at most one reminder per
+    /// charge every Constraints.ReminderIntervalDays days.
+    /// </summary>
+    public DateTime? LastReminderSentAtUtc { get; set; }
+
+    /// <summary>How many reminders were sent for this charge.</summary>
+    public int RemindersSent { get; set; }
+
+    /// <summary>
     /// Creates the charge for one contract and month, with the price and due day from the settings.
     /// </summary>
     public static MonthlyChargeEntity Create(int contractId, int year, int month, AppSettingsEntity settings) =>
@@ -65,6 +75,15 @@ public class MonthlyChargeEntity : BaseEntity
     }
 
     /// <summary>
+    /// A reminder e-mail for this charge was sent (story #15).
+    /// </summary>
+    public void RecordReminder(DateTime sentAtUtc)
+    {
+        LastReminderSentAtUtc = sentAtUtc;
+        RemindersSent++;
+    }
+
+    /// <summary>
     /// Single source of truth for technical/business constraints.
     /// Used in validators and EF configuration.
     /// </summary>
@@ -75,5 +94,8 @@ public class MonthlyChargeEntity : BaseEntity
 
         /// <summary>Charges can be generated at most this many months ahead (next month).</summary>
         public const int MaxMonthsAhead = 1;
+
+        /// <summary>A student gets at most one reminder per unpaid charge in this many days.</summary>
+        public const int ReminderIntervalDays = 7;
     }
 }

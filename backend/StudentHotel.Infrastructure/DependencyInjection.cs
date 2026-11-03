@@ -1,4 +1,5 @@
 ﻿using StudentHotel.Application.Abstractions;
+using StudentHotel.Infrastructure.BackgroundJobs;
 using StudentHotel.Infrastructure.Common;
 using StudentHotel.Infrastructure.Database;
 using StudentHotel.Shared.Constants;
@@ -63,6 +64,17 @@ public static class DependencyInjection
         // HttpContext accessor + current user
         services.AddHttpContextAccessor();
         services.AddScoped<IAppCurrentUser, AppCurrentUser>();
+
+        // Background jobs (story #15): JobRunner runs a job and saves its history;
+        // the scheduler starts due jobs. No scheduler in tests, so jobs never start by themselves there.
+        services.AddOptions<BackgroundJobsOptions>()
+            .Bind(configuration.GetSection(BackgroundJobsOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+        services.AddSingleton<JobRunner>();
+        services.AddSingleton<IJobRunner>(sp => sp.GetRequiredService<JobRunner>());
+        if (!env.IsTest())
+            services.AddHostedService<JobSchedulerService>();
 
         // TimeProvider (if used in handlers/services)
         services.AddSingleton<TimeProvider>(TimeProvider.System);

@@ -1,0 +1,184 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <span class="title-icon"><mat-icon>schedule</mat-icon></span>
+    <div class="header-text">
+      <h1>{{ 'JOBS.TITLE' | translate }}</h1>
+      <p class="subtitle">{{ 'JOBS.SUBTITLE' | translate }}</p>
+    </div>
+    <button mat-stroked-button class="refresh-button" (click)="onRefresh()">
+      <mat-icon>refresh</mat-icon>
+      {{ 'COMMON.REFRESH' | translate }}
+    </button>
+  </div>
+
+  <!-- One card per job -->
+  @if (jobsError) {
+    <div class="error">
+      <mat-icon>error_outline</mat-icon>
+      {{ jobsError }}
+    </div>
+  } @else {
+    <div class="cards">
+      @for (job of jobs; track job.key) {
+        <app-job-card [job]="job" [starting]="startingKey === job.key" (run)="onRunNow($event)" />
+      }
+    </div>
+  }
+
+  <h2 class="section-title">{{ 'JOBS.HISTORY' | translate }}</h2>
+
+  <!-- Filters (5) -->
+  <div class="filters-card">
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'JOBS.FILTERS.JOB' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.jobKey" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        @for (key of jobKeys; track key) {
+          <mat-option [value]="key">{{ jobNameKey(key) | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'JOBS.FILTERS.STATUS' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.status" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        @for (s of statuses; track s) {
+          <mat-option [value]="s">{{ statusKeys[s] | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'JOBS.FILTERS.TRIGGER' | translate }}</mat-label>
+      <mat-select [(ngModel)]="request.trigger" (selectionChange)="onFilterChange()">
+        <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+        @for (t of triggers; track t) {
+          <mat-option [value]="t">{{ triggerKeys[t] | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'JOBS.FILTERS.DATE_FROM' | translate }}</mat-label>
+      <input
+        matInput
+        [matDatepicker]="fromPicker"
+        [(ngModel)]="dateFrom"
+        [max]="dateTo ?? today"
+        (dateChange)="onDateChange()"
+      />
+      <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+      <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>{{ 'JOBS.FILTERS.DATE_TO' | translate }}</mat-label>
+      <input
+        matInput
+        [matDatepicker]="toPicker"
+        [(ngModel)]="dateTo"
+        [min]="dateFrom"
+        [max]="today"
+        (dateChange)="onDateChange()"
+      />
+      <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+
+    <button mat-stroked-button class="clear-button" (click)="onClearFilters()" [disabled]="!hasFilters">
+      <mat-icon>filter_alt_off</mat-icon>
+      {{ 'CHARGES.FILTERS.CLEAR' | translate }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  @if (!isLoading && errorMessage) {
+    <div class="error">
+      <mat-icon>error_outline</mat-icon>
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- History table -->
+  @if (!errorMessage) {
+    <div class="table-card">
+      @if (isLoading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      <div class="table-scroll">
+        <table
+          mat-table
+          [dataSource]="items"
+          matSort
+          [matSortActive]="request.sortBy ?? ''"
+          [matSortDirection]="request.sortDescending ? 'desc' : 'asc'"
+          matSortDisableClear
+          (matSortChange)="onSortChange($event)"
+        >
+          <ng-container matColumnDef="startedAt">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'JOBS.TABLE.STARTED_AT' | translate }}</th>
+            <td mat-cell *matCellDef="let r" class="nowrap">{{ r.startedAtUtc | date : 'dd.MM.yyyy HH:mm:ss' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="job">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'JOBS.TABLE.JOB' | translate }}</th>
+            <td mat-cell *matCellDef="let r" class="job-name">{{ jobNameKey(r.jobKey) | translate }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="trigger">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'JOBS.TABLE.TRIGGER' | translate }}</th>
+            <td mat-cell *matCellDef="let r">
+              {{ triggerKey(r) | translate }}
+              @if (r.startedByName) {
+                <div class="sub">{{ r.startedByName }}</div>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'JOBS.TABLE.STATUS' | translate }}</th>
+            <td mat-cell *matCellDef="let r">
+              <span
+                class="status"
+                [class.running]="r.status === JobRunStatus.Running"
+                [class.succeeded]="r.status === JobRunStatus.Succeeded"
+                [class.failed]="r.status === JobRunStatus.Failed"
+              >{{ statusKey(r) | translate }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="processed">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'JOBS.TABLE.RESULT' | translate }}</th>
+            <td mat-cell *matCellDef="let r">
+              @if (result(r); as res) {
+                {{ res.key | translate : res.params }}
+              }
+              @if (r.error) {
+                <div class="error-text">{{ r.error }}</div>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="duration">
+            <th mat-header-cell *matHeaderCellDef>{{ 'JOBS.TABLE.DURATION' | translate }}</th>
+            <td mat-cell *matCellDef="let r" class="nowrap">{{ duration(r) }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+              {{ (hasFilters ? 'JOBS.NO_DATA_FILTER' : 'JOBS.NO_DATA') | translate }}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>
