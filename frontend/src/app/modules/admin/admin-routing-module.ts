@@ -20,6 +20,7 @@ import { PaymentsComponent } from '../accommodation/payments/payments.component'
 import { AbsencesComponent } from '../accommodation/absences/absences.component';
 import { BlacklistComponent } from '../accommodation/blacklist/blacklist.component';
 import { BlacklistUpsertComponent } from '../accommodation/blacklist/blacklist-upsert/blacklist-upsert.component';
+import { JobsComponent } from './jobs/jobs.component';
 
 const routes: Routes = [
   {
@@ -132,6 +133,12 @@ const routes: Routes = [
       {
         path: 'settings',
         component: AdminSettingsComponent,
+      },
+
+      // BACKGROUND JOBS (job status page, admin only)
+      {
+        path: 'jobs',
+        component: JobsComponent,
       },
 
 

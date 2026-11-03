@@ -1,4 +1,5 @@
-﻿using StudentHotel.Domain.Entities.Sales;
+﻿using StudentHotel.Domain.Entities.Jobs;
+using StudentHotel.Domain.Entities.Sales;
 
 namespace StudentHotel.Application.Abstractions;
 
@@ -21,6 +22,8 @@ public interface IAppDbContext
     DbSet<MonthlyChargeEntity> MonthlyCharges { get; }
     DbSet<AppSettingsEntity> AppSettings { get; }
     DbSet<PaymentEntity> Payments { get; }
+
+    DbSet<JobRunEntity> JobRuns { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

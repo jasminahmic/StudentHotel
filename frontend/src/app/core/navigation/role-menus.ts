@@ -48,6 +48,7 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
         items: [
           { labelKey: 'MENU.USERS', icon: 'group', route: '/admin/users' },
           { labelKey: 'MENU.SETTINGS', icon: 'settings', route: '/admin/settings' },
+          { labelKey: 'MENU.JOBS', icon: 'schedule', route: '/admin/jobs' },
         ],
       },
       // Course template examples, deleted in story #21

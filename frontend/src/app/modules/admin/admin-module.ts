@@ -17,6 +17,8 @@ import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upse
 import { UsersComponent } from './identity/users/users.component';
 import { UserUpsertComponent } from './identity/users/user-upsert/user-upsert.component';
 import { ContractsModule } from '../accommodation/contracts/contracts-module';
+import { JobsComponent } from './jobs/jobs.component';
+import { JobCardComponent } from './jobs/job-card/job-card.component';
 
 
 @NgModule({
@@ -33,6 +35,8 @@ import { ContractsModule } from '../accommodation/contracts/contracts-module';
     RoomUpsertComponent,
     UsersComponent,
     UserUpsertComponent,
+    JobsComponent,
+    JobCardComponent,
   ],
   imports: [
     AdminRoutingModule,

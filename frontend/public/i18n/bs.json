@@ -92,7 +92,8 @@
     "ABSENCES": "Odsustva",
     "MY_ABSENCES": "Moja odsustva",
     "BLACKLIST": "Crna lista",
-    "DASHBOARD": "Pregled"
+    "DASHBOARD": "Pregled",
+    "JOBS": "Pozadinski poslovi"
   },
   "HOME": {
     "WELCOME": "Dobrodošli!",
@@ -944,6 +945,73 @@
     "MOVE_OUTS": {
       "TITLE": "Planirana iseljenja (narednih 30 dana)",
       "EMPTY": "Nema planiranih iseljenja u narednih 30 dana."
+    }
+  },
+  "JOBS": {
+    "TITLE": "Pozadinski poslovi",
+    "SUBTITLE": "Zadaci koje aplikacija sama pokreće po rasporedu: stanje, historija i ručno pokretanje",
+    "HISTORY": "Historija pokretanja",
+    "ERROR_LOAD": "Pozadinske poslove nije moguće učitati.",
+    "NO_DATA": "Nijedan posao još nije pokrenut.",
+    "NO_DATA_FILTER": "Nijedno pokretanje ne odgovara filterima.",
+    "NAMES": {
+      "MONTHLY_CHARGES": "Mjesečna zaduženja",
+      "PAYMENT_REMINDERS": "Podsjetnici za plaćanje"
+    },
+    "DESCRIPTIONS": {
+      "MONTHLY_CHARGES": "Kreira zaduženje za novi mjesec za svakog studenta koji stanuje u sobi. Postojeća zaduženja se preskaču.",
+      "PAYMENT_REMINDERS": "Šalje e-mail studentima čije je zaduženje prošlo rok. Najviše jedan podsjetnik po zaduženju svakih 7 dana."
+    },
+    "SCHEDULE": {
+      "DAILY": "Svaki dan u {{time}}",
+      "MONTHLY": "Svakog mjeseca, {{day}}. u {{time}}"
+    },
+    "RESULT": {
+      "MONTHLY_CHARGES": "Kreirano: {{processed}}, već postojalo: {{skipped}}",
+      "PAYMENT_REMINDERS": "Poslano e-mailova: {{processed}}, neuspjelo: {{failed}}"
+    },
+    "STATUS": {
+      "RUNNING": "U toku",
+      "SUCCEEDED": "Uspješno",
+      "FAILED": "Neuspješno",
+      "NEVER": "Još nije pokrenut"
+    },
+    "TRIGGER": {
+      "SCHEDULE": "Po rasporedu",
+      "MANUAL": "Ručno pokretanje"
+    },
+    "CARD": {
+      "SCHEDULE": "Raspored",
+      "LAST_RUN": "Zadnje pokretanje",
+      "NEXT_RUN": "Sljedeće pokretanje",
+      "NEXT_RUN_NOW": "Uskoro (propušteno planirano pokretanje)",
+      "NEVER_RAN": "Nikad",
+      "LAST_SUCCESS": "Zadnje uspješno: {{date}}",
+      "RUN_NOW": "Pokreni sada"
+    },
+    "FILTERS": {
+      "JOB": "Posao",
+      "STATUS": "Status",
+      "TRIGGER": "Pokrenuo",
+      "DATE_FROM": "Pokrenuto od",
+      "DATE_TO": "Pokrenuto do"
+    },
+    "TABLE": {
+      "STARTED_AT": "Pokrenuto",
+      "JOB": "Posao",
+      "TRIGGER": "Pokrenuo",
+      "STATUS": "Status",
+      "RESULT": "Rezultat",
+      "DURATION": "Trajanje"
+    },
+    "DIALOGS": {
+      "RUN_TITLE": "Pokrenuti posao sada?",
+      "RUN_MESSAGE": "\"{{name}}\" će se pokrenuti sada, van rasporeda. Radi u pozadini; ova stranica pokazuje kad je gotov.",
+      "RUN_STARTED": "\"{{name}}\" je pokrenut."
+    },
+    "ERRORS": {
+      "ALREADY_RUNNING": "Ovaj posao je već u toku. Sačekajte da završi.",
+      "START_FAILED": "Posao nije moguće pokrenuti. Pokušajte ponovo."
     }
   },
   "ACCOUNT": {

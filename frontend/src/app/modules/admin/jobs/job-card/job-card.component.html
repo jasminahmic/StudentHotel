@@ -1,0 +1,79 @@
+<div
+  class="job-card"
+  [class.running]="status === JobRunStatus.Running"
+  [class.succeeded]="status === JobRunStatus.Succeeded"
+  [class.failed]="status === JobRunStatus.Failed"
+>
+  <div class="top">
+    <div>
+      <h2>{{ nameKey | translate }}</h2>
+      <p class="description">{{ descriptionKey | translate }}</p>
+    </div>
+
+    <span class="status">
+      @if (status === JobRunStatus.Running) {
+        <mat-spinner diameter="14"></mat-spinner>
+      }
+      {{ statusKey | translate }}
+    </span>
+  </div>
+
+  <dl class="facts">
+    <div>
+      <dt><mat-icon>event_repeat</mat-icon>{{ 'JOBS.CARD.SCHEDULE' | translate }}</dt>
+      <dd>{{ scheduleKey | translate : { day: job.scheduleDayOfMonth, time: job.scheduleTime } }}</dd>
+    </div>
+
+    <div>
+      <dt><mat-icon>history</mat-icon>{{ 'JOBS.CARD.LAST_RUN' | translate }}</dt>
+      <dd>
+        @if (job.lastRun; as last) {
+          {{ last.startedAtUtc | date : 'dd.MM.yyyy HH:mm' }}
+          @if (duration) {
+            <span class="sub">({{ duration }})</span>
+          }
+          @if (result; as r) {
+            <div class="sub">{{ r.key | translate : r.params }}</div>
+          }
+          @if (last.status === JobRunStatus.Failed && last.error) {
+            <div class="error-text">{{ last.error }}</div>
+          }
+        } @else {
+          {{ 'JOBS.CARD.NEVER_RAN' | translate }}
+        }
+      </dd>
+    </div>
+
+    <div>
+      <dt><mat-icon>update</mat-icon>{{ 'JOBS.CARD.NEXT_RUN' | translate }}</dt>
+      <dd>
+        @if (status === JobRunStatus.Running) {
+          –
+        } @else if (nextRunIsNow) {
+          {{ 'JOBS.CARD.NEXT_RUN_NOW' | translate }}
+        } @else {
+          {{ job.nextRunAtUtc | date : 'dd.MM.yyyy HH:mm' }}
+        }
+      </dd>
+    </div>
+  </dl>
+
+  <div class="actions">
+    @if (job.lastSuccessAtUtc && status === JobRunStatus.Failed) {
+      <span class="sub">{{ 'JOBS.CARD.LAST_SUCCESS' | translate : { date: (job.lastSuccessAtUtc | date : 'dd.MM.yyyy HH:mm') } }}</span>
+    }
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="run.emit(job)"
+      [disabled]="status === JobRunStatus.Running || starting"
+    >
+      @if (starting) {
+        <mat-spinner diameter="18"></mat-spinner>
+      } @else {
+        <mat-icon>play_arrow</mat-icon>
+      }
+      {{ 'JOBS.CARD.RUN_NOW' | translate }}
+    </button>
+  </div>
+</div>
