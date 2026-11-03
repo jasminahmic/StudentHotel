@@ -48,6 +48,42 @@ export interface DashboardAwayDto {
   returnDate: string;
 }
 
+/**
+ * Response for GET /Dashboard/charts?months=6 (story #16)
+ * Corresponds to: GetDashboardChartsQueryDto.cs
+ */
+export interface DashboardChartsDto {
+  today: string;
+  /** Oldest month first; the last one is the current month. */
+  months: ChartMonthDto[];
+  totalBedsNow: number;
+  paymentMethods: ChartPaymentMethodsDto;
+  /** Active rooms by floor, lowest first. */
+  floors: ChartFloorDto[];
+}
+
+export interface ChartMonthDto {
+  year: number;
+  month: number;
+  paidAmount: number;
+  unpaidAmount: number;
+  /** Students living here on the last day of the month (today for the current month). */
+  residents: number;
+}
+
+export interface ChartPaymentMethodsDto {
+  stripeCount: number;
+  stripeAmount: number;
+  cashCount: number;
+  cashAmount: number;
+}
+
+export interface ChartFloorDto {
+  floor: number;
+  totalBeds: number;
+  occupiedBeds: number;
+}
+
 export interface DashboardMoveOutDto {
   contractId: number;
   studentName: string;

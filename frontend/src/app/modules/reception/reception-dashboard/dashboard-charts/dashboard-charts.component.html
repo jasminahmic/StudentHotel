@@ -1,0 +1,61 @@
+<div class="charts-header">
+  <h2><mat-icon>bar_chart</mat-icon> {{ 'DASHBOARD.CHARTS.TITLE' | translate }}</h2>
+  <mat-button-toggle-group
+    [value]="months"
+    (change)="changePeriod($event.value)"
+    [disabled]="isLoading"
+    [attr.aria-label]="'DASHBOARD.CHARTS.PERIOD' | translate"
+  >
+    @for (option of periodOptions; track option) {
+      <mat-button-toggle [value]="option">{{ 'DASHBOARD.CHARTS.LAST_MONTHS' | translate : { count: option } }}</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+</div>
+
+@if (isLoading && !data) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+
+@if (errorMessage) {
+  <div class="banner error">
+    <mat-icon>error</mat-icon>
+    <span>{{ errorMessage }}</span>
+    <button mat-stroked-button type="button" (click)="load()">{{ 'COMMON.RETRY' | translate }}</button>
+  </div>
+}
+
+@if (data) {
+  <div class="grid">
+    <div class="card">
+      <h3>{{ 'DASHBOARD.CHARTS.CHARGES_TITLE' | translate }}</h3>
+      <p class="hint">{{ 'DASHBOARD.CHARTS.CHARGES_HINT' | translate }}</p>
+      <app-chart type="bar" [data]="chargesData!" [options]="chargesOptions!"></app-chart>
+    </div>
+
+    <div class="card">
+      <h3>{{ 'DASHBOARD.CHARTS.RESIDENTS_TITLE' | translate }}</h3>
+      <p class="hint">{{ 'DASHBOARD.CHARTS.RESIDENTS_HINT' | translate }}</p>
+      <app-chart type="line" [data]="residentsData!" [options]="residentsOptions!"></app-chart>
+    </div>
+
+    <div class="card">
+      <h3>{{ 'DASHBOARD.CHARTS.METHODS_TITLE' | translate }}</h3>
+      <p class="hint">{{ 'DASHBOARD.CHARTS.METHODS_HINT' | translate : { count: months } }}</p>
+      @if (noPayments) {
+        <p class="empty">{{ 'DASHBOARD.CHARTS.NO_PAYMENTS' | translate }}</p>
+      } @else {
+        <app-chart type="doughnut" [data]="methodsData!" [options]="methodsOptions!"></app-chart>
+      }
+    </div>
+
+    <div class="card">
+      <h3>{{ 'DASHBOARD.CHARTS.FLOORS_TITLE' | translate }}</h3>
+      <p class="hint">{{ 'DASHBOARD.CHARTS.FLOORS_HINT' | translate }}</p>
+      @if (data.floors.length === 0) {
+        <p class="empty">{{ 'DASHBOARD.CHARTS.NO_ROOMS' | translate }}</p>
+      } @else {
+        <app-chart type="bar" [data]="floorsData!" [options]="floorsOptions!"></app-chart>
+      }
+    </div>
+  </div>
+}

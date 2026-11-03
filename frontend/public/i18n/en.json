@@ -945,6 +945,30 @@
     "MOVE_OUTS": {
       "TITLE": "Planned move-outs (next 30 days)",
       "EMPTY": "No move-outs planned in the next 30 days."
+    },
+    "CHARTS": {
+      "TITLE": "Trends",
+      "PERIOD": "Period",
+      "LAST_MONTHS": "Last {{count}} months",
+      "ERROR_LOAD": "The charts could not be loaded.",
+      "PAID": "Paid",
+      "UNPAID": "Unpaid",
+      "RESIDENTS": "Residents",
+      "BEDS_NOW": "Beds (today)",
+      "OCCUPIED": "Occupied",
+      "FREE": "Free",
+      "FLOOR": "Floor {{floor}}",
+      "PAYMENTS_COUNT": "{{count}} payment(s)",
+      "CHARGES_TITLE": "Monthly charges",
+      "CHARGES_HINT": "Paid and still unpaid amount of each month's charges",
+      "RESIDENTS_TITLE": "Residents per month",
+      "RESIDENTS_HINT": "Students living here at the end of each month (today for this month)",
+      "METHODS_TITLE": "Payment methods",
+      "METHODS_HINT": "Payments in the last {{count}} months: card (Stripe) or cash at reception",
+      "FLOORS_TITLE": "Beds per floor",
+      "FLOORS_HINT": "Occupied and free beds in active rooms today",
+      "NO_PAYMENTS": "No payments in this period.",
+      "NO_ROOMS": "There are no active rooms yet."
     }
   },
   "JOBS": {

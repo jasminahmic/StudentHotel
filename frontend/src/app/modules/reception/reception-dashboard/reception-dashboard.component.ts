@@ -7,8 +7,9 @@ import { AuthFacadeService } from '../../../core/services/auth/auth-facade.servi
 
 /**
  * /reception – the reception start page: what needs attention today
- * (free beds, who is away, unpaid charges, planned move-outs) with links to the detail pages.
- * All numbers come from one request (GET /Dashboard/reception). Links are relative to /reception.
+ * (free beds, who is away, unpaid charges, planned move-outs) with links to the detail pages,
+ * and the charts below (DashboardChartsComponent, story #16, reception only).
+ * The numbers come from one request (GET /Dashboard/reception). Links are relative to /reception.
  */
 @Component({
   selector: 'app-reception-dashboard',
