@@ -945,6 +945,30 @@
     "MOVE_OUTS": {
       "TITLE": "Planirana iseljenja (narednih 30 dana)",
       "EMPTY": "Nema planiranih iseljenja u narednih 30 dana."
+    },
+    "CHARTS": {
+      "TITLE": "Trendovi",
+      "PERIOD": "Period",
+      "LAST_MONTHS": "Zadnjih {{count}} mjeseci",
+      "ERROR_LOAD": "Grafikone nije moguće učitati.",
+      "PAID": "Plaćeno",
+      "UNPAID": "Neplaćeno",
+      "RESIDENTS": "Stanari",
+      "BEDS_NOW": "Kreveti (danas)",
+      "OCCUPIED": "Zauzeto",
+      "FREE": "Slobodno",
+      "FLOOR": "Sprat {{floor}}",
+      "PAYMENTS_COUNT": "Broj uplata: {{count}}",
+      "CHARGES_TITLE": "Mjesečna zaduženja",
+      "CHARGES_HINT": "Plaćeni i još neplaćeni iznos zaduženja po mjesecima",
+      "RESIDENTS_TITLE": "Stanari po mjesecima",
+      "RESIDENTS_HINT": "Studenti koji ovdje stanuju na kraju svakog mjeseca (za ovaj mjesec danas)",
+      "METHODS_TITLE": "Načini plaćanja",
+      "METHODS_HINT": "Uplate u zadnjih {{count}} mjeseci: karticom (Stripe) ili gotovinom na recepciji",
+      "FLOORS_TITLE": "Kreveti po spratovima",
+      "FLOORS_HINT": "Zauzeti i slobodni kreveti u aktivnim sobama danas",
+      "NO_PAYMENTS": "Nema uplata u ovom periodu.",
+      "NO_ROOMS": "Još nema aktivnih soba."
     }
   },
   "JOBS": {
