@@ -1,0 +1,95 @@
+// Same look as the dashboard cards (reception-dashboard.component.scss)
+$primary: #4976b5;
+$text: #2c3e50;
+$text-secondary: #546e7a;
+$error: #c62828;
+$error-bg: #ffebee;
+$border: rgba(73, 118, 181, 0.15);
+
+:host {
+  display: block;
+  margin-top: 24px;
+}
+
+.charts-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: $text;
+
+    mat-icon {
+      color: $primary;
+    }
+  }
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: $error-bg;
+  color: $error;
+
+  span {
+    flex: 1;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.card {
+  min-width: 0; // lets the canvas shrink inside the grid cell
+  padding: 20px 24px;
+  background: white;
+  border: 1px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08);
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .hint {
+    margin: 2px 0 12px;
+    font-size: 13px;
+    color: $text-secondary;
+  }
+
+  .empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 260px;
+    margin: 0;
+    color: $text-secondary;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
