@@ -38,7 +38,21 @@ public partial class DatabaseContext
     {
         configurationBuilder.Properties<decimal>().HavePrecision(18, 2);
         configurationBuilder.Properties<decimal?>().HavePrecision(18, 2);
+
+        // Every DateTime in this app is UTC (the names end in "Utc"), but SQL Server does not store
+        // that. Without this, a value read back has Kind = Unspecified, the JSON has no "Z", and the
+        // browser shows the UTC time as if it were local time (1-2 hours off in Sarajevo).
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
+        configurationBuilder.Properties<DateTime?>().HaveConversion<UtcNullableDateTimeConverter>();
     }
+
+    private sealed class UtcDateTimeConverter() : Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter<DateTime, DateTime>(
+        v => v,
+        v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
+
+    private sealed class UtcNullableDateTimeConverter() : Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter<DateTime?, DateTime?>(
+        v => v,
+        v => v == null ? v : DateTime.SpecifyKind(v.Value, DateTimeKind.Utc));
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

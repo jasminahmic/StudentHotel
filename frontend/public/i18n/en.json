@@ -92,7 +92,8 @@
     "ABSENCES": "Absences",
     "MY_ABSENCES": "My absences",
     "BLACKLIST": "Blacklist",
-    "DASHBOARD": "Dashboard"
+    "DASHBOARD": "Dashboard",
+    "JOBS": "Background jobs"
   },
   "HOME": {
     "WELCOME": "Welcome!",
@@ -944,6 +945,73 @@
     "MOVE_OUTS": {
       "TITLE": "Planned move-outs (next 30 days)",
       "EMPTY": "No move-outs planned in the next 30 days."
+    }
+  },
+  "JOBS": {
+    "TITLE": "Background jobs",
+    "SUBTITLE": "Tasks the app runs by itself on a schedule: their state, history and a manual start",
+    "HISTORY": "Run history",
+    "ERROR_LOAD": "Background jobs could not be loaded.",
+    "NO_DATA": "No job has run yet.",
+    "NO_DATA_FILTER": "No run matches the filters.",
+    "NAMES": {
+      "MONTHLY_CHARGES": "Monthly charges",
+      "PAYMENT_REMINDERS": "Payment reminders"
+    },
+    "DESCRIPTIONS": {
+      "MONTHLY_CHARGES": "Creates the new month's charge for every student who lives in a room. Existing charges are skipped.",
+      "PAYMENT_REMINDERS": "E-mails students whose charge is overdue. At most one reminder per charge every 7 days."
+    },
+    "SCHEDULE": {
+      "DAILY": "Every day at {{time}}",
+      "MONTHLY": "Every month on day {{day}} at {{time}}"
+    },
+    "RESULT": {
+      "MONTHLY_CHARGES": "{{processed}} created, {{skipped}} already existed",
+      "PAYMENT_REMINDERS": "{{processed}} e-mails sent, {{failed}} failed"
+    },
+    "STATUS": {
+      "RUNNING": "Running",
+      "SUCCEEDED": "Succeeded",
+      "FAILED": "Failed",
+      "NEVER": "Not run yet"
+    },
+    "TRIGGER": {
+      "SCHEDULE": "Scheduled",
+      "MANUAL": "Run now"
+    },
+    "CARD": {
+      "SCHEDULE": "Schedule",
+      "LAST_RUN": "Last run",
+      "NEXT_RUN": "Next run",
+      "NEXT_RUN_NOW": "In a moment (a planned run was missed)",
+      "NEVER_RAN": "Never",
+      "LAST_SUCCESS": "Last successful run: {{date}}",
+      "RUN_NOW": "Run now"
+    },
+    "FILTERS": {
+      "JOB": "Job",
+      "STATUS": "Status",
+      "TRIGGER": "Started by",
+      "DATE_FROM": "Started from",
+      "DATE_TO": "Started to"
+    },
+    "TABLE": {
+      "STARTED_AT": "Started",
+      "JOB": "Job",
+      "TRIGGER": "Started by",
+      "STATUS": "Status",
+      "RESULT": "Result",
+      "DURATION": "Duration"
+    },
+    "DIALOGS": {
+      "RUN_TITLE": "Run the job now?",
+      "RUN_MESSAGE": "\"{{name}}\" will start now, outside its schedule. It runs in the background; this page shows when it is done.",
+      "RUN_STARTED": "\"{{name}}\" has started."
+    },
+    "ERRORS": {
+      "ALREADY_RUNNING": "This job is already running. Wait until it is done.",
+      "START_FAILED": "The job could not be started. Please try again."
     }
   },
   "ACCOUNT": {
