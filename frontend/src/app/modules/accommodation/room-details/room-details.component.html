@@ -37,7 +37,8 @@
           {{ 'COMMON.BACK' | translate }}
         </button>
         @if (canMoveIn) {
-          <button mat-flat-button color="primary" (click)="onMoveIn()">
+          <!-- Online only (story #18) -->
+          <button mat-flat-button color="primary" (click)="onMoveIn()" [disabled]="!network.online()">
             <mat-icon>login</mat-icon>
             {{ 'ROOMS.DETAILS.MOVE_IN_HERE' | translate }}
           </button>
@@ -100,10 +101,18 @@
                   <td>{{ r.startDate | date : 'dd.MM.yyyy' }}</td>
                   <td>{{ r.plannedEndDate | date : 'dd.MM.yyyy' }}</td>
                   <td class="actions-col">
-                    <button mat-stroked-button class="move-out" (click)="onMoveOut(r)" [disabled]="isLoading">
-                      <mat-icon>logout</mat-icon>
-                      {{ 'CONTRACTS.MOVE_OUT' | translate }}
-                    </button>
+                    @if (offlineQueue.isPending('move-out', r.contractId)) {
+                      <!-- Moved out while offline, not sent yet (story #18) -->
+                      <span class="sync-chip" [matTooltip]="'PWA.WAITING_TO_SYNC_TOOLTIP' | translate">
+                        <mat-icon>schedule</mat-icon>
+                        {{ 'PWA.WAITING_TO_SYNC' | translate }}
+                      </span>
+                    } @else {
+                      <button mat-stroked-button class="move-out" (click)="onMoveOut(r)" [disabled]="isLoading">
+                        <mat-icon>logout</mat-icon>
+                        {{ 'CONTRACTS.MOVE_OUT' | translate }}
+                      </button>
+                    }
                   </td>
                 </tr>
               }

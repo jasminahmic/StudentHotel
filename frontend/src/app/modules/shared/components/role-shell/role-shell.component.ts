@@ -9,10 +9,12 @@ import { DialogHelperService } from '../../services/dialog-helper.service';
 import { DialogButton } from '../../models/dialog-config.model';
 import { MatDialog } from '@angular/material/dialog';
 import { ChangePasswordDialogComponent } from '../change-password-dialog/change-password-dialog.component';
+import { PwaService } from '../../../../core/services/offline/pwa.service';
 
 /**
  * Page frame for every role area (admin, reception, student, kitchen):
- * top bar (brand, area name, language, user menu with "change password", logout) + side menu + router outlet.
+ * top bar (brand, area name, install app, language, user menu with "change password", logout) + side menu + router outlet.
+ * Under the top bar: the offline bar (app-offline-status, story #18).
  * On small screens the menu is hidden and opens with the menu button.
  *
  * Route data: { area: 'reception' } -> menu from ROLE_MENUS
@@ -29,6 +31,8 @@ export class RoleShellComponent {
   private dialogHelper = inject(DialogHelperService);
   private dialog = inject(MatDialog);
   auth = inject(AuthFacadeService);
+  /** "Install app" button (story #18, PWA). */
+  pwa = inject(PwaService);
 
   menu: AreaMenu = ROLE_MENUS[this.route.snapshot.data['area'] as AppArea];
 

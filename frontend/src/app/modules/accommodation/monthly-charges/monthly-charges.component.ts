@@ -15,6 +15,8 @@ import { MonthlyChargesApiService } from '../../../api-services/monthly-charges/
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
 import { GenerateChargesDialogComponent } from './generate-charges-dialog/generate-charges-dialog.component';
 import { MarkPaidDialogComponent } from './mark-paid-dialog/mark-paid-dialog.component';
+import { NetworkStatusService } from '../../../core/services/offline/network-status.service';
+import { OfflineQueueService } from '../../../core/services/offline/offline-queue.service';
 
 /** One "Status" select in the UI; "overdue" is sent to the API as overdue=true. */
 export type ChargeStatusFilter = 'unpaid' | 'paid' | 'overdue' | null;
@@ -40,6 +42,10 @@ export class MonthlyChargesComponent
   private dialog = inject(MatDialog);
   private destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
+
+  /** Story #18 (PWA): online state and changes waiting to sync. */
+  network = inject(NetworkStatusService);
+  offlineQueue = inject(OfflineQueueService);
 
   /** Reception: "Mark as paid" for exceptional cash payments. */
   canMarkPaid = this.route.snapshot.data['canMarkPaid'] === true;
@@ -86,6 +92,11 @@ export class MonthlyChargesComponent
     this.typedFilterChange$
       .pipe(debounceTime(400), takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.onFilterChange());
+
+    // Story #18: reload after offline changes were sent to the server
+    this.offlineQueue.synced$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.loadPagedData());
 
     this.initList();
   }

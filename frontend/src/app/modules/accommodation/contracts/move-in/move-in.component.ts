@@ -16,6 +16,7 @@ import { ToasterService } from '../../../../core/services/toaster.service';
 import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
 import { DialogButton } from '../../../shared/models/dialog-config.model';
 import { CONTRACT_CONSTRAINTS, MoveInFormService } from '../services/move-in-form.service';
+import { NetworkStatusService } from '../../../../core/services/offline/network-status.service';
 
 /** Backend business-rule codes -> translation key of the message shown above the form. */
 const RULE_ERROR_KEYS: Record<string, string> = {
@@ -50,6 +51,8 @@ export class MoveInComponent
   private translate = inject(TranslateService);
   private dialogHelper = inject(DialogHelperService);
   private destroyRef = inject(DestroyRef);
+  /** Story #18 (PWA): this page needs the server, so saving is off while offline. */
+  network = inject(NetworkStatusService);
 
   students$!: Observable<StudentWithoutRoomDto[]>;
   rooms: FreeRoomDto[] = [];

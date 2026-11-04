@@ -20,6 +20,19 @@
 
     <span class="spacer"></span>
 
+    @if (pwa.canInstall()) {
+      <button
+        mat-icon-button
+        type="button"
+        class="install-button"
+        (click)="pwa.install()"
+        [matTooltip]="'PWA.INSTALL' | translate"
+        [attr.aria-label]="'PWA.INSTALL' | translate"
+      >
+        <mat-icon>install_desktop</mat-icon>
+      </button>
+    }
+
     <app-language-switcher></app-language-switcher>
 
     <!-- User menu: account actions for every role -->
@@ -77,6 +90,7 @@
     </mat-sidenav>
 
     <mat-sidenav-content class="shell-content">
+      <app-offline-status></app-offline-status>
       <router-outlet></router-outlet>
     </mat-sidenav-content>
   </mat-sidenav-container>

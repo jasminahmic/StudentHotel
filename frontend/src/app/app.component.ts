@@ -1,5 +1,7 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { PwaService } from './core/services/offline/pwa.service';
+import { OfflineQueueService } from './core/services/offline/offline-queue.service';
 
 @Component({
   selector: 'app-root',
@@ -10,6 +12,11 @@ import { TranslateService } from '@ngx-translate/core';
 export class AppComponent implements OnInit {
   protected readonly title = signal('rs1-frontend-2025-26');
   currentLang: string = 'bs';
+
+  // PWA (story #18): created at start-up, so the install event is not missed and
+  // offline changes are synced on any page as soon as the connection is back
+  private pwa = inject(PwaService);
+  private offlineQueue = inject(OfflineQueueService);
 
   constructor(private translate: TranslateService) {
     console.log('AppComponent constructor - initializing TranslateService');
