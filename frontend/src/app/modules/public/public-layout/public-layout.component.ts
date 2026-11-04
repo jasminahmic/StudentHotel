@@ -24,6 +24,7 @@ export class PublicLayoutComponent {
     { id: 'home', labelKey: 'LANDING.NAV.HOME' },
     { id: 'features', labelKey: 'LANDING.NAV.FEATURES' },
     { id: 'about', labelKey: 'LANDING.NAV.ABOUT' },
+    { id: 'gallery', labelKey: 'LANDING.NAV.GALLERY' },
     { id: 'how-it-works', labelKey: 'LANDING.NAV.HOW_IT_WORKS' },
     { id: 'contact', labelKey: 'LANDING.NAV.CONTACT' },
   ];

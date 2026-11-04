@@ -106,6 +106,7 @@
       "HOME": "Početna",
       "FEATURES": "Mogućnosti",
       "ABOUT": "O nama",
+      "GALLERY": "Galerija",
       "HOW_IT_WORKS": "Kako funkcioniše",
       "CONTACT": "Kontakt",
       "LOGIN": "Prijava",
@@ -152,6 +153,21 @@
       "BADGE_TITLE": "Recepcija 0–24",
       "BADGE_TEXT": "Svaki dan u godini",
       "IMAGE_ALT": "Zgrada studentskog hotela"
+    },
+    "SLIDESHOW": {
+      "KICKER": "Galerija",
+      "TITLE": "Pogled iznutra",
+      "SUBTITLE": "Sobe, zajednički prostori i zgrada u kojoj ćete živjeti.",
+      "PREVIOUS": "Prethodna fotografija",
+      "NEXT": "Sljedeća fotografija",
+      "GO_TO": "Prikaži fotografiju {{number}}",
+      "CAPTIONS": {
+        "BUILDING": "Zgrada izvana",
+        "ROOM": "Namještena studentska soba",
+        "DOUBLE_ROOM": "Dvokrevetna soba",
+        "COMMON_ROOM": "Zajednička prostorija za učenje i odmor",
+        "ENTRANCE": "Ulaz i recepcija"
+      }
     },
     "STEPS": {
       "KICKER": "Kako funkcioniše",
