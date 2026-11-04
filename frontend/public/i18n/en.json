@@ -106,6 +106,7 @@
       "HOME": "Home",
       "FEATURES": "Features",
       "ABOUT": "About",
+      "GALLERY": "Gallery",
       "HOW_IT_WORKS": "How it works",
       "CONTACT": "Contact",
       "LOGIN": "Log in",
@@ -152,6 +153,21 @@
       "BADGE_TITLE": "Reception 0–24",
       "BADGE_TEXT": "Every day of the year",
       "IMAGE_ALT": "The student hotel building"
+    },
+    "SLIDESHOW": {
+      "KICKER": "Gallery",
+      "TITLE": "A look inside",
+      "SUBTITLE": "Rooms, common areas and the building where you will live.",
+      "PREVIOUS": "Previous photo",
+      "NEXT": "Next photo",
+      "GO_TO": "Show photo {{number}}",
+      "CAPTIONS": {
+        "BUILDING": "The building from outside",
+        "ROOM": "A furnished student room",
+        "DOUBLE_ROOM": "A double room",
+        "COMMON_ROOM": "The common room for studying and relaxing",
+        "ENTRANCE": "Entrance and reception"
+      }
     },
     "STEPS": {
       "KICKER": "How it works",

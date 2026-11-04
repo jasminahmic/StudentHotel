@@ -127,6 +127,19 @@
   </div>
 </section>
 
+<!-- GALLERY: photo slideshow (Carousel pattern) -->
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="section-header" appReveal>
+      <span class="kicker">{{ 'LANDING.SLIDESHOW.KICKER' | translate }}</span>
+      <h2>{{ 'LANDING.SLIDESHOW.TITLE' | translate }}</h2>
+      <p class="lead">{{ 'LANDING.SLIDESHOW.SUBTITLE' | translate }}</p>
+    </div>
+
+    <app-slideshow [appReveal]="150"></app-slideshow>
+  </div>
+</section>
+
 <!-- HOW IT WORKS -->
 <section id="how-it-works" class="section section-tinted">
   <div class="container">
