@@ -13,6 +13,7 @@ import { LanguageSwitcherComponent } from './components/language-switcher/langua
 import { RoleShellComponent } from './components/role-shell/role-shell.component';
 import { RoleHomeComponent } from './components/role-home/role-home.component';
 import { ChangePasswordDialogComponent } from './components/change-password-dialog/change-password-dialog.component';
+import { OfflineStatusComponent } from './components/offline-status/offline-status.component';
 
 
 
@@ -25,7 +26,8 @@ import { ChangePasswordDialogComponent } from './components/change-password-dial
     LanguageSwitcherComponent,
     RoleShellComponent,
     RoleHomeComponent,
-    ChangePasswordDialogComponent
+    ChangePasswordDialogComponent,
+    OfflineStatusComponent // story #18: offline bar in the role shell
   ],
   imports: [
     CommonModule,

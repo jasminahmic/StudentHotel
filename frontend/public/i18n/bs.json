@@ -1227,5 +1227,29 @@
     "CONFLICT": "Ova akcija je u konfliktu sa postojećim podacima.",
     "VALIDATION": "Provjerite formu za greške.",
     "UNKNOWN": "Nepoznata greška."
+  },
+  "PWA": {
+    "OFFLINE": "Niste povezani na internet.",
+    "SERVER_UNREACHABLE": "Server nije dostupan.",
+    "SAVED_DATA_FROM": "Prikazani su sačuvani podaci od {{time}}.",
+    "OFFLINE_HINT": "Gotovinske uplate i iseljenja se čuvaju i šalju kad se veza vrati. Useljenje, crna lista i ostale izmjene traže internet.",
+    "PENDING": "{{count}} čeka na slanje",
+    "SYNC_NOW": "Pošalji sada",
+    "SYNCING": "Slanje...",
+    "SYNCED": "Broj izmjena napravljenih bez interneta sačuvanih na serveru: {{count}}.",
+    "SYNC_REJECTED": "{{what}} nije sačuvano: {{reason}}",
+    "SYNC_REJECTED_GENERIC": "server to nije prihvatio.",
+    "WAITING_TO_SYNC": "Čeka na slanje",
+    "WAITING_TO_SYNC_TOOLTIP": "Sačuvano bez interneta; šalje se na server kad se veza vrati.",
+    "QUEUED_MARK_PAID": "Niste povezani na internet. Gotovinska uplata za {{student}} je sačuvana i bit će poslana kad se veza vrati.",
+    "QUEUED_MOVE_OUT": "Niste povezani na internet. Iseljenje za {{student}} je sačuvano i bit će poslano kad se veza vrati.",
+    "QUEUE_ERROR": "Izmjenu nije moguće sačuvati na ovom uređaju.",
+    "KIND": {
+      "MARK_PAID": "Gotovinska uplata za {{student}}",
+      "MOVE_OUT": "Iseljenje za {{student}}"
+    },
+    "INSTALL": "Instaliraj aplikaciju",
+    "UPDATE_AVAILABLE": "Dostupna je nova verzija aplikacije.",
+    "RELOAD": "Osvježi"
   }
 }

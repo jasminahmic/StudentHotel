@@ -99,3 +99,9 @@ export interface MoveOutCommand {
   endDate: string;
   note?: string | null;
 }
+
+/** Move-out business-rule codes (409) -> translation key of the message. */
+export const MOVE_OUT_ERROR_KEYS: Record<string, string> = {
+  'contracts.already_ended': 'CONTRACTS.ERRORS.ALREADY_ENDED',
+  'contracts.end_before_start': 'CONTRACTS.ERRORS.END_BEFORE_START',
+};

@@ -9,7 +9,7 @@
       </div>
     </div>
 
-    <button mat-flat-button color="primary" class="new-button" (click)="onCreate()">
+    <button mat-flat-button color="primary" class="new-button" (click)="onCreate()" [disabled]="!network.online()">
       <mat-icon>add</mat-icon>
       {{ 'BLACKLIST.NEW_ENTRY' | translate }}
     </button>
