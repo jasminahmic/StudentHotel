@@ -25,6 +25,7 @@ import {
 import { ContractsApiService } from '../../../../api-services/contracts/contracts-api.service';
 import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
 import { DialogButton, DialogType } from '../../../shared/models/dialog-config.model';
+import { NetworkStatusService } from '../../../../core/services/offline/network-status.service';
 import {
   MoveOutDialogComponent,
   MoveOutDialogData
@@ -73,6 +74,8 @@ export class BlacklistUpsertComponent
   private contractsApi = inject(ContractsApiService);
   private dialogHelper = inject(DialogHelperService);
   private dialog = inject(MatDialog);
+  /** Story #18 (PWA): this page needs the server, so saving is off while offline. */
+  network = inject(NetworkStatusService);
 
   entryId: number | null = null;
   students$: Observable<BlacklistCandidateDto[]> = of([]);

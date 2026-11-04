@@ -13,6 +13,8 @@ import {
 import { ContractsApiService } from '../../../api-services/contracts/contracts-api.service';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
 import { MoveOutDialogComponent, MoveOutDialogData } from './move-out-dialog/move-out-dialog.component';
+import { NetworkStatusService } from '../../../core/services/offline/network-status.service';
+import { OfflineQueueService } from '../../../core/services/offline/offline-queue.service';
 
 /**
  * Contracts list. The same page is used in the admin and the reception area
@@ -34,6 +36,10 @@ export class ContractsComponent
   private translate = inject(TranslateService);
   private dialog = inject(MatDialog);
   private destroyRef = inject(DestroyRef);
+
+  /** Story #18 (PWA): online state and changes waiting to sync. */
+  network = inject(NetworkStatusService);
+  offlineQueue = inject(OfflineQueueService);
 
   typedFilterChange$ = new Subject<void>();
 
@@ -65,6 +71,11 @@ export class ContractsComponent
     this.typedFilterChange$
       .pipe(debounceTime(400), takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.onFilterChange());
+
+    // Story #18: reload after offline changes were sent to the server
+    this.offlineQueue.synced$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.loadPagedData());
 
     this.initList();
   }

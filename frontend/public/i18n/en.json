@@ -1227,5 +1227,29 @@
     "CONFLICT": "This action conflicts with existing data.",
     "VALIDATION": "Please check the form for errors.",
     "UNKNOWN": "Unknown error occurred."
+  },
+  "PWA": {
+    "OFFLINE": "You are offline.",
+    "SERVER_UNREACHABLE": "The server cannot be reached.",
+    "SAVED_DATA_FROM": "Showing saved data from {{time}}.",
+    "OFFLINE_HINT": "Cash payments and move-outs are saved and sent when the connection is back. Move-in, blacklist and other changes need internet.",
+    "PENDING": "{{count}} waiting to sync",
+    "SYNC_NOW": "Sync now",
+    "SYNCING": "Syncing...",
+    "SYNCED": "{{count}} offline change(s) saved on the server.",
+    "SYNC_REJECTED": "{{what}} was not saved: {{reason}}",
+    "SYNC_REJECTED_GENERIC": "the server did not accept it.",
+    "WAITING_TO_SYNC": "Waiting to sync",
+    "WAITING_TO_SYNC_TOOLTIP": "Saved offline; it is sent to the server when the connection is back.",
+    "QUEUED_MARK_PAID": "You are offline. The cash payment for {{student}} is saved and will be sent when the connection is back.",
+    "QUEUED_MOVE_OUT": "You are offline. The move-out of {{student}} is saved and will be sent when the connection is back.",
+    "QUEUE_ERROR": "Could not save the change on this device.",
+    "KIND": {
+      "MARK_PAID": "Cash payment for {{student}}",
+      "MOVE_OUT": "Move-out of {{student}}"
+    },
+    "INSTALL": "Install app",
+    "UPDATE_AVAILABLE": "A new version of the app is available.",
+    "RELOAD": "Reload"
   }
 }

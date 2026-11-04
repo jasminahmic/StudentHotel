@@ -125,7 +125,7 @@
             {{ 'COMMON.CANCEL' | translate }}
           </button>
 
-          <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid || isLoading">
+          <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid || isLoading || !network.online()">
             <mat-icon>login</mat-icon>
             {{ 'CONTRACTS.MOVE_IN' | translate }}
           </button>

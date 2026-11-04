@@ -74,7 +74,8 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json"
             },
             "staging": {
               "budgets": [
@@ -99,6 +100,9 @@
                   "with": "src/environments/environment.staging.ts"
                 }
               ]
+            },
+            "pwa": {
+              "budgets": []
             },
             "development": {
               "optimization": false,

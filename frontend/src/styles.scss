@@ -130,3 +130,25 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     transition: none;
   }
 }
+
+// Story #18 (PWA): "Waiting to sync" marker on rows changed offline
+// (charges, contracts, room details). Global because three pages use it.
+.sync-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #123842;
+  background: #fdf1df;
+  border: 1px solid #f2a541;
+
+  .mat-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+  }
+}

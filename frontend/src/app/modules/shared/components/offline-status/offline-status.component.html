@@ -1,0 +1,35 @@
+@if (!network.online() || network.savedDataFrom() || queue.pending().length > 0) {
+  <div class="offline-bar" [class.is-offline]="!network.online() || network.savedDataFrom()" role="status">
+    <mat-icon class="bar-icon">{{ network.online() && !network.savedDataFrom() ? 'cloud_sync' : 'cloud_off' }}</mat-icon>
+
+    <div class="text">
+      @if (!network.online()) {
+        <strong>{{ 'PWA.OFFLINE' | translate }}</strong>
+      } @else if (network.savedDataFrom()) {
+        <strong>{{ 'PWA.SERVER_UNREACHABLE' | translate }}</strong>
+      }
+
+      @if (network.savedDataFrom(); as savedAt) {
+        <span>{{ 'PWA.SAVED_DATA_FROM' | translate : { time: (savedAt | date : 'dd.MM. HH:mm') } }}</span>
+      }
+
+      @if ((!network.online() || network.savedDataFrom()) && queue.canQueue()) {
+        <span class="hint">{{ 'PWA.OFFLINE_HINT' | translate }}</span>
+      }
+    </div>
+
+    @if (queue.pending().length > 0) {
+      <span class="pending-chip">
+        <mat-icon>schedule</mat-icon>
+        {{ 'PWA.PENDING' | translate : { count: queue.pending().length } }}
+      </span>
+
+      @if (network.online()) {
+        <button mat-stroked-button type="button" class="sync-button" (click)="onSyncNow()" [disabled]="queue.syncing()">
+          <mat-icon>sync</mat-icon>
+          {{ (queue.syncing() ? 'PWA.SYNCING' : 'PWA.SYNC_NOW') | translate }}
+        </button>
+      }
+    }
+  </div>
+}

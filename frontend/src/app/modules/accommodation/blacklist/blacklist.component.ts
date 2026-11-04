@@ -17,6 +17,7 @@ import { ToasterService } from '../../../core/services/toaster.service';
 import { DialogHelperService } from '../../shared/services/dialog-helper.service';
 import { DialogButton } from '../../shared/models/dialog-config.model';
 import { MoveInFormService } from '../contracts/services/move-in-form.service';
+import { NetworkStatusService } from '../../../core/services/offline/network-status.service';
 import { LiftBlacklistDialogComponent, LiftBlacklistDialogData } from './lift-blacklist-dialog/lift-blacklist-dialog.component';
 
 /**
@@ -42,6 +43,8 @@ export class BlacklistComponent
   private dialogHelper = inject(DialogHelperService);
   private dialog = inject(MatDialog);
   private destroyRef = inject(DestroyRef);
+  /** Story #18 (PWA): this page needs the server, so saving is off while offline. */
+  network = inject(NetworkStatusService);
 
   typedFilterChange$ = new Subject<void>();
 

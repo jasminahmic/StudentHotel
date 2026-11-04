@@ -16,6 +16,7 @@ import {
 import { AuthStorageService } from './auth-storage.service';
 import { CurrentUserDto } from './current-user.dto';
 import { JwtPayloadDto } from './jwt-payload.dto';
+import { API_CACHE_STORE, offlineDb } from '../offline/offline-db';
 
 /**
  * Glavni auth servis (façade).
@@ -82,6 +83,10 @@ export class AuthFacadeService {
 
     // 1) lokalno očisti (optimistic logout)
     this.clearUserState();
+
+    // Data saved for offline use must not stay for the next user (story #18).
+    // Changes waiting to sync are kept (OfflineQueueService): they are sent when this user logs in again.
+    offlineDb.clear(API_CACHE_STORE).catch(() => undefined);
 
     // 2) nema refresh tokena → nema ni API poziva
     if (!refreshToken) {
