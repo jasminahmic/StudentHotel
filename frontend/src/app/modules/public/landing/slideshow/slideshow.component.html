@@ -1,0 +1,74 @@
+<!-- src/app/modules/public/landing/slideshow/slideshow.component.html -->
+
+<div
+  class="slideshow"
+  tabindex="0"
+  role="region"
+  aria-roledescription="carousel"
+  [attr.aria-label]="'LANDING.SLIDESHOW.TITLE' | translate"
+  (mouseenter)="pause()"
+  (mouseleave)="resume()"
+  (focusin)="pause()"
+  (focusout)="resume()"
+  (keydown)="onKeydown($event)"
+>
+  <!-- All slides lie on top of each other; only the current one is visible (fade) -->
+  <div class="slides">
+    @for (slide of slides; track slide.image; let i = $index) {
+      <figure
+        class="slide"
+        [class.active]="i === current()"
+        [attr.aria-hidden]="i !== current()"
+      >
+        @if (hasImage(i)) {
+          <img
+            [src]="slide.image"
+            [alt]="'LANDING.SLIDESHOW.CAPTIONS.' + slide.captionKey | translate"
+            (error)="onImageError(i)"
+          />
+        } @else {
+          <div class="slide-placeholder"><mat-icon>{{ slide.icon }}</mat-icon></div>
+        }
+
+        <figcaption>
+          {{ 'LANDING.SLIDESHOW.CAPTIONS.' + slide.captionKey | translate }}
+        </figcaption>
+      </figure>
+    }
+  </div>
+
+  <span class="counter">{{ current() + 1 }} / {{ slides.length }}</span>
+
+  <button
+    mat-icon-button
+    type="button"
+    class="nav-button prev"
+    [attr.aria-label]="'LANDING.SLIDESHOW.PREVIOUS' | translate"
+    (click)="onPreviousClick()"
+  >
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+
+  <button
+    mat-icon-button
+    type="button"
+    class="nav-button next"
+    [attr.aria-label]="'LANDING.SLIDESHOW.NEXT' | translate"
+    (click)="onNextClick()"
+  >
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div>
+
+<div class="dots">
+  @for (slide of slides; track slide.image; let i = $index) {
+    <button
+      type="button"
+      class="dot"
+      [class.active]="i === current()"
+      [attr.aria-label]="'LANDING.SLIDESHOW.GO_TO' | translate: { number: i + 1 }"
+      [attr.aria-current]="i === current()"
+      (click)="onDotClick(i)"
+    ></button>
+  }
+</div>

@@ -4,6 +4,7 @@ import {PublicRoutingModule} from './public-routing-module';
 import {PublicLayoutComponent} from './public-layout/public-layout.component';
 import {LandingComponent} from './landing/landing.component';
 import {RevealDirective} from './landing/reveal.directive';
+import {SlideshowComponent} from './landing/slideshow/slideshow.component';
 import {SharedModule} from '../shared/shared-module';
 
 
@@ -11,7 +12,8 @@ import {SharedModule} from '../shared/shared-module';
   declarations: [
     PublicLayoutComponent,
     LandingComponent,
-    RevealDirective
+    RevealDirective,
+    SlideshowComponent
   ],
   imports: [
     SharedModule,
