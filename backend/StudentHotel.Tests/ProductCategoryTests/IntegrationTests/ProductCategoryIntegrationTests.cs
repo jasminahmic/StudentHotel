@@ -2,7 +2,9 @@
 
 namespace StudentHotel.Tests.ProductCategoryTests.IntegrationTests;
 
-public class ProductCategoryIntegrationTests : IClassFixture<CustomWebApplicationFactory<Program>>
+// Same collection as the auth tests: one shared API host, so two hosts never start in parallel
+[Collection(IntegrationTestCollection.Name)]
+public class ProductCategoryIntegrationTests
 {
     private readonly HttpClient _client;
 
