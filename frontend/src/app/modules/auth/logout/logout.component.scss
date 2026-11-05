@@ -1,271 +1,105 @@
-.logout-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
-  padding: 20px;
-  position: relative;
-  overflow: hidden;
+// Base look comes from login.component.scss (see styleUrls)
+$teal-dark: #123842;
+$teal: #1f5b6b;
+$teal-light: #e7f1f3;
+$amber: #f2a541;
+$text-muted: #5f7178;
 
-  // Dekorativni elementi u pozadini
-  &::before {
-    content: '';
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(66, 165, 245, 0.1) 0%, transparent 70%);
-    top: -250px;
-    right: -250px;
-    border-radius: 50%;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(100, 181, 246, 0.15) 0%, transparent 70%);
-    bottom: -200px;
-    left: -200px;
-    border-radius: 50%;
-  }
-}
-
-.logout-card {
-  max-width: 480px;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(20px);
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(66, 165, 245, 0.2), 0 2px 8px rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(144, 202, 249, 0.3);
-  overflow: hidden;
-  position: relative;
-  z-index: 1;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(66, 165, 245, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
-  }
-
-  mat-card-header {
-    background: linear-gradient(135deg, #42a5f5 0%, #64b5f6 100%);
-    margin: 0;
-    padding: 32px 24px;
-    border-radius: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    position: relative;
-    overflow: hidden;
-
-    // Dekorativni pattern
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    .header-icon {
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 50%;
-      width: 56px;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(10px);
-      border: 2px solid rgba(255, 255, 255, 0.3);
-
-      mat-icon {
-        color: white;
-        font-size: 28px;
-        width: 28px;
-        height: 28px;
-      }
-    }
-
-    mat-card-title {
-      color: white;
-      font-size: 26px;
-      font-weight: 600;
-      margin: 0;
-      text-align: center;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      letter-spacing: 0.5px;
-    }
-  }
-
-  mat-card-content {
-    padding: 40px 32px 32px;
-
-    .logout-icon-container {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 20px;
-
-      .logout-icon {
-        font-size: 64px;
-        width: 64px;
-        height: 64px;
-        color: #66bb6a;
-        animation: scaleIn 0.5s ease-out;
-      }
-    }
-
-    .logout-message {
-      color: #546e7a;
-      font-size: 16px;
-      text-align: center;
-      margin-bottom: 32px;
-      line-height: 1.6;
-      font-weight: 400;
-    }
-  }
-}
-
-.logout-progress {
+.state-box {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  background: #f5f5f5;
-  padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #e0e0e0;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: $text-muted;
 
-  mat-progress-bar {
-    height: 8px;
-    border-radius: 4px;
-
-    ::ng-deep .mat-progress-bar-fill::after {
-      background-color: #42a5f5;
-    }
-
-    ::ng-deep .mat-progress-bar-buffer {
-      background-color: #e3f2fd;
-    }
-
-    ::ng-deep .mat-progress-bar-background {
-      fill: #e3f2fd;
-    }
-  }
-
-  .logout-countdown {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: #1976d2;
-    font-size: 15px;
-    font-weight: 500;
-
-    .countdown-icon {
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
-      color: #42a5f5;
-    }
-
-    span {
-      letter-spacing: 0.3px;
-    }
+  .subtitle {
+    margin-bottom: 24px;
   }
 }
 
-// Animacije
-@keyframes scaleIn {
+// Teal check mark in a light circle with an amber ring
+.state-icon {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: $teal-light;
+  box-shadow: 0 0 0 4px rgba($amber, 0.55);
+  animation: pop-in 0.45s ease-out;
+
+  mat-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 56px;
+    color: $teal;
+  }
+}
+
+.countdown {
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.countdown-track {
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: $teal-light;
+}
+
+.countdown-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, $teal 0%, $amber 100%);
+  transition: width 1s linear;
+}
+
+.countdown-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: $text-muted;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: $amber;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.home-button {
+  height: 48px;
+  border-radius: 12px;
+  color: $teal !important;
+  border-color: rgba($teal, 0.4) !important;
+
+  &:hover {
+    background: $teal-light;
+    color: $teal-dark !important;
+  }
+}
+
+@keyframes pop-in {
   from {
-    transform: scale(0);
+    transform: scale(0.6);
     opacity: 0;
   }
   to {
     transform: scale(1);
     opacity: 1;
-  }
-}
-
-// Responzivnost
-@media (max-width: 600px) {
-  .logout-wrapper {
-    padding: 16px;
-  }
-
-  .logout-card {
-    mat-card-header {
-      padding: 24px 16px;
-
-      .header-icon {
-        width: 48px;
-        height: 48px;
-
-        mat-icon {
-          font-size: 24px;
-          width: 24px;
-          height: 24px;
-        }
-      }
-
-      mat-card-title {
-        font-size: 22px;
-      }
-    }
-
-    mat-card-content {
-      padding: 32px 20px 24px;
-
-      .logout-icon-container {
-        .logout-icon {
-          font-size: 56px;
-          width: 56px;
-          height: 56px;
-        }
-      }
-
-      .logout-message {
-        font-size: 15px;
-        margin-bottom: 24px;
-      }
-    }
-  }
-
-  .logout-progress {
-    padding: 16px;
-  }
-}
-
-@media (max-width: 400px) {
-  .logout-card {
-    mat-card-header {
-      mat-card-title {
-        font-size: 20px;
-      }
-    }
-
-    mat-card-content {
-      .logout-message {
-        font-size: 14px;
-      }
-    }
-  }
-
-  .logout-progress {
-    .logout-countdown {
-      font-size: 14px;
-
-      .countdown-icon {
-        font-size: 18px;
-        width: 18px;
-        height: 18px;
-      }
-    }
   }
 }
