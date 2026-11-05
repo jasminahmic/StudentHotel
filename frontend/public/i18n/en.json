@@ -36,7 +36,12 @@
     "LOGOUT": {
       "TITLE": "Logout",
       "MESSAGE": "Logging you out of the system...",
-      "REDIRECT_IN": "Redirecting in {{seconds}}s"
+      "REDIRECT_IN": "Redirecting in {{seconds}}s",
+      "HERO_TITLE": "See you soon!",
+      "HERO_TEXT": "Your session is closed. Log in again whenever you need your room, charges or payments.",
+      "DONE_TITLE": "You are logged out",
+      "DONE_TEXT": "You have been safely logged out of StudentHotel.",
+      "LOGIN_AGAIN": "Log in again"
     },
     "ACTIVATE": {
       "HERO_TITLE": "Almost there",

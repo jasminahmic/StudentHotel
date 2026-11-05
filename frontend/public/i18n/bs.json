@@ -36,7 +36,12 @@
     "LOGOUT": {
       "TITLE": "Odjava",
       "MESSAGE": "Odjavljivanje sa sistema...",
-      "REDIRECT_IN": "Preusmjeravanje za {{seconds}}s"
+      "REDIRECT_IN": "Preusmjeravanje za {{seconds}}s",
+      "HERO_TITLE": "Vidimo se uskoro!",
+      "HERO_TEXT": "Vaša sesija je zatvorena. Prijavite se ponovo kad god vam zatreba soba, zaduženja ili plaćanja.",
+      "DONE_TITLE": "Odjavljeni ste",
+      "DONE_TEXT": "Uspješno ste se odjavili iz StudentHotela.",
+      "LOGIN_AGAIN": "Prijavi se ponovo"
     },
     "ACTIVATE": {
       "HERO_TITLE": "Još samo korak",
