@@ -1,4 +1,3 @@
-// src/app/core/services/auth/current-user.service.ts
 import { Injectable, inject, computed } from '@angular/core';
 import { AuthFacadeService } from './auth-facade.service';
 
@@ -6,7 +5,7 @@ import { AuthFacadeService } from './auth-facade.service';
 export class CurrentUserService {
   private auth = inject(AuthFacadeService);
 
-  /** Signal koji UI može čitati (readonly) */
+  /** Read-only signal for the UI */
   currentUser = computed(() => this.auth.currentUser());
 
   isAuthenticated = computed(() => this.auth.isAuthenticated());

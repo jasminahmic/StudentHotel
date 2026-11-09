@@ -1,17 +1,18 @@
-<button mat-button type="button" class="lang-button" [matMenuTriggerFor]="langMenu">
-  <span class="flag">{{ current?.flag }}</span>
-  <span class="code">{{ currentLang | uppercase }}</span>
-  <mat-icon iconPositionEnd>expand_more</mat-icon>
-</button>
+<div class="lang-switch" role="group" [attr.aria-label]="'COMMON.LANGUAGE' | translate">
+  <span class="thumb" [style.transform]="'translateX(' + activeIndex * 100 + '%)'" aria-hidden="true"></span>
 
-<mat-menu #langMenu="matMenu" xPosition="before">
   @for (lang of languages; track lang.code) {
-    <button mat-menu-item type="button" (click)="switchLanguage(lang.code)">
-      <span class="flag">{{ lang.flag }}</span>
-      <span>{{ lang.name }}</span>
-      @if (lang.code === currentLang) {
-        <mat-icon class="check">check</mat-icon>
-      }
+    <button
+      type="button"
+      class="option"
+      [class.active]="lang.code === currentLang"
+      [attr.aria-pressed]="lang.code === currentLang"
+      [attr.lang]="lang.code"
+      [attr.aria-label]="lang.name"
+      [title]="lang.name"
+      (click)="switchLanguage(lang.code)"
+    >
+      {{ lang.code | uppercase }}
     </button>
   }
-</mat-menu>
+</div>

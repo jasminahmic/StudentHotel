@@ -1,15 +1,92 @@
-.lang-button {
-  color: inherit;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+// Same teal + amber colours as the login and landing pages
+$teal-dark: #123842;
+$teal: #1f5b6b;
+$teal-light: #e7f1f3;
+$amber: #f2a541;
+$white: #ffffff;
+
+:host {
+  display: inline-flex;
+
+  // Light pages (default)
+  --lang-track: #{$teal-light};
+  --lang-border: #{rgba($teal, 0.14)};
+  --lang-text: #{rgba($teal-dark, 0.55)};
+  --lang-text-hover: #{$teal-dark};
+  --lang-text-active: #{$teal-dark};
+  --lang-thumb: #{$white};
+  --lang-thumb-shadow: 0 1px 3px #{rgba($teal-dark, 0.18)}, 0 1px 1px #{rgba($teal-dark, 0.06)};
 }
 
-.flag {
-  margin-right: 8px;
-  font-size: 18px;
+// Dark teal toolbar of the role pages
+:host(.on-dark) {
+  --lang-track: #{rgba($white, 0.12)};
+  --lang-border: #{rgba($white, 0.2)};
+  --lang-text: #{rgba($white, 0.75)};
+  --lang-text-hover: #{$white};
+  --lang-text-active: #{$teal-dark};
+  --lang-thumb: #{$white};
+  --lang-thumb-shadow: 0 1px 4px #{rgba(0, 0, 0, 0.2)};
 }
 
-.check {
-  margin-left: 12px;
-  margin-right: 0;
+.lang-switch {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr; // both options the same width, so the thumb fits exactly
+  padding: 3px;
+  border: 1px solid var(--lang-border);
+  border-radius: 999px;
+  background: var(--lang-track);
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 2);
+  border-radius: 999px;
+  background: var(--lang-thumb);
+  box-shadow: var(--lang-thumb-shadow);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.option {
+  position: relative; // above the thumb
+  z-index: 1;
+  min-width: 40px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lang-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--lang-text-hover);
+  }
+
+  &.active {
+    color: var(--lang-text-active);
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $amber;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .option {
+    transition: none;
+  }
 }

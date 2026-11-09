@@ -1,4 +1,4 @@
-// payload kako dolazi iz JWT-a
+// JWT payload as it comes from the token
 export interface JwtPayloadDto {
   sub: string;
   email: string;

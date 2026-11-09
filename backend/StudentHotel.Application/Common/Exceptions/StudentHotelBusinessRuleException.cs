@@ -7,7 +7,7 @@
 /// but situations where a request cannot be executed because it would
 /// violate business logic.
 ///
-/// Example: attempting to disable a category that still contains active products.
+/// Example: moving a student into a room that has no free bed ("contracts.room_full").
 /// </summary>
 public sealed class StudentHotelBusinessRuleException : Exception
 {

@@ -101,9 +101,6 @@
                 }
               ]
             },
-            "pwa": {
-              "budgets": []
-            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

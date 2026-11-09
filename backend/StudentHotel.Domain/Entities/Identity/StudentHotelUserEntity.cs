@@ -1,6 +1,5 @@
 ﻿// StudentHotelUserEntity.cs
 using StudentHotel.Domain.Common;
-using StudentHotel.Domain.Entities.Catalog;
 
 namespace StudentHotel.Domain.Entities.Identity;
 
@@ -29,11 +28,8 @@ public sealed class StudentHotelUserEntity : BaseEntity
 
     public ICollection<RefreshTokenEntity> RefreshTokens { get; private set; } = new List<RefreshTokenEntity>();
 
-    // Many-to-many: User's favorite products
-    public ICollection<UserProductFavoriteEntity> FavoriteProducts { get; private set; } = new List<UserProductFavoriteEntity>();
-
     /// <summary>
-    /// The role as one value, or null if no flag is set (template demo users).
+    /// The role as one value, or null if no flag is set.
     /// </summary>
     public UserRole? GetRole() =>
         IsAdmin ? UserRole.Admin :

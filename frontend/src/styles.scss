@@ -1,112 +1,89 @@
-
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@use './theme-colors' as theme;
+
+// ===========================
+// THEME: our teal + amber (story #22)
+// ===========================
+// The palettes in _theme-colors.scss are generated from our two colours with
+// `ng generate @angular/material:theme-color --primary-color=#1f5b6b --tertiary-color=#f2a541`.
+// Every Material control (buttons, inputs, checkboxes, tabs, datepicker...) takes its colour from here.
+
+$teal-dark: #123842;
+$teal: #1f5b6b;
+$amber: #f2a541;
 
 html {
+  color-scheme: light;
+
   @include mat.theme((
     color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
+      primary: theme.$primary-palette,
+      tertiary: theme.$tertiary-palette,
     ),
-    typography: Roboto,
+    // One font for the whole app (body and headings): Plus Jakarta Sans, loaded in index.html
+    typography: (
+      plain-family: ('Plus Jakarta Sans', system-ui, sans-serif),
+      brand-family: ('Plus Jakarta Sans', system-ui, sans-serif),
+      regular-weight: 400,
+      medium-weight: 500,
+      bold-weight: 700,
+    ),
     density: 0,
+  ));
+
+  // The generated tone for buttons is a bit lighter; use our exact teal
+  @include mat.theme-overrides((
+    primary: $teal,
   ));
 }
 
+html,
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
-  margin: 0;
-}
-
-
-html, body {
   height: 100%;
 }
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
 }
-
-
-
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
-
-// Add this to your global styles.scss
 
 // ===========================
-// TOASTER / SNACKBAR STYLES
+// TOASTER / SNACKBAR (ToasterService panelClass)
 // ===========================
+// Dark teal card with a coloured stripe on the left; the stripe and the button show the type.
 
-.snackbar-success {
-  background-color: #4caf50 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label {
-    color: white !important;
-  }
-
-  .mat-mdc-button {
-    color: white !important;
-  }
-}
-
-.snackbar-error {
-  background-color: #f44336 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label {
-    color: white !important;
-  }
-
-  .mat-mdc-button {
-    color: white !important;
-  }
-}
-
-.snackbar-warning {
-  background-color: #ff9800 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label {
-    color: white !important;
-  }
-
-  .mat-mdc-button {
-    color: white !important;
-  }
-}
-
+.snackbar-success,
+.snackbar-error,
+.snackbar-warning,
 .snackbar-info {
-  background-color: #2196f3 !important;
-  color: white !important;
+  --toast-accent: #{$amber};
+
+  .mdc-snackbar__surface {
+    background-color: $teal-dark !important;
+    border-left: 4px solid var(--toast-accent);
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba($teal-dark, 0.25) !important;
+  }
 
   .mat-mdc-snack-bar-label {
-    color: white !important;
+    color: #ffffff !important;
+    font-weight: 500;
   }
 
-  .mat-mdc-button {
-    color: white !important;
+  .mat-mdc-snack-bar-action,
+  .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled) {
+    color: var(--toast-accent) !important;
+    font-weight: 600;
   }
 }
+
+.snackbar-success { --toast-accent: #4fc08d; }
+.snackbar-error   { --toast-accent: #ff7b72; }
+.snackbar-warning { --toast-accent: #{$amber}; }
+.snackbar-info    { --toast-accent: #7cc4d6; }
 
 // ===========================
 // SCROLL REVEAL (RevealDirective, used on the landing page)

@@ -51,15 +51,6 @@ export const ROLE_MENUS: Record<AppArea, AreaMenu> = {
           { labelKey: 'MENU.JOBS', icon: 'schedule', route: '/admin/jobs' },
         ],
       },
-      // Course template examples, deleted in story #21
-      {
-        titleKey: 'MENU.SECTIONS.TEMPLATE',
-        items: [
-          { labelKey: 'MENU.CATEGORIES', icon: 'category', route: '/admin/product-categories' },
-          { labelKey: 'MENU.PRODUCTS', icon: 'inventory_2', route: '/admin/products' },
-          { labelKey: 'MENU.ORDERS', icon: 'shopping_cart', route: '/admin/orders' },
-        ],
-      },
     ],
   },
   reception: {

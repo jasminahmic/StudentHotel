@@ -1,0 +1,144 @@
+@use '@angular/material' as mat;
+
+// Teal palette (same as the role shell and login)
+$teal: #1f5b6b;
+$teal-light: #2f7d8f;
+$teal-lighter: #e7f1f3;
+$text-secondary: #5f7178;
+$border: rgba($teal, 0.15);
+
+.paginator-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  background: #ffffff;
+  border-top: 1px solid $border;
+  border-radius: 0 0 16px 16px;
+}
+
+.paginator-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: $text-secondary;
+  font-size: 14px;
+
+  .info-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: $teal;
+  }
+
+  strong {
+    color: $teal;
+    font-weight: 600;
+  }
+
+  .info-divider {
+    color: rgba($teal, 0.3);
+  }
+}
+
+.paginator-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-size-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $text-secondary;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+// Small outlined select (Material 21 design tokens, no ::ng-deep)
+.page-size-field {
+  width: 84px;
+
+  @include mat.form-field-overrides((
+    container-height: 40px,
+    container-vertical-padding: 8px,
+    outlined-outline-color: $border,
+    outlined-hover-outline-color: $teal,
+    outlined-container-shape: 10px,
+  ));
+  @include mat.select-overrides((
+    enabled-trigger-text-color: $teal,
+    enabled-arrow-color: $teal,
+  ));
+
+  font-weight: 600;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn {
+  height: 40px;
+  border-radius: 999px;
+  border-color: $border;
+  color: $teal;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  &:not(:disabled):hover {
+    background: $teal-lighter;
+    border-color: $teal;
+  }
+}
+
+.page-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: linear-gradient(135deg, $teal 0%, $teal-light 100%);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+// Phones: everything stacked, buttons show only the arrows
+@media (max-width: 768px) {
+  .paginator-container,
+  .paginator-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .paginator-container {
+    padding: 16px;
+  }
+
+  .paginator-info,
+  .page-size-selector {
+    justify-content: center;
+  }
+
+  .nav-buttons {
+    justify-content: space-between;
+  }
+
+  .nav-btn {
+    flex: 1;
+
+    span {
+      display: none;
+    }
+  }
+}

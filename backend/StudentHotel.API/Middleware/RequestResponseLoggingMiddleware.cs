@@ -64,7 +64,7 @@ public sealed class RequestResponseLoggingMiddleware(
             {
                 logger.LogWarning("[SLOW REQUEST] {Path} took {Elapsed} ms", request.Path, elapsed);
 
-                // >>> Bugfix 27.10.2025: sigurno pisanje na disk (ne ruši response ako folder ne postoji)
+                // Bugfix 27.10.2025: safe write to disk (does not break the response if the folder does not exist)
                 try
                 {
                     var logDir = Path.Combine(AppContext.BaseDirectory, "Logs");
@@ -80,7 +80,7 @@ public sealed class RequestResponseLoggingMiddleware(
 
             logger.LogInformation("{Log}", logMessage.ToString());
 
-            // >>> Bugfix 27.10.2025: KLJUČNO: vrati originalni stream i kopiraj tijelo nazad da se vidi json error poruka
+            // Bugfix 27.10.2025: IMPORTANT: put the original stream back and copy the body into it, so the JSON error message reaches the client
             context.Response.Body = originalBodyStream;
             await responseBody.CopyToAsync(originalBodyStream);
         }
