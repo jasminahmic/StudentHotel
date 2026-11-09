@@ -1,14 +1,14 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import {FitPaginatorBarComponent} from './components/fit-paginator-bar/fit-paginator-bar.component';
+import {PaginatorBarComponent} from './components/paginator-bar/paginator-bar.component';
 import {materialModules} from './material-modules';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {TranslatePipe} from '@ngx-translate/core';
-import { FitConfirmDialogComponent } from './components/fit-confirm-dialog/fit-confirm-dialog.component';
+import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
 import {DialogHelperService} from './services/dialog-helper.service';
-import { FitLoadingBarComponent } from './components/fit-loading-bar/fit-loading-bar.component';
-import { FitTableSkeletonComponent } from './components/fit-table-skeleton/fit-table-skeleton.component';
+import { LoadingBarComponent } from './components/loading-bar/loading-bar.component';
+import { TableSkeletonComponent } from './components/table-skeleton/table-skeleton.component';
 import { LanguageSwitcherComponent } from './components/language-switcher/language-switcher.component';
 import { RoleShellComponent } from './components/role-shell/role-shell.component';
 import { RoleHomeComponent } from './components/role-home/role-home.component';
@@ -19,10 +19,9 @@ import { OfflineStatusComponent } from './components/offline-status/offline-stat
 
 @NgModule({
   declarations: [
-    FitPaginatorBarComponent,
-    FitConfirmDialogComponent,
-    FitLoadingBarComponent,
-    FitTableSkeletonComponent,
+    PaginatorBarComponent,
+    ConfirmDialogComponent,
+    TableSkeletonComponent,
     LanguageSwitcherComponent,
     RoleShellComponent,
     RoleHomeComponent,
@@ -35,19 +34,20 @@ import { OfflineStatusComponent } from './components/offline-status/offline-stat
     ReactiveFormsModule,
     FormsModule,
     TranslatePipe,
+    LoadingBarComponent,
     ...materialModules
   ],
   providers: [
     DialogHelperService
   ],
   exports:[
-    FitPaginatorBarComponent,
+    PaginatorBarComponent,
     CommonModule,
     ReactiveFormsModule,
     TranslatePipe,
     FormsModule,
-    FitLoadingBarComponent,
-    FitTableSkeletonComponent,
+    LoadingBarComponent,
+    TableSkeletonComponent,
     LanguageSwitcherComponent,
     RoleShellComponent,
     RoleHomeComponent,

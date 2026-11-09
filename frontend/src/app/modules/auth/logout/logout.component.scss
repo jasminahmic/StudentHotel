@@ -103,3 +103,25 @@ $text-muted: #5f7178;
     opacity: 1;
   }
 }
+
+// "Logged out" box slides in when it appears (plain CSS, no @angular/animations)
+.fade-in-up {
+  animation: fade-in-up 0.4s ease-out;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    animation: none;
+  }
+}

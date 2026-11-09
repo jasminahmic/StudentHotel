@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { trigger, transition, style, animate } from '@angular/animations';
 import { AuthFacadeService } from '../../../core/services/auth/auth-facade.service';
 
 /** How long the "logged out" page stays before it opens the login page. */
@@ -12,14 +11,6 @@ const REDIRECT_SECONDS = 3;
   templateUrl: './logout.component.html',
   // Base look comes from the login page, like the activate page
   styleUrls: ['../login/login.component.scss', './logout.component.scss'],
-  animations: [
-    trigger('fadeInUp', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(10px)' }),
-        animate('400ms ease-out', style({ opacity: 1, transform: 'translateY(0)' })),
-      ]),
-    ]),
-  ],
 })
 export class LogoutComponent implements OnInit, OnDestroy {
   private router = inject(Router);

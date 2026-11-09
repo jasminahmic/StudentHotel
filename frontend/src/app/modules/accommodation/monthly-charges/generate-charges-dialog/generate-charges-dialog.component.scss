@@ -1,6 +1,6 @@
-$primary: #4976b5;
-$primary-light: #6b96d1;
-$text: #2c3e50;
+$primary: #1f5b6b;
+$primary-light: #2f7d8f;
+$text: #1b2a30;
 
 .dialog-header {
   display: flex;
@@ -60,7 +60,7 @@ $text: #2c3e50;
 }
 
 .info-banner {
-  background: rgba(73, 118, 181, 0.08);
+  background: rgba(31, 91, 107, 0.08);
   color: $text;
 
   mat-icon {

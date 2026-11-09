@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 
-type LandingImage = 'hero' | 'room' | 'building';
+type LandingImage = 'building';
 
 /**
  * Public start page (route ''). Only static content, all texts come from i18n (LANDING.*).
+ * The hero at the top is the child LandingHeroComponent.
  * Photos are plain files in public/images/landing/. If a photo is missing,
  * a styled placeholder is shown instead, so the page still looks finished.
  */
@@ -15,8 +16,6 @@ type LandingImage = 'hero' | 'room' | 'building';
 })
 export class LandingComponent {
   images: Record<LandingImage, string> = {
-    hero: 'images/landing/hero.jpg',
-    room: 'images/landing/room.jpg',
     building: 'images/landing/building.jpg',
   };
 
@@ -52,9 +51,5 @@ export class LandingComponent {
 
   onImageError(image: LandingImage): void {
     this.failedImages.update((failed) => new Set(failed).add(image));
-  }
-
-  scrollTo(sectionId: string): void {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   }
 }

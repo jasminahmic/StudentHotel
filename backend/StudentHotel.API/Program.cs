@@ -56,7 +56,7 @@ public partial class Program
                     policy =>
                     {
                         policy
-                            .WithOrigins("http://localhost:4200") // kao string array može i više URL-ova
+                            .WithOrigins("http://localhost:4200") // more URLs can be added to this list
                             .AllowAnyHeader()
                             .AllowAnyMethod()
                             .AllowCredentials();
@@ -79,7 +79,7 @@ public partial class Program
             app.UseMiddleware<RequestResponseLoggingMiddleware>();
 
             app.UseHttpsRedirection();
-            // UseCors ide prije UseAuthorization i UseAuthentification
+            // UseCors must come before UseAuthentication and UseAuthorization
             app.UseCors("AllowAngularDev");
 
             app.UseAuthentication();
@@ -95,8 +95,8 @@ public partial class Program
         }
         catch (HostAbortedException)
         {
-            // EF Core tools abortiraju host nakon što uzmu DbContext.
-            // Ovo nije runtime greška – samo tiho izađi.
+            // The EF Core tools stop the host after they get the DbContext.
+            // This is not a runtime error - just exit quietly.
             Log.Information("Host aborted by EF Core tooling (design-time) - its ok.");
         }
         catch (Exception ex)

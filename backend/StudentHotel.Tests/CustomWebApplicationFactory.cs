@@ -10,25 +10,9 @@ namespace StudentHotel.Tests;
 /// </summary>
 public class CustomWebApplicationFactory<TProgram> : WebApplicationFactory<Program>
 {
-    private static string? _cachedToken;
-
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("IntegrationTests");
-    }
-
-    /// <summary>
-    /// Client logged in as the test student (used by the template's ProductCategory test).
-    /// </summary>
-    public async Task<HttpClient> GetAuthenticatedClientAsync()
-    {
-        if (string.IsNullOrEmpty(_cachedToken))
-        {
-            var tokens = await LoginAsync(TestUsers.TestStudent);
-            _cachedToken = tokens.AccessToken;
-        }
-
-        return CreateClientWithToken(_cachedToken);
     }
 
     /// <summary>
@@ -74,7 +58,6 @@ public static class TestUsers
     public static readonly TestUser Receptionist = new("reception@studenthotel.local", "Reception123!");
     public static readonly TestUser Student = new("student@studenthotel.local", "Student123!");
     public static readonly TestUser Kitchen = new("kitchen@studenthotel.local", "Kitchen123!");
-    public static readonly TestUser TestStudent = new("test@studenthotel.local", "test123");
 
     public static TestUser ByRole(string role) => role switch
     {

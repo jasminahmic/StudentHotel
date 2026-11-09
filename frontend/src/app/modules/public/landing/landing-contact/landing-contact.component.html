@@ -1,0 +1,26 @@
+<div class="cta-band">
+  <div class="cta-text">
+    <h2>{{ 'LANDING.CONTACT.TITLE' | translate }}</h2>
+    <p>{{ 'LANDING.CONTACT.TEXT' | translate }}</p>
+
+    <ul class="contact-list">
+      <li>
+        <mat-icon>mail_outline</mat-icon>
+        <span>info&#64;studenthotel.local</span>
+      </li>
+      <li>
+        <mat-icon>schedule</mat-icon>
+        <span>{{ 'LANDING.CONTACT.HOURS' | translate }}</span>
+      </li>
+      <li>
+        <mat-icon>mark_email_unread</mat-icon>
+        <span>{{ 'LANDING.CONTACT.ACTIVATION_HINT' | translate }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <a mat-flat-button class="amber-button" routerLink="/auth/login">
+    {{ 'LANDING.CONTACT.LOGIN' | translate }}
+    <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+  </a>
+</div>

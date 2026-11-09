@@ -1,0 +1,67 @@
+// Colours and mixins shared by the landing page and its child components.
+// Only variables and mixins here: they produce no CSS by themselves, so nothing is duplicated.
+// Light, photo-based layout in the StudentHotel colours (deep teal + warm amber, same as the login page)
+
+$teal-darker: #0b252c;
+$teal-dark: #123842;
+$teal: #1f5b6b;
+$teal-light: #e7f1f3;
+$amber: #f2a541;
+$amber-light: #fdf1de;
+$text-dark: #1b2a30;
+$text-muted: #5f7178;
+$white: #ffffff;
+$page-bg: #f6f9fa;
+$display-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+$topbar-height: 72px; // the top bar is fixed and lies over the hero (see public-layout)
+
+@mixin card {
+  border-radius: 16px;
+  background: $white;
+  border: 1px solid rgba($teal, 0.1);
+}
+
+@mixin small-icon($size: 18px) {
+  font-size: $size;
+  width: $size;
+  height: $size;
+}
+
+@mixin container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  @media (max-width: 480px) {
+    padding: 0 16px;
+  }
+}
+
+@mixin lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: $text-muted;
+}
+
+@mixin big-button {
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+// Shown when a photo file is missing
+@mixin photo-placeholder($icon-size: 120px) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, $teal-light 0%, $amber-light 100%);
+
+  mat-icon {
+    @include small-icon($icon-size);
+    color: rgba($teal, 0.25);
+  }
+}

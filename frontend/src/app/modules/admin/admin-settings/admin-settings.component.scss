@@ -1,8 +1,8 @@
-$primary: #4976b5;
-$primary-light: #6b96d1;
-$text: #2c3e50;
-$text-secondary: #546e7a;
-$border: rgba(73, 118, 181, 0.15);
+$primary: #1f5b6b;
+$primary-light: #2f7d8f;
+$text: #1b2a30;
+$text-secondary: #5f7178;
+$border: rgba(31, 91, 107, 0.15);
 
 .container {
   padding: 24px;
@@ -14,7 +14,7 @@ $border: rgba(73, 118, 181, 0.15);
   background: white;
   border: 1px solid $border;
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08);
+  box-shadow: 0 2px 8px rgba(31, 91, 107, 0.08);
 }
 
 .header-card {
@@ -34,7 +34,7 @@ $border: rgba(73, 118, 181, 0.15);
     justify-content: center;
     background: linear-gradient(135deg, $primary 0%, $primary-light 100%);
     color: white;
-    box-shadow: 0 4px 12px rgba(73, 118, 181, 0.25);
+    box-shadow: 0 4px 12px rgba(31, 91, 107, 0.25);
   }
 
   h1 {

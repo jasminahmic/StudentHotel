@@ -1,0 +1,71 @@
+// Contact / call-to-action band at the bottom of the landing page
+@use '../landing-theme' as *;
+
+:host {
+  display: block;
+}
+
+.amber-button {
+  @include big-button;
+  flex-shrink: 0;
+  background-color: $amber !important;
+  color: $teal-darker !important;
+}
+
+.cta-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 56px;
+  border-radius: 24px;
+  color: $white;
+  background:
+    radial-gradient(circle at 100% 0%, rgba($amber, 0.25), transparent 45%),
+    linear-gradient(160deg, $teal 0%, $teal-darker 100%);
+
+  @media (max-width: 800px) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 24px;
+  }
+
+  // Same heading style as the other landing sections, smaller and white
+  h2 {
+    margin: 0 0 16px;
+    font-family: $display-font;
+    font-size: clamp(28px, 3.5vw, 40px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: $white;
+  }
+
+  p {
+    margin: 0 0 28px;
+    max-width: 560px;
+    line-height: 1.6;
+    color: rgba($white, 0.75);
+  }
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+  }
+
+  mat-icon {
+    flex-shrink: 0;
+    color: $amber;
+  }
+}
