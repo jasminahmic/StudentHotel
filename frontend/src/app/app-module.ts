@@ -1,6 +1,5 @@
 import { NgModule, provideBrowserGlobalErrorListeners, provideZoneChangeDetection, isDevMode } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { provideAnimations} from '@angular/platform-browser/animations';
 import {HttpClient, provideHttpClient, withInterceptors} from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing-module';
@@ -11,8 +10,7 @@ import {errorLoggingInterceptor} from './core/interceptors/error-logging-interce
 import {offlineCacheInterceptor} from './core/interceptors/offline-cache.interceptor';
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {CustomTranslateLoader} from './core/services/custom-translate-loader';
-import {materialModules} from './modules/shared/material-modules';
-import {SharedModule} from './modules/shared/shared-module';
+import {LoadingBarComponent} from './modules/shared/components/loading-bar/loading-bar.component';
 import { ServiceWorkerModule } from '@angular/service-worker';
 
 @NgModule({
@@ -29,8 +27,9 @@ import { ServiceWorkerModule } from '@angular/service-worker';
         deps: [HttpClient]
       }
     }),
-    SharedModule,
-    materialModules,
+    // Only the loading bar is used here. SharedModule and Angular Material are imported by the
+    // lazy-loaded areas, so they are not in the initial bundle (story #22).
+    LoadingBarComponent,
     // PWA (story #18): the service worker caches the app files, so the app opens offline and can be installed.
     // Only in a production build (ng build); with ng serve it stays off.
     ServiceWorkerModule.register('ngsw-worker.js', {
@@ -40,7 +39,6 @@ import { ServiceWorkerModule } from '@angular/service-worker';
     }),
   ],
   providers: [
-    provideAnimations(),
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection(),
     provideHttpClient(

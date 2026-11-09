@@ -1,351 +1,103 @@
-# API Services
+# API services
 
-## Šta su API servisi?
+`api-services/` holds **thin services that call the backend controllers**. They are the lowest
+frontend layer that talks to the API.
 
-`api-services` sadrže **tanke servise** koji komuniciraju direktno sa backend API kontrolerima.
+An API service is:
 
-To su servisi:
-* **1:1 sa backend kontrolerima** – jedan servis po kontroleru
-* **bez poslovne logike** – samo HTTP pozivi
-* **bez UI logike** – ne brinu se o forme, validacijama, notifikacijama
-* **bez lokalnog state-a** – ne čuvaju podatke
-* **bez transformacija** – vraćaju podatke onakve kakve backend vrati
-* **samo poziv → DTO ulaz / DTO izlaz**
-
-Ovo je **najniži FE sloj** koji priča s backendom.
-
----
-
-## Arhitektura - Gdje ide šta?
+- **1:1 with a backend controller** – one folder and one service per controller
+- **only HTTP calls** – no business logic, no UI logic (no forms, validation or messages)
+- **stateless** – it does not keep or cache data
+- **without transformations** – it returns the data exactly as the backend sends it
 
 ```
-Backend (C# Controllers)
-         ↓
-    API Servisi (1:1 mapping)
-         ↓
-    Komponente (direktno koriste API servise)
-         ↓
-    (opciono) Form Servisi (za reusable forme)
+Backend controller (C#)
+        ↓
+API service (1:1)
+        ↓
+Component (uses the API service directly)
 ```
 
-**Princip:** Komponente direktno koriste API servise. Ako ista forma postoji u više komponenti (npr. add + edit), izvlačimo je u **Form servis**.
+## Folder and file names
 
----
-
-## Struktura foldera
+Each folder is one backend controller, in kebab-case:
 
 ```
 api-services/
-├── auth/
-│   ├── auth-api.model.ts
-│   └── auth-api.service.ts
-├── product-categories/
-│   ├── product-categories-api.model.ts
-│   └── product-categories-api.service.ts
-├── products/
-│   ├── products-api.models.ts
-│   └── products-api.service.ts
-└── readme.md
+├── rooms/
+│   ├── rooms-api.models.ts    // DTOs: requests, responses, commands
+│   └── rooms-api.service.ts   // HTTP calls
+├── contracts/
+├── payments/
+└── ...
 ```
 
-Svaki folder predstavlja jedan backend kontroler.
+Model names follow the backend:
 
----
+| Suffix | Meaning | Example |
+| --- | --- | --- |
+| `Request` | Query parameters (extends `BasePagedQuery` for lists) | `ListRoomsRequest` |
+| `Response` | Paged list result (`PageResult<T>`) | `ListRoomsResponse` |
+| `...Dto` | One object returned by the backend | `RoomDetailsDto` |
+| `Command` | Body of a create/update request | `UpsertRoomCommand` |
 
-## Konvencije imenovanja
+Nullable properties are written as `property?: type | null`.
 
-### Folderi
-```
-kebab-case, jednina ili množina prema backend kontroleru
-Primjer: product-categories, products, auth
-```
-
-### Fajlovi
-```
-{entity}-api.model.ts    // DTOs i interfejsi
-{entity}-api.service.ts  // HTTP servis
-```
-
-### Klase i interfejsi
-```typescript
-// REQUEST modeli (input za backend)
-ListProductCategoriesRequest
-CreateProductCommand
-UpdateProductCommand
-UpsertProductCategoryCommand
-
-// RESPONSE modeli (output sa backenda)
-ListProductCategoriesResponse
-ProductCategoryListItem
-ProductDetailDto
-
-// SERVISI
-ProductCategoriesApiService
-ProductsApiService
-AuthApiService
-```
-
----
-
-## Anatomija API servisa
-
-### 1. Model fajl (`*-api.model.ts`)
-
-Sadrži **samo TypeScript tipove** – DTOs koji se koriste za komunikaciju s backendom.
+## Example (rooms-api.service.ts)
 
 ```typescript
-import { BasePagedQuery } from '../../core/models/basePagedQuery';
-import { PageResult } from '../../core/models/pageResult';
-
-// REQUEST - šta šaljemo backendu
-export class ListProductCategoriesRequest extends BasePagedQuery {
-  search?: string | null;
-  onlyEnabled?: boolean | null;
-}
-
-// RESPONSE ITEM - jedan objekat iz liste
-export interface ProductCategoryListItem {
-  id: number;
-  name: string;
-  isEnabled: boolean;
-}
-
-// RESPONSE - šta dobijamo nazad
-export type ListProductCategoriesResponse = PageResult<ProductCategoryListItem>;
-
-// COMMAND - za CREATE/UPDATE
-export interface UpsertProductCategoryCommand {
-  name?: string | null;
-}
-```
-
-**Pravila:**
-- Koristimo tipove koji odgovaraju backend DTOs
-- `Request` sufiks za query parametre
-- `Response` sufiks za odgovore
-- `Command` sufiks za create/update payloade
-- Nullable property definišemo kao `property?: type | null`
-
----
-
-### 2. Service fajl (`*-api.service.ts`)
-
-Sadrži **samo HTTP pozive** prema backend kontroleru.
-
-```typescript
-import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import {
-  ListProductCategoriesRequest,
-  ListProductCategoriesResponse,
-  ProductCategoryListItem,
-  UpsertProductCategoryCommand
-} from './product-categories-api.model';
-import { buildHttpParams } from '../../core/models/buildHttpParams';
-
-@Injectable({
-  providedIn: 'root',
-})
-export class ProductCategoriesApiService {
-  private readonly baseUrl = `${environment.apiUrl}/ProductCategories`;
+@Injectable({ providedIn: 'root' })
+export class RoomsApiService {
+  private readonly baseUrl = `${environment.apiUrl}/Rooms`;
   private http = inject(HttpClient);
 
-  /**
-   * Lista kategorija sa query parametrima.
-   */
-  list(request?: ListProductCategoriesRequest): Observable<ListProductCategoriesResponse> {
+  /** GET /Rooms – paged list with filters */
+  list(request?: ListRoomsRequest): Observable<ListRoomsResponse> {
     const params = request ? buildHttpParams(request as any) : undefined;
-    return this.http.get<ListProductCategoriesResponse>(this.baseUrl, { params });
+    return this.http.get<ListRoomsResponse>(this.baseUrl, { params });
   }
 
-  /**
-   * Dohvat jedne kategorije po ID-u.
-   */
-  getById(id: number): Observable<ProductCategoryListItem> {
-    return this.http.get<ProductCategoryListItem>(`${this.baseUrl}/${id}`);
+  /** GET /Rooms/{id} */
+  getById(id: number): Observable<GetRoomByIdQueryDto> {
+    return this.http.get<GetRoomByIdQueryDto>(`${this.baseUrl}/${id}`);
   }
 
-  /**
-   * Kreiranje nove kategorije.
-   */
-  create(payload: UpsertProductCategoryCommand): Observable<number> {
+  /** POST /Rooms – returns the new ID */
+  create(payload: UpsertRoomCommand): Observable<number> {
     return this.http.post<number>(this.baseUrl, payload);
   }
-
-  /**
-   * Izmjena postojeće kategorije.
-   */
-  update(id: number, payload: UpsertProductCategoryCommand): Observable<void> {
-    return this.http.put<void>(`${this.baseUrl}/${id}`, payload);
-  }
-
-  /**
-   * Brisanje kategorije.
-   */
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
-  }
 }
 ```
 
-**Pravila:**
-- `providedIn: 'root'` – singleton servis
-- `inject()` umjesto `constructor()` dependency injection
-- `baseUrl` property za endpoint
-- Metode vraćaju `Observable<T>`
-- Bez `.subscribe()` – to radi komponenta/state servis
-- Bez `try/catch` – error handling je na višem nivou
-- Bez transformacija podataka
+Rules:
 
----
+- `providedIn: 'root'` and `inject()` instead of constructor injection
+- methods return `Observable<T>`; the component subscribes
+- no `try/catch`: errors are handled in the component (and logged by the error interceptor)
 
-## CRUD konvencije
+## CRUD conventions
 
-| Operacija | HTTP metod | Backend endpoint | Metoda servisa |
-|-----------|-----------|------------------|----------------|
-| **Lista** | GET | `/ProductCategories` | `list(request?)` |
-| **Dohvat po ID** | GET | `/ProductCategories/{id}` | `getById(id)` |
-| **Kreiranje** | POST | `/ProductCategories` | `create(payload)` |
-| **Izmjena** | PUT | `/ProductCategories/{id}` | `update(id, payload)` |
-| **Brisanje** | DELETE | `/ProductCategories/{id}` | `delete(id)` |
+| Operation | HTTP | Endpoint | Method |
+| --- | --- | --- | --- |
+| List | GET | `/Rooms` | `list(request?)` |
+| One by ID | GET | `/Rooms/{id}` | `getById(id)` |
+| Create | POST | `/Rooms` | `create(payload)` |
+| Update | PUT | `/Rooms/{id}` | `update(id, payload)` |
+| Delete | DELETE | `/Rooms/{id}` | `delete(id)` |
 
----
+## Query parameters
 
-## ✅ Dobri primjeri
+`buildHttpParams` (core/models/build-http-params.ts) turns a request object into `HttpParams`:
+nested objects become `paging.page=1`, arrays become repeated keys, `null`, `undefined` and
+empty strings are skipped, dates become ISO strings.
 
-```typescript
-// ✅ Čist API poziv
-list(request?: ListProductsRequest): Observable<ListProductsResponse> {
-  const params = request ? buildHttpParams(request) : undefined;
-  return this.http.get<ListProductsResponse>(this.baseUrl, { params });
-}
+## Where does what go?
 
-// ✅ Jednostavan endpoint
-getById(id: number): Observable<ProductDetailDto> {
-  return this.http.get<ProductDetailDto>(`${this.baseUrl}/${id}`);
-}
-
-// ✅ Explicit tipizacija
-create(payload: CreateProductCommand): Observable<number> {
-  return this.http.post<number>(this.baseUrl, payload);
-}
-```
-
----
-
-## ❌ Loši primjeri
-
-```typescript
-// ❌ NE - poslovna logika u API servisu
-list(request?: ListProductsRequest): Observable<Product[]> {
-  return this.http.get<Product[]>(this.baseUrl).pipe(
-    map(products => products.filter(p => p.isActive)), // ❌ filtriranje
-    tap(products => console.log('Loaded products'))    // ❌ logging
-  );
-}
-
-// ❌ NE - UI logika u API servisu
-create(payload: CreateProductCommand): Observable<number> {
-  return this.http.post<number>(this.baseUrl, payload).pipe(
-    tap(() => this.toastr.success('Product created!')) // ❌ notifikacija
-  );
-}
-
-// ❌ NE - lokalni state
-private products: Product[] = []; // ❌ čuvanje podataka
-
-list(): Observable<Product[]> {
-  if (this.products.length > 0) { // ❌ caching
-    return of(this.products);
-  }
-  return this.http.get<Product[]>(this.baseUrl);
-}
-
-// ❌ NE - transformacija podataka
-getById(id: number): Observable<ProductViewModel> {
-  return this.http.get<ProductDto>(`${this.baseUrl}/${id}`).pipe(
-    map(dto => this.mapToViewModel(dto)) // ❌ mapping
-  );
-}
-```
-
----
-
-## Gdje ide šta?
-
-| Odgovornost | Gdje? |
-|-------------|-------|
-| HTTP poziv prema backendu | ✅ API servis |
-| Tipizacija (DTOs) | ✅ API model |
-| Poslovna logika | ❌ Komponenta |
-| UI logika | ❌ Komponenta |
-| Validacija formi | ❌ Reactive Forms (komponenta) |
-| Error handling | ❌ Komponenta / Interceptor |
-| Loading state | ❌ Komponenta (BaseComponent) |
-| Transformacija podataka | ❌ Komponenta (ako je jednostavna) |
-| Caching | ❌ Komponenta (ako treba) |
-| Notifikacije | ❌ Komponenta |
-| **Kreiranje formi** | ✅ **Form servis (ako se reusuje)** |
-
----
-
----
-
-## Kako koristiti API servise?
-
-API servise koristimo **DIREKTNO u komponentama**.
-
-```typescript
-// ✅ DOBRO - direktno u komponenti
-export class ProductListComponent extends BaseListPagedComponent<
-  ListProductsQueryDto,
-  ListProductsRequest
-> {
-  private api = inject(ProductsApiService);
-  
-  ngOnInit() {
-    this.initList();
-  }
-  
-  protected override loadPagedData(): void {
-    this.startLoading();
-    
-    this.api.list(this.request).subscribe({
-      next: (result) => {
-        this.handlePageResult(result);
-        this.stopLoading();
-      },
-      error: (err) => this.stopLoading(err.message)
-    });
-  }
-}
-```
-
-**Zato što:**
-- ✅ Kod je jednostavan i jasan
-- ✅ Sve na jednom mjestu - lakše za učenje
-- ✅ Nema nepotrebnih apstrakcija
-- ✅ Prirodan flow podataka
-```
-
----
-
-## Query parametri
-
-Koristimo helper funkciju `buildHttpParams` za query string parametire:
-
-```typescript
-list(request?: ListProductsRequest): Observable<ListProductsResponse> {
-  const params = request ? buildHttpParams(request) : undefined;
-  return this.http.get<ListProductsResponse>(this.baseUrl, { params });
-}
-```
-
-Ova funkcija automatski:
-- Pretvara objekt u `HttpParams`
-- Preskače `null` i `undefined` vrijednosti
-- Enkoduje specijalne karaktere
-
----
+| Responsibility | Where |
+| --- | --- |
+| HTTP call to the backend | API service |
+| DTO types | API models file |
+| Business / UI logic, form validation, messages | Component |
+| Loading state and paging | Component (`BaseListPagedComponent`) |
+| Logging failed requests | `errorLoggingInterceptor` |
+| Offline cache of GET requests (reception) | `offlineCacheInterceptor` |

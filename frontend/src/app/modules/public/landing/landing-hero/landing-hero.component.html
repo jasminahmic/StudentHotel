@@ -1,0 +1,44 @@
+<section id="home" class="hero">
+  <div class="hero-photo">
+    @if (heroLoaded()) {
+      <img
+        [src]="heroImage"
+        [alt]="'LANDING.HERO.IMAGE_ALT' | translate"
+        (error)="heroLoaded.set(false)"
+      />
+    } @else {
+      <div class="photo-placeholder"><mat-icon>bed</mat-icon></div>
+    }
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="badge" appReveal>{{ 'LANDING.HERO.BADGE' | translate }}</span>
+
+      <h1 [appReveal]="100">{{ 'LANDING.HERO.TITLE' | translate }}</h1>
+
+      <p class="lead" [appReveal]="200">{{ 'LANDING.HERO.TEXT' | translate }}</p>
+
+      <div class="hero-actions" [appReveal]="300">
+        <a mat-flat-button class="primary-button" routerLink="/auth/login">
+          {{ 'LANDING.HERO.LOGIN' | translate }}
+          <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+        </a>
+        <button
+          mat-stroked-button
+          type="button"
+          class="outline-button"
+          (click)="scrollTo('how-it-works')"
+        >
+          {{ 'LANDING.HERO.HOW_IT_WORKS' | translate }}
+        </button>
+      </div>
+
+      <ul class="hero-pills" [appReveal]="400">
+        <li><mat-icon>credit_card</mat-icon>{{ 'LANDING.HERO.PILL_CARD' | translate }}</li>
+        <li><mat-icon>translate</mat-icon>{{ 'LANDING.HERO.PILL_LANGUAGES' | translate }}</li>
+        <li><mat-icon>smartphone</mat-icon>{{ 'LANDING.HERO.PILL_PHONE' | translate }}</li>
+      </ul>
+    </div>
+  </div>
+</section>

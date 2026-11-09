@@ -1,0 +1,188 @@
+// StudentHotel colors (same as the role shell)
+$primary-color: #1f5b6b;
+$primary-light: #2f7d8f;
+$primary-lighter: #e7f1f3;
+$primary-dark: #123842;
+
+$amber: #f2a541;
+$success-color: #2e7d32;
+$error-color: #c62828;
+$warning-color: #b26a00; // dark amber, readable on the light amber circle
+
+$text-primary: #1b2a30;
+$text-secondary: #5f7178;
+$border-color: rgba($primary-color, 0.15);
+
+.confirm-dialog {
+  padding: 8px;
+
+  // Icon Container
+  .dialog-icon {
+    width: 80px;
+    height: 80px;
+    margin: 24px auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.3s ease-out;
+
+    mat-icon {
+      font-size: 44px;
+      width: 44px;
+      height: 44px;
+    }
+
+    // Soft tinted circle with a coloured icon (no heavy gradients)
+    &.icon-success {
+      background: rgba($success-color, 0.1);
+      box-shadow: 0 0 0 8px rgba($success-color, 0.05);
+      mat-icon {
+        color: $success-color;
+      }
+    }
+
+    &.icon-error {
+      background: rgba($error-color, 0.1);
+      box-shadow: 0 0 0 8px rgba($error-color, 0.05);
+      mat-icon {
+        color: $error-color;
+      }
+    }
+
+    &.icon-warning {
+      background: rgba($amber, 0.18);
+      box-shadow: 0 0 0 8px rgba($amber, 0.08);
+      mat-icon {
+        color: $warning-color;
+      }
+    }
+
+    &.icon-question,
+    &.icon-info {
+      background: $primary-lighter;
+      box-shadow: 0 0 0 8px rgba($primary-color, 0.05);
+      mat-icon {
+        color: $primary-color;
+      }
+    }
+  }
+
+  // Title
+  h2[mat-dialog-title] {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 16px;
+  }
+
+  // Content
+  mat-dialog-content {
+    text-align: center;
+    padding: 0 24px 24px;
+
+    .dialog-message {
+      color: $text-secondary;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+    }
+  }
+
+  // Actions
+  mat-dialog-actions {
+    padding: 16px 24px 24px;
+    gap: 12px;
+    justify-content: center;
+
+    .dialog-button {
+      min-width: 120px;
+      height: 44px;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+
+      mat-icon {
+        margin-right: 8px;
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+
+      // Raised buttons
+      &[mat-raised-button] {
+        box-shadow: 0 4px 12px rgba($primary-color, 0.25);
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 16px rgba($primary-color, 0.35);
+        }
+
+        &.mat-warn {
+          box-shadow: 0 4px 12px rgba($error-color, 0.25);
+
+          &:hover {
+            box-shadow: 0 6px 16px rgba($error-color, 0.35);
+          }
+        }
+      }
+
+      // Stroked buttons
+      &[mat-stroked-button] {
+        border: 2px solid $border-color;
+
+        &:hover {
+          background-color: rgba($primary-color, 0.04);
+          border-color: $text-secondary;
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+}
+
+// Animation
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .confirm-dialog {
+    .dialog-icon {
+      width: 64px;
+      height: 64px;
+
+      mat-icon {
+        font-size: 36px;
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+    h2[mat-dialog-title] {
+      font-size: 20px;
+    }
+
+    mat-dialog-content .dialog-message {
+      font-size: 14px;
+    }
+
+    mat-dialog-actions {
+      flex-direction: column;
+
+      .dialog-button {
+        width: 100%;
+      }
+    }
+  }
+}

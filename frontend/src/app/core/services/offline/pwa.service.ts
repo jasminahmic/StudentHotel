@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { ToasterService } from '../toaster.service';
 import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 
@@ -22,7 +22,7 @@ interface BeforeInstallPromptEvent extends Event {
 @Injectable({ providedIn: 'root' })
 export class PwaService {
   private swUpdate = inject(SwUpdate);
-  private snackBar = inject(MatSnackBar);
+  private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
 
   private installEvent: BeforeInstallPromptEvent | null = null;
@@ -60,12 +60,10 @@ export class PwaService {
   }
 
   private offerReload(): void {
-    this.snackBar
-      .open(this.translate.instant('PWA.UPDATE_AVAILABLE'), this.translate.instant('PWA.RELOAD'), {
-        horizontalPosition: 'center',
-        verticalPosition: 'bottom'
-      })
-      .onAction()
-      .subscribe(() => document.location.reload());
+    this.toaster.action(
+      this.translate.instant('PWA.UPDATE_AVAILABLE'),
+      this.translate.instant('PWA.RELOAD'),
+      () => document.location.reload()
+    );
   }
 }

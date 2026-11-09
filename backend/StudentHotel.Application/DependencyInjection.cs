@@ -21,7 +21,7 @@ public static class DependencyInjection
         // FluentValidation from the Application layer
         services.AddValidatorsFromAssembly(assembly);
 
-        // Pipeline behaviors (npr. ValidationBehavior)
+        // Pipeline behaviors (e.g. ValidationBehavior)
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 
         // Activation e-mail (used by CreateUser and ResendActivation)

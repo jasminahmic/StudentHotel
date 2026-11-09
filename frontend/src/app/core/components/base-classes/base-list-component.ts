@@ -1,4 +1,3 @@
-// src/app/core/components/base-list.component.ts
 
 import {BaseComponent} from './base-component';
 
@@ -6,12 +5,12 @@ export abstract class BaseListComponent<TItem> extends BaseComponent{
   items: TItem[] = [];
 
   /**
-   * Konkretnu implementaciju punjenja podataka ostavljamo djeci.
+   * Child components load their own data.
    */
   protected abstract loadData(): void;
 
   /**
-   * Helper koji možeš zvati iz ngOnInit dječije komponente.
+   * Helper to call from the child component's ngOnInit.
    */
   protected initList(): void {
     this.loadData();

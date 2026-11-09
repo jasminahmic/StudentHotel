@@ -5,7 +5,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { DialogConfig, DialogType, DialogButton, DialogResult } from '../models/dialog-config.model';
-import {FitConfirmDialogComponent} from '../components/fit-confirm-dialog/fit-confirm-dialog.component';
+import {ConfirmDialogComponent} from '../components/confirm-dialog/confirm-dialog.component';
 
 @Injectable({
   providedIn: 'root'
@@ -20,7 +20,7 @@ export class DialogHelperService {
    * Opens a custom dialog with full configuration
    */
   open(config: DialogConfig): Observable<DialogResult | undefined> {
-    const dialogRef = this.dialog.open(FitConfirmDialogComponent, {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       width: config.width || '450px',
       maxWidth: '95vw', // fits on phones
       disableClose: config.disableClose || false,
@@ -174,121 +174,4 @@ export class DialogHelperService {
   showCustom(config: DialogConfig): Observable<DialogResult | undefined> {
     return this.open(config);
   }
-
-  // Convenience methods for common scenarios
-
-  /**
-   * Product Category specific dialogs
-   */
-  productCategory = {
-    confirmDelete: (categoryName: string) => {
-      return this.confirmDelete(
-        categoryName,
-        'PRODUCT_CATEGORIES.DIALOGS.DELETE_MESSAGE'
-      );
-    },
-
-    showCreateSuccess: () => {
-      return this.showSuccess(
-        'DIALOGS.TITLES.SUCCESS',
-        'PRODUCT_CATEGORIES.DIALOGS.SUCCESS_CREATE'
-      );
-    },
-
-    showUpdateSuccess: () => {
-      return this.showSuccess(
-        'DIALOGS.TITLES.SUCCESS',
-        'PRODUCT_CATEGORIES.DIALOGS.SUCCESS_UPDATE'
-      );
-    },
-
-    showDeleteSuccess: () => {
-      return this.showSuccess(
-        'DIALOGS.TITLES.SUCCESS',
-        'PRODUCT_CATEGORIES.DIALOGS.SUCCESS_DELETE'
-      );
-    },
-
-    showCreateError: () => {
-      return this.showError(
-        'DIALOGS.TITLES.ERROR',
-        'PRODUCT_CATEGORIES.DIALOGS.ERROR_CREATE'
-      );
-    },
-
-    showUpdateError: () => {
-      return this.showError(
-        'DIALOGS.TITLES.ERROR',
-        'PRODUCT_CATEGORIES.DIALOGS.ERROR_UPDATE'
-      );
-    },
-
-    showDeleteError: () => {
-      return this.showError(
-        'DIALOGS.TITLES.ERROR',
-        'PRODUCT_CATEGORIES.DIALOGS.ERROR_DELETE'
-      );
-    }
-  };
-
-  /**
-   * Product specific dialogs
-   */
-  product = {
-    confirmDelete: (productName: string) => {
-      return this.confirmDelete(
-        productName,
-        'PRODUCTS.DIALOGS.DELETE_MESSAGE'
-      );
-    },
-
-    confirmCancel: () => {
-      return this.confirm(
-        'PRODUCTS.DIALOGS.UNSAVED_CHANGES',
-        'PRODUCTS.DIALOGS.CONFIRM_CANCEL'
-      );
-    },
-
-    showCreateSuccess: () => {
-      return this.showSuccess(
-        'DIALOGS.TITLES.SUCCESS',
-        'PRODUCTS.DIALOGS.SUCCESS_CREATE'
-      );
-    },
-
-    showUpdateSuccess: () => {
-      return this.showSuccess(
-        'DIALOGS.TITLES.SUCCESS',
-        'PRODUCTS.DIALOGS.SUCCESS_UPDATE'
-      );
-    },
-
-    showDeleteSuccess: () => {
-      return this.showSuccess(
-        'DIALOGS.TITLES.SUCCESS',
-        'PRODUCTS.DIALOGS.SUCCESS_DELETE'
-      );
-    },
-
-    showCreateError: () => {
-      return this.showError(
-        'DIALOGS.TITLES.ERROR',
-        'PRODUCTS.DIALOGS.ERROR_CREATE'
-      );
-    },
-
-    showUpdateError: () => {
-      return this.showError(
-        'DIALOGS.TITLES.ERROR',
-        'PRODUCTS.DIALOGS.ERROR_UPDATE'
-      );
-    },
-
-    showDeleteError: () => {
-      return this.showError(
-        'DIALOGS.TITLES.ERROR',
-        'PRODUCTS.DIALOGS.ERROR_DELETE'
-      );
-    }
-  };
 }

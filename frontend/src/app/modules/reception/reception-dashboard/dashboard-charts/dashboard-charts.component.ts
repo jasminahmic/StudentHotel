@@ -8,8 +8,8 @@ import { DashboardChartsDto } from '../../../../api-services/dashboard/dashboard
 
 // Same colours as the dashboard cards (reception-dashboard.component.scss)
 const COLORS = {
-  primary: '#4976b5',
-  primaryLight: '#c5d5ec',
+  primary: '#1f5b6b',
+  primaryLight: '#bccfd3',
   paid: '#2e7d32',
   unpaid: '#e65100',
   cash: '#f0a030',
@@ -128,7 +128,7 @@ export class DashboardChartsComponent extends BaseComponent implements OnInit {
           label: this.t('DASHBOARD.CHARTS.RESIDENTS'),
           data: d.months.map((m) => m.residents),
           borderColor: COLORS.primary,
-          backgroundColor: 'rgba(73, 118, 181, 0.15)',
+          backgroundColor: 'rgba(31, 91, 107, 0.15)',
           fill: true,
           tension: 0.3,
         },

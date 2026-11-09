@@ -80,16 +80,12 @@
     "SECTIONS": {
       "ACCOMMODATION": "Accommodation",
       "SYSTEM": "System",
-      "TEMPLATE": "Template examples",
       "FINANCE": "Finance"
     },
     "HOME": "Home",
     "ROOMS": "Rooms",
     "USERS": "Users",
     "SETTINGS": "Settings",
-    "CATEGORIES": "Product categories",
-    "PRODUCTS": "Products",
-    "ORDERS": "Orders",
     "CONTRACTS": "Contracts",
     "CHARGES": "Monthly charges",
     "MY_CHARGES": "My charges",
@@ -127,15 +123,6 @@
       "PILL_LANGUAGES": "Bosnian and English",
       "PILL_PHONE": "Works on your phone",
       "IMAGE_ALT": "Students studying in the common room of the student hotel"
-    },
-    "ROOM_CARD": {
-      "TITLE": "Room 204",
-      "SUBTITLE": "Double room · 2nd floor",
-      "WIFI": "Wi-Fi",
-      "DESK": "Desk",
-      "BATHROOM": "Bathroom",
-      "PER_MONTH": "/ month",
-      "IMAGE_ALT": "A double room at the student hotel"
     },
     "FEATURES": {
       "ROOMS_TITLE": "Rooms and beds",
@@ -723,179 +710,6 @@
       "ERROR_DELETE_HAS_CONTRACT": "This student lives in a room and cannot be deleted. Move them out first."
     }
   },
-  "PRODUCT_CATEGORIES": {
-    "TITLE": "Product Categories",
-    "SUBTITLE": "Manage product categories",
-    "SEARCH_PLACEHOLDER": "Search categories",
-    "SEARCH_INPUT_PLACEHOLDER": "Enter category name...",
-    "ONLY_ENABLED": "Only Active",
-    "NEW_CATEGORY": "New Category",
-    "ADD_NEW": "Add Category",
-    "LOADING": "Loading categories...",
-    "NO_DATA": "No categories to display",
-    "NO_DATA_FILTER": "No results found for search",
-    "TABLE": {
-      "NAME": "Name",
-      "STATUS": "Status",
-      "ENABLED": "Active",
-      "DISABLED": "Inactive",
-      "ACTIONS": "Actions"
-    },
-    "ACTIONS": {
-      "EDIT_TOOLTIP": "Edit category",
-      "DELETE_TOOLTIP": "Delete category"
-    },
-    "FORM": {
-      "NAME": "Category Name",
-      "NAME_PLACEHOLDER": "Enter category name",
-      "LOADING": "Loading...",
-      "CANCEL": "Cancel",
-      "SAVE": "Save",
-      "UPDATE": "Update"
-    },
-    "DIALOGS": {
-      "DELETE_TITLE": "Delete Category",
-      "DELETE_MESSAGE": "Are you sure you want to delete category \"{{name}}\"? This will also delete all products in this category.",
-      "CONFIRM_ENABLE": "Are you sure you want to enable category \"{{name}}\"?",
-      "CONFIRM_DISABLE": "Are you sure you want to disable category \"{{name}}\"?",
-      "SUCCESS_CREATE": "Category created successfully.",
-      "SUCCESS_UPDATE": "Category updated successfully.",
-      "SUCCESS_DELETE": "Category deleted successfully.",
-      "SUCCESS_ENABLE": "Category \"{{name}}\" has been enabled successfully.",
-      "SUCCESS_DISABLE": "Category \"{{name}}\" has been disabled successfully.",
-      "ERROR_CREATE": "Error creating category.",
-      "ERROR_UPDATE": "Error updating category.",
-      "ERROR_DELETE": "Error deleting category.",
-      "ERROR_TOGGLE": "Error changing status of category \"{{name}}\"."
-    }
-  },
-  "PRODUCTS": {
-    "TITLE": "Products",
-    "SUBTITLE": "Manage products",
-    "SEARCH_PLACEHOLDER": "Search products",
-    "SEARCH_INPUT_PLACEHOLDER": "Enter product name...",
-    "NEW_PRODUCT": "New Product",
-    "ADD_NEW": "Add Product",
-    "LOADING": "Loading products...",
-    "NO_DATA": "No products to display",
-    "NO_DATA_FILTER": "No results found for search",
-    "TABLE": {
-      "NAME": "Name",
-      "CATEGORY": "Category",
-      "PRICE": "Price (KM)",
-      "STOCK": "Stock",
-      "ACTIVE": "Active",
-      "ACTIONS": "Actions"
-    },
-    "ACTIONS": {
-      "EDIT_TOOLTIP": "Edit product",
-      "DELETE_TOOLTIP": "Delete product"
-    },
-    "ADD": {
-      "TITLE": "Add New Product",
-      "SAVING": "Saving product..."
-    },
-    "EDIT": {
-      "TITLE": "Edit Product",
-      "LOADING": "Loading product..."
-    },
-    "FORM": {
-      "NAME": "Product Name",
-      "NAME_PLACEHOLDER": "Enter product name",
-      "DESCRIPTION": "Description",
-      "DESCRIPTION_PLACEHOLDER": "Enter product description",
-      "PRICE": "Price",
-      "PRICE_PLACEHOLDER": "0.00",
-      "CATEGORY": "Category",
-      "STOCK": "Stock",
-      "STOCK_PLACEHOLDER": "0",
-      "CANCEL": "Cancel",
-      "SAVE": "Save",
-      "UPDATE": "Update"
-    },
-    "DIALOGS": {
-      "DELETE_TITLE": "Delete Product",
-      "DELETE_MESSAGE": "Are you sure you want to delete product \"{{name}}\"?",
-      "SUCCESS_CREATE": "Product created successfully.",
-      "SUCCESS_UPDATE": "Product updated successfully.",
-      "SUCCESS_DELETE": "Product deleted successfully.",
-      "ERROR_CREATE": "Error creating product.",
-      "ERROR_UPDATE": "Error updating product.",
-      "ERROR_DELETE": "Error deleting product.",
-      "UNSAVED_CHANGES": "You have unsaved changes in the form.",
-      "CONFIRM_CANCEL": "Do you want to cancel changes and go back?"
-    }
-  },
-  "ORDERS": {
-    "TITLE": "Orders",
-    "FILTER_STATUS": "Filter by Status",
-    "ALL_STATUSES": "All Statuses",
-    "SEARCH_PLACEHOLDER": "Search orders...",
-    "SEARCH_INPUT_PLACEHOLDER": "Order number, customer name, address...",
-    "SEARCH_MIN_LENGTH": "Enter at least 3 characters to search",
-    "CLEAR_FILTERS": "Clear Filters",
-    "LOADING": "Loading orders...",
-    "RETRY": "Retry",
-    "ERROR_TITLE": "Error Loading Orders",
-    "NO_DATA": "No orders found",
-    "NO_DATA_FILTER": "No orders match your filters",
-    "STATUS": {
-      "DRAFT": "Draft",
-      "CONFIRMED": "Confirmed",
-      "PAID": "Paid",
-      "COMPLETED": "Completed",
-      "CANCELLED": "Cancelled",
-      "UNKNOWN": "Unknown"
-    },
-    "STATUS_DESCRIPTION": {
-      "DRAFT": "Order is created but not yet confirmed",
-      "CONFIRMED": "Order is confirmed and awaiting payment",
-      "PAID": "Payment received and order is being processed",
-      "COMPLETED": "Order has been shipped or delivered",
-      "CANCELLED": "Order has been cancelled"
-    },
-    "TABLE": {
-      "ORDER_NUMBER": "Order #",
-      "CUSTOMER": "Customer",
-      "TOTAL_AMOUNT": "Total",
-      "STATUS": "Status",
-      "ORDER_DATE": "Order Date",
-      "PAID_DATE": "Paid Date",
-      "ACTIONS": "Actions"
-    },
-    "ACTIONS": {
-      "VIEW_DETAILS": "View Details",
-      "CHANGE_STATUS": "Change Status"
-    },
-    "DETAILS": {
-      "TITLE": "Order Details",
-      "LOADING": "Loading order details...",
-      "ORDERED_AT": "Ordered At",
-      "PAID_AT": "Paid At",
-      "CUSTOMER_INFO": "Customer Information",
-      "CUSTOMER_NAME": "Name",
-      "ADDRESS": "Address",
-      "ORDER_ITEMS": "Order Items",
-      "PRODUCT": "Product",
-      "QUANTITY": "Quantity",
-      "UNIT_PRICE": "Unit Price",
-      "DISCOUNT": "Discount",
-      "TOTAL": "Total",
-      "ORDER_TOTAL": "Order Total",
-      "NOTE": "Order Note"
-    },
-    "CHANGE_STATUS": {
-      "TITLE": "Change Order Status",
-      "CURRENT_STATUS": "Current Status",
-      "NEW_STATUS": "New Status",
-      "NO_TRANSITIONS": "No status transitions available for this order",
-      "CANCEL_WARNING": "Warning: Cancelling an order cannot be undone!"
-    },
-    "MESSAGES": {
-      "STATUS_UPDATED": "Order status updated successfully",
-      "CANNOT_CHANGE_STATUS": "This order status cannot be changed"
-    }
-  },
   "SETTINGS": {
     "TITLE": "Settings",
     "SUBTITLE": "Monthly price and due day for new charges, and your own password.",
@@ -1143,7 +957,8 @@
     "UNKNOWN": "Unknown",
     "N_A": "N/A",
     "OPTIONAL": "Optional",
-    "REQUIRED": "Required"
+    "REQUIRED": "Required",
+    "LANGUAGE": "Language"
   },
   "DIALOGS": {
     "TYPES": {

@@ -1,11 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { ProductsComponent } from './catalogs/products/products.component';
-import { ProductsAddComponent } from './catalogs/products/products-add/products-add.component';
-import { ProductsEditComponent } from './catalogs/products/products-edit/products-edit.component';
-import { ProductCategoriesComponent } from './catalogs/product-categories/product-categories.component';
-import {AdminOrdersComponent} from './orders/admin-orders.component';
 import {AdminSettingsComponent} from './admin-settings/admin-settings.component';
 import { RoomsComponent } from '../accommodation/rooms/rooms.component';
 import { RoomUpsertComponent } from './accommodation/rooms/room-upsert/room-upsert.component';
@@ -103,31 +98,6 @@ const routes: Routes = [
       {
         path: 'users/:id/edit',
         component: UserUpsertComponent,
-      },
-
-      // PRODUCTS
-      {
-        path: 'products',
-        component: ProductsComponent,
-      },
-      {
-        path: 'products/add',
-        component: ProductsAddComponent,
-      },
-      {
-        path: 'products/:id/edit',
-        component: ProductsEditComponent,
-      },
-
-      // PRODUCT CATEGORIES
-      {
-        path: 'product-categories',
-        component: ProductCategoriesComponent,
-      },
-
-      {
-        path: 'orders',
-        component: AdminOrdersComponent,
       },
 
       {

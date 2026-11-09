@@ -13,10 +13,10 @@ import { LoadingBarService } from '../services/loading-bar.service';
  * - Can skip loading bar for specific endpoints (polling, health checks, etc.)
  *
  * Usage:
- * 1. Register in app.config.ts:
+ * 1. Register in app-module.ts:
  *    withInterceptors([loadingBarInterceptor, ...])
  *
- * 2. Add <app-fit-loading-bar></app-fit-loading-bar> to app.component.html
+ * 2. Add <app-loading-bar></app-loading-bar> to app.component.html
  *
  * 3. Done! Loading bar will show automatically for all HTTP requests
  */

@@ -1,59 +1,28 @@
-# Rs1Frontend202526
+# Student Hotel – frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
+Angular 21 + Angular Material. See the [main README](../README.md) for the whole project and how to start it.
 
-## Development server
-
-To start a local development server, run:
+## Commands
 
 ```bash
-ng serve
+npm install
+npm start            # ng serve, http://localhost:4200 (API: https://localhost:7260)
+npm run build        # production build into dist/
+npm run build:pwa    # same production build, used for the PWA demo
+npm run serve:pwa    # serves the build on http://localhost:4200 with the service worker
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Structure (src/app)
 
-## Code scaffolding
+| Folder | Contents |
+| --- | --- |
+| `core/` | Auth (facade, storage, guard), interceptors (auth, loading bar, offline cache, error logging), offline/PWA services, base classes for lists and forms |
+| `api-services/` | One service + models per backend controller |
+| `modules/` | Lazy-loaded areas: `public` (landing page), `auth`, `admin`, `reception`, `student`, `kitchen`; `accommodation` = pages shared by admin and reception; `shared` = shared components (role shell, confirm dialog, paginator, language switcher) |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Conventions
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Texts are translated: `public/i18n/en.json` and `bs.json` (ngx-translate).
+- Colours: teal `#1f5b6b` + amber `#f2a541`. The Material theme is in `src/_theme-colors.scss` + `src/styles.scss`.
+- Keep component styles under 4 kB: share colours/mixins through a partial, split big pages into child components.
+- The root `AppModule` stays small (only the loading bar); everything else is in the lazy areas.
