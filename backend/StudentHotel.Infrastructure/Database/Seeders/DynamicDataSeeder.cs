@@ -4,6 +4,9 @@ using StudentHotel.Domain.Entities.Accommodation;
 using StudentHotel.Domain.Entities.Identity;
 using StudentHotel.Domain.Entities.Finance;
 using StudentHotel.Domain.Entities.Settings;
+using StudentHotel.Domain.Entities.Admissions;
+using StudentHotel.Domain.Entities.Kitchen;
+using StudentHotel.Domain.Entities.Communication;
 
 namespace StudentHotel.Infrastructure.Database.Seeders;
 
@@ -26,6 +29,238 @@ public static class DynamicDataSeeder
         await SeedPaymentsAsync(context);
         await SeedAbsenceNoticesAsync(context);
         await SeedBlacklistAsync(context);
+
+        // Teammates' tables (#23): demo rows only, so the tables are not empty
+        await SeedAdmissionsAsync(context);
+        await SeedKitchenAsync(context);
+        await SeedNotificationsAsync(context);
+    }
+
+    /// <summary>
+    /// Admissions demo data (Member 1's tables): faculties, one published call for the
+    /// current academic year, and two applications with a document each.
+    /// </summary>
+    private static async Task SeedAdmissionsAsync(DatabaseContext context)
+    {
+        if (!await context.Faculties.IgnoreQueryFilters().AnyAsync())
+        {
+            context.Faculties.AddRange(
+                new FacultyEntity { Name = "Faculty of Information Technologies", ShortName = "FIT", City = "Mostar" },
+                new FacultyEntity { Name = "Faculty of Economics", ShortName = "EF", City = "Mostar" },
+                new FacultyEntity { Name = "Faculty of Civil Engineering", ShortName = "GF", City = "Mostar" },
+                new FacultyEntity { Name = "Faculty of Humanities", ShortName = "FHN", City = "Mostar" });
+            await context.SaveChangesAsync();
+        }
+
+        if (await context.AdmissionCalls.IgnoreQueryFilters().AnyAsync())
+            return;
+
+        var faculties = await context.Faculties.OrderBy(x => x.Id).ToListAsync();
+
+        var admin = await context.Users.FirstOrDefaultAsync(x => x.Email == "admin@studenthotel.local");
+        var receptionist = await context.Users.FirstOrDefaultAsync(x => x.Email == "reception@studenthotel.local");
+        var student = await context.Users.FirstOrDefaultAsync(x => x.Email == "student@studenthotel.local");
+
+        // The second applicant is the test student, or any other student in an older dev database
+        var testStudent = await context.Users.FirstOrDefaultAsync(x => x.Email == "test@studenthotel.local")
+            ?? await context.Users.OrderBy(x => x.Id).FirstOrDefaultAsync(x => x.IsStudent && x.Email != "student@studenthotel.local");
+
+        if (admin is null || student is null || testStudent is null || faculties.Count < 2)
+        {
+            Console.WriteLine("⚠️  Demo users not found. Skipping admission calls and applications seed.");
+            return;
+        }
+
+        var today = DateTime.Today;
+        int startYear = today.Month >= 10 ? today.Year : today.Year - 1;
+
+        var call = new AdmissionCallEntity
+        {
+            AcademicYear = $"{startYear}/{(startYear + 1) % 100:D2}",
+            Title = $"Admission to the student hotel {startYear}/{startYear + 1}",
+            OpenFromDate = new DateOnly(startYear, 7, 1),
+            OpenToDate = new DateOnly(startYear, 8, 31),
+            AvailableBeds = 40,
+            IsPublished = true,
+            CreatedByUserId = admin.Id
+        };
+        context.AdmissionCalls.Add(call);
+        await context.SaveChangesAsync();
+
+        var submittedAt = new DateTime(startYear, 7, 15, 10, 0, 0, DateTimeKind.Utc);
+
+        // The demo student got a bed (lives in room 101), so the application is approved
+        var approved = new ApplicationEntity
+        {
+            AdmissionCallId = call.Id,
+            StudentId = student.Id,
+            FacultyId = faculties[0].Id,
+            StudyYear = 2,
+            GradeAverage = 8.75m,
+            IncomePerMember = 420m,
+            HomeCity = "Bihac",
+            DistanceKm = 320,
+            Status = ApplicationStatus.Approved,
+            Points = 86.50m,
+            RankPosition = 3,
+            SubmittedAtUtc = submittedAt,
+            ReviewedByUserId = receptionist?.Id,
+            ReviewNote = "All documents are valid."
+        };
+
+        var waiting = new ApplicationEntity
+        {
+            AdmissionCallId = call.Id,
+            StudentId = testStudent.Id,
+            FacultyId = faculties[1].Id,
+            StudyYear = 1,
+            GradeAverage = 7.90m,
+            IncomePerMember = 650m,
+            HomeCity = "Tuzla",
+            DistanceKm = 240,
+            Status = ApplicationStatus.Submitted,
+            Points = 0m,
+            SubmittedAtUtc = submittedAt.AddDays(10)
+        };
+
+        context.Applications.AddRange(approved, waiting);
+        await context.SaveChangesAsync();
+
+        context.ApplicationDocuments.AddRange(
+            new ApplicationDocumentEntity
+            {
+                ApplicationId = approved.Id,
+                DocumentType = DocumentType.Transcript,
+                FileName = "transcript.pdf",
+                StoragePath = $"documents/applications/{approved.Id}/transcript.pdf",
+                ContentType = "application/pdf",
+                SizeBytes = 184_320,
+                UploadedAtUtc = submittedAt,
+                IsVerified = true
+            },
+            new ApplicationDocumentEntity
+            {
+                ApplicationId = waiting.Id,
+                DocumentType = DocumentType.IncomeCertificate,
+                FileName = "income-certificate.pdf",
+                StoragePath = $"documents/applications/{waiting.Id}/income-certificate.pdf",
+                ContentType = "application/pdf",
+                SizeBytes = 96_256,
+                UploadedAtUtc = submittedAt.AddDays(10)
+            });
+        await context.SaveChangesAsync();
+
+        Console.WriteLine("✅ Dynamic seed: faculties, admission call, applications and documents added.");
+    }
+
+    /// <summary>
+    /// Kitchen demo data (Member 3's tables): meals, menus for today and the next two days,
+    /// a meal card for the demo student and one served breakfast.
+    /// </summary>
+    private static async Task SeedKitchenAsync(DatabaseContext context)
+    {
+        if (await context.Meals.IgnoreQueryFilters().AnyAsync())
+            return;
+
+        var meals = new[]
+        {
+            new MealEntity { Name = "Scrambled eggs with bread", MealType = MealType.Breakfast, IsVegetarian = true, Allergens = "eggs, gluten" },
+            new MealEntity { Name = "Oatmeal with fruit", MealType = MealType.Breakfast, IsVegetarian = true, Allergens = "gluten, milk" },
+            new MealEntity { Name = "Chicken with rice and salad", MealType = MealType.Lunch },
+            new MealEntity { Name = "Bean stew", MealType = MealType.Lunch, IsVegetarian = true, Description = "Traditional bean stew with bread.", Allergens = "gluten" },
+            new MealEntity { Name = "Vegetable pasta", MealType = MealType.Dinner, IsVegetarian = true, Allergens = "gluten" },
+            new MealEntity { Name = "Meat pie with yoghurt", MealType = MealType.Dinner, Allergens = "gluten, milk" }
+        };
+        context.Meals.AddRange(meals);
+        await context.SaveChangesAsync();
+
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        var menus = new List<MenuEntity>();
+
+        for (int day = 0; day < 3; day++)
+        {
+            // Alternate the two meals of each type day by day
+            foreach (var type in new[] { MealType.Breakfast, MealType.Lunch, MealType.Dinner })
+            {
+                var options = meals.Where(m => m.MealType == type).ToArray();
+                menus.Add(new MenuEntity
+                {
+                    Date = today.AddDays(day),
+                    MealType = type,
+                    MealId = options[day % options.Length].Id
+                });
+            }
+        }
+        context.Menus.AddRange(menus);
+        await context.SaveChangesAsync();
+
+        var student = await context.Users.FirstOrDefaultAsync(x => x.Email == "student@studenthotel.local");
+        var kitchenStaff = await context.Users.FirstOrDefaultAsync(x => x.Email == "kitchen@studenthotel.local");
+
+        if (student is null || kitchenStaff is null)
+        {
+            Console.WriteLine("⚠️  Demo student or kitchen user not found. Skipping meal cards seed.");
+            return;
+        }
+
+        var card = new MealCardEntity
+        {
+            StudentId = student.Id,
+            CardNumber = "MC-000001",
+            IssuedAtUtc = DateTime.UtcNow.AddMonths(-1),
+            IsActive = true
+        };
+        context.MealCards.Add(card);
+        await context.SaveChangesAsync();
+
+        var todaysBreakfast = menus.First(m => m.Date == today && m.MealType == MealType.Breakfast);
+        context.MealServings.Add(new MealServingEntity
+        {
+            MealCardId = card.Id,
+            MenuId = todaysBreakfast.Id,
+            ServedAtUtc = DateTime.UtcNow,
+            ServedByUserId = kitchenStaff.Id
+        });
+        await context.SaveChangesAsync();
+
+        Console.WriteLine("✅ Dynamic seed: meals, menus, meal card and a served meal added.");
+    }
+
+    /// <summary>
+    /// Two notifications for the demo student (Member 3's table): one unread, one read.
+    /// </summary>
+    private static async Task SeedNotificationsAsync(DatabaseContext context)
+    {
+        if (await context.Notifications.IgnoreQueryFilters().AnyAsync())
+            return;
+
+        var student = await context.Users.FirstOrDefaultAsync(x => x.Email == "student@studenthotel.local");
+        var receptionist = await context.Users.FirstOrDefaultAsync(x => x.Email == "reception@studenthotel.local");
+
+        if (student is null)
+            return;
+
+        context.Notifications.AddRange(
+            new NotificationEntity
+            {
+                UserId = student.Id,
+                Title = "Monthly charge",
+                Message = "Your charge for this month is ready. You can pay it online on the My charges page.",
+                Type = NotificationType.Payment
+            },
+            new NotificationEntity
+            {
+                UserId = student.Id,
+                Title = "Welcome to the student hotel",
+                Message = "Your room is 101. Reception is open every day from 8:00 to 20:00.",
+                Type = NotificationType.Info,
+                IsRead = true,
+                ReadAtUtc = DateTime.UtcNow.AddDays(-5),
+                CreatedByUserId = receptionist?.Id
+            });
+        await context.SaveChangesAsync();
+
+        Console.WriteLine("✅ Dynamic seed: demo notifications added.");
     }
 
     /// <summary>
