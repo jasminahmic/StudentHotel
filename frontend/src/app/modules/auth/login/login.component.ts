@@ -6,14 +6,6 @@ import { BaseComponent } from '../../../core/components/base-classes/base-compon
 import { AuthFacadeService } from '../../../core/services/auth/auth-facade.service';
 import { LoginCommand } from '../../../api-services/auth/auth-api.model';
 import { CurrentUserService } from '../../../core/services/auth/current-user.service';
-import { environment } from '../../../../environments/environment';
-
-interface DemoAccount {
-  roleKey: string;
-  icon: string;
-  email: string;
-  password: string;
-}
 
 @Component({
   selector: 'app-login',
@@ -28,15 +20,6 @@ export class LoginComponent extends BaseComponent implements OnInit {
   private currentUser = inject(CurrentUserService);
   hidePassword = true;
 
-  /** Seeded test logins – shown only in development, for quick demo of role redirects */
-  readonly showDemoAccounts = !environment.production;
-  readonly demoAccounts: DemoAccount[] = [
-    { roleKey: 'ROLES.ADMIN', icon: 'admin_panel_settings', email: 'admin@studenthotel.local', password: 'Admin123!' },
-    { roleKey: 'ROLES.RECEPTIONIST', icon: 'room_service', email: 'reception@studenthotel.local', password: 'Reception123!' },
-    { roleKey: 'ROLES.STUDENT', icon: 'school', email: 'student@studenthotel.local', password: 'Student123!' },
-    { roleKey: 'ROLES.KITCHEN_STAFF', icon: 'restaurant', email: 'kitchen@studenthotel.local', password: 'Kitchen123!' },
-  ];
-
   // Same rules as LoginCommandValidator on the backend
   form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
@@ -49,11 +32,6 @@ export class LoginComponent extends BaseComponent implements OnInit {
     if (this.currentUser.isAuthenticated()) {
       this.router.navigateByUrl(this.currentUser.getDefaultRoute());
     }
-  }
-
-  fillDemoAccount(account: DemoAccount): void {
-    this.form.patchValue({ email: account.email, password: account.password });
-    this.errorMessage = null;
   }
 
   onSubmit(): void {

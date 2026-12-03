@@ -119,21 +119,6 @@
       </form>
 
       <p class="no-account">{{ 'AUTH.LOGIN.NO_ACCOUNT' | translate }}</p>
-
-      <!-- Development only: one click fills a seeded account -->
-      @if (showDemoAccounts) {
-        <div class="demo-accounts">
-          <div class="demo-title">{{ 'AUTH.LOGIN.DEMO_TITLE' | translate }}</div>
-          <div class="demo-list">
-            @for (account of demoAccounts; track account.email) {
-              <button mat-stroked-button type="button" (click)="fillDemoAccount(account)">
-                <mat-icon>{{ account.icon }}</mat-icon>
-                {{ account.roleKey | translate }}
-              </button>
-            }
-          </div>
-        </div>
-      }
     </div>
   </main>
 </div>

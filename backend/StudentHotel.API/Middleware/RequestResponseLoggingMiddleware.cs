@@ -6,6 +6,8 @@ namespace StudentHotel.API.Middleware;
 /// <summary>
 /// Middleware that logs incoming HTTP requests and outgoing responses,
 /// including duration, method, path, and status code.
+/// Bodies are not logged for /api/auth (login, refresh, logout, activate, change-password),
+/// because they contain passwords and tokens.
 /// </summary>
 public sealed class RequestResponseLoggingMiddleware(
     RequestDelegate next,
@@ -13,14 +15,18 @@ public sealed class RequestResponseLoggingMiddleware(
 {
     private const int SlowRequestThresholdMs = 400; // 400 ms
 
+    // Requests under this path carry passwords or tokens: log only method, path, status and duration
+    private static readonly PathString SensitivePath = new("/api/auth");
+
     public async Task InvokeAsync(HttpContext context)
     {
         var stopwatch = Stopwatch.StartNew();
         var request = context.Request;
+        var hideBodies = request.Path.StartsWithSegments(SensitivePath, StringComparison.OrdinalIgnoreCase);
 
-        // Read request body (only for POST/PUT)
+        // Read request body (only for POST/PUT, never for sensitive paths)
         string? requestBody = null;
-        if (request.Method is "POST" or "PUT")
+        if (!hideBodies && request.Method is "POST" or "PUT")
         {
             request.EnableBuffering();
             using var reader = new StreamReader(request.Body, Encoding.UTF8, leaveOpen: true);
@@ -56,7 +62,9 @@ public sealed class RequestResponseLoggingMiddleware(
             if (!string.IsNullOrWhiteSpace(requestBody))
                 logMessage.AppendLine($"  Request Body: {requestBody}");
 
-            if (!string.IsNullOrWhiteSpace(responseText))
+            if (hideBodies)
+                logMessage.AppendLine("  Bodies: hidden (sensitive path)");
+            else if (!string.IsNullOrWhiteSpace(responseText))
                 logMessage.AppendLine($"  Response Body: {responseText}");
 
             var elapsed = stopwatch.ElapsedMilliseconds;
