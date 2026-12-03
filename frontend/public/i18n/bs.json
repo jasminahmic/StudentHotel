@@ -30,8 +30,7 @@
       "LOADING": "Prijavljivanje...",
       "ERROR_INVALID": "Pogrešan email ili lozinka.",
       "ERROR_SERVER": "Server trenutno nije dostupan. Pokušajte ponovo kasnije.",
-      "NO_ACCOUNT": "Nemate nalog? Naloge kreira uprava studentskog hotela.",
-      "DEMO_TITLE": "Testni nalozi (samo u razvoju)"
+      "NO_ACCOUNT": "Nemate nalog? Naloge kreira uprava studentskog hotela."
     },
     "LOGOUT": {
       "TITLE": "Odjava",

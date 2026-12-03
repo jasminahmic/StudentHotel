@@ -30,8 +30,7 @@
       "LOADING": "Logging in...",
       "ERROR_INVALID": "Wrong email or password.",
       "ERROR_SERVER": "The server is not available. Please try again later.",
-      "NO_ACCOUNT": "No account? Accounts are created by the student hotel administration.",
-      "DEMO_TITLE": "Test accounts (development only)"
+      "NO_ACCOUNT": "No account? Accounts are created by the student hotel administration."
     },
     "LOGOUT": {
       "TITLE": "Logout",
